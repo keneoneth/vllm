@@ -51,6 +51,8 @@ tests/models/inkling2/test_dspark.py  # Inkling2 B200 tests; CI job not added ye
 tests/models/inkling2/test_processing.py  # Inkling2 B200 tests; CI job not added yet
 tests/models/inkling2/test_allreduce.py  # Inkling2 B200 tests; CI job not added yet
 tests/models/inkling2/test_vision.py  # Inkling2 B200 tests; CI job not added yet
+tests/models/test_qwen3_rdna_dense_correctness.py  # gfx1151-only RDNA specialized-decode validation; no Buildkite lane targets this hardware shape
+tests/models/test_qwen3_rdna_dense_specialized_decode.py  # gfx1151-only RDNA specialized-decode qualification/unit coverage; no Buildkite lane targets this hardware shape
 
 # tests/lora/ - explicitly --ignore'd from the sharded LoRA run, with no
 # dedicated *_tp job (unlike the other ignored *_tp tests).
