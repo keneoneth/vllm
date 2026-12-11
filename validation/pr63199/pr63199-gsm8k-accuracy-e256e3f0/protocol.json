@@ -1,0 +1,43 @@
+{
+  "questions": 1319,
+  "shots": 5,
+  "max_tokens": 256,
+  "temperature": 0,
+  "engine_seed": 0,
+  "sampling_seed": null,
+  "prompt_sequence_sha256": "bf47748a53fe1243fa22dce652640eb5fd8b4379d2021642b6e997f9e8e6d7ec",
+  "prompt_token_ids_sha256": "83b771d6298ad646abcc5875b2e43c5739abcc9850ed58f246d77657016db167",
+  "grading": "Frozen last digit-string after comma removal; literal_eval; no numeric-format correction",
+  "dataset_manifest": {
+    "source_helper_sha256": "a451f28031a9d7ba30e2392a3d661bf728cf0b31c67ea5ea3e16d88b563b00f7",
+    "source_commit": "83a6f6c03b7c8e456d7f2d65ad03734ba62d642c",
+    "files": {
+      "train": {
+        "url": "https://vllm-public-assets.s3.us-west-2.amazonaws.com/ci-datasets/gsm8k/train.jsonl",
+        "sha256": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+        "bytes": 4166206,
+        "rows": 7473,
+        "http_metadata": {
+          "ETag": "\"a3a079b998bb13fa3aa9fc479e1e6dd0\"",
+          "Last-Modified": "Wed, 12 Aug 2026 22:25:15 GMT",
+          "Content-Length": "4166206"
+        }
+      },
+      "test": {
+        "url": "https://vllm-public-assets.s3.us-west-2.amazonaws.com/ci-datasets/gsm8k/test.jsonl",
+        "sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+        "bytes": 749738,
+        "rows": 1319,
+        "http_metadata": {
+          "ETag": "\"6493e22fc90d491ae8da0b88ffcfebae\"",
+          "Last-Modified": "Wed, 12 Aug 2026 22:25:20 GMT",
+          "Content-Length": "749738"
+        }
+      }
+    },
+    "frozen_prompt_sha256": "bf47748a53fe1243fa22dce652640eb5fd8b4379d2021642b6e997f9e8e6d7ec",
+    "labels_sha256": "76e318edd507be5bad5ebf4433cc7979d97bfc1b383dcddeb64aeaed3ec23757",
+    "historical_prompt_token_ids_sha256": "83b771d6298ad646abcc5875b2e43c5739abcc9850ed58f246d77657016db167"
+  },
+  "input_prompt_text_and_prompt_token_ids_redistributed": false
+}

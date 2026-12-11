@@ -1,0 +1,12 @@
+{
+  "questions": 1319,
+  "correct": 1241,
+  "accuracy": 0.9408642911296436,
+  "invalid": 0,
+  "finish_reason_length": 1,
+  "output_at_256_cap": 1,
+  "total_output_tokens": 116437,
+  "total_prompt_tokens": 838474,
+  "responses_sha256": "994686a93ba2cde90ae67ef173159b95db2d08057284d42a4a237e7a6d89815e",
+  "all_answers_in_denominator": true
+}

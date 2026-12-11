@@ -1,0 +1,52 @@
+{
+  "scope": "Task accuracy; no latency, throughput or uninterrupted-stability result",
+  "model": "DeepSeek-V4-Flash-0731",
+  "tensor_parallel_size": 2,
+  "inter_node_link_speed": "Both endpoints negotiated10Gb/s",
+  "source_revision": "e256e3f01f458c7d56c486e0d69ed247913e511f",
+  "native_sha256": "5cff75e55842b70b945f24f82c06573fca38c4949a47e3ec03729a93e10abf8d",
+  "package_manifest_sha256": "e9ac53da8c9508d3b5446c9b45c705b8cbf844b9fd37eff02efc1c3071f2eef0",
+  "baseline_source_revision": "307d60c33adfd2626e2dc7f5aa02061e0b352d74",
+  "baseline_compatibility": "Original provider retained; final native build changes host guards only, with byte-identical GPU payload",
+  "engine": {
+    "max_model_len": 100000,
+    "gpu_memory_utilization": 0.79,
+    "max_num_batched_tokens": 9216,
+    "max_num_seqs": 1,
+    "kv_cache_dtype": "fp8",
+    "enable_prefix_caching": false,
+    "num_speculative_tokens": 5,
+    "draft_sample_method": "greedy",
+    "cudagraph_mode": "FULL_AND_PIECEWISE",
+    "capture_request": [
+      4,
+      8
+    ]
+  },
+  "results": {
+    "baseline": {
+      "questions": 1319,
+      "correct": 1241,
+      "accuracy": 0.9408642911296436,
+      "invalid": 0,
+      "finish_reason_length": 1,
+      "output_at_256_cap": 1,
+      "total_output_tokens": 116437,
+      "total_prompt_tokens": 838474,
+      "responses_sha256": "994686a93ba2cde90ae67ef173159b95db2d08057284d42a4a237e7a6d89815e",
+      "all_answers_in_denominator": true
+    },
+    "skinny": {
+      "questions": 1319,
+      "correct": 1237,
+      "accuracy": 0.9378316906747536,
+      "invalid": 0,
+      "finish_reason_length": 2,
+      "output_at_256_cap": 2,
+      "total_output_tokens": 116806,
+      "total_prompt_tokens": 838474,
+      "responses_sha256": "4a7263e911c8028a66a243de117031ccec4743143ca499dc3858a918da2f5c23",
+      "all_answers_in_denominator": true
+    }
+  }
+}
