@@ -1,0 +1,55 @@
+{
+  "coverage": 616,
+  "native": 613,
+  "protected_original_fallback": 3,
+  "protocol": "16 captured calls,8 timed replays,1 round;synchronized wall timer;preparedFP8;quantization/weightpreparation excluded",
+  "uniform_protocol_sources": {
+    "pr63199-redo-307d60c3/provider-r2-385-bounded.csv": {
+      "sha256": "fc5b750a60a2a0c24a9c4b0ebde0d36ce685be113d87aaece14bd2612e26bbfa"
+    },
+    "pr63199-final231-51c75d6d/final231-broad.csv": {
+      "sha256": "b24bfb3a89f13dd878515bf2bcf9448752d3701aeb0a4d2c0f777e2ab5aabecb"
+    }
+  },
+  "final_production_revision": "e256e3f01f458c7d56c486e0d69ed247913e511f",
+  "review_tip": "1cd94392142cc22774ebd13a702be0c68ed690f9",
+  "retained_measurements_compatibility": "M1-5 arithmetic and nativeAUTO unchanged; final host-guard build has byte-identical completeGPU payload. M6-8 final admission unchanged. Actual measured revisions remain in every row.",
+  "statistics": {
+    "All native": {
+      "rows": 613,
+      "original_mean_us": 5156.580967577488,
+      "candidate_mean_us": 919.1212551335644,
+      "min": 1.1768480502563277,
+      "median": 9.978756437426343,
+      "max": 91.13198610077876,
+      "geometric_mean": 9.727765717475707,
+      "arithmetic_mean": 15.191173277636697,
+      "wins_over_one_percent": 613,
+      "losses_over_one_percent": 0
+    },
+    "AITER": {
+      "rows": 61,
+      "original_mean_us": 364.5215403432377,
+      "candidate_mean_us": 173.6948459272541,
+      "min": 1.1768480502563277,
+      "median": 2.140611887585021,
+      "max": 4.115257175796565,
+      "geometric_mean": 2.2244018282732543,
+      "arithmetic_mean": 2.328483363305583,
+      "wins_over_one_percent": 61,
+      "losses_over_one_percent": 0
+    },
+    "Triton": {
+      "rows": 552,
+      "original_mean_us": 5686.138259355185,
+      "candidate_mean_us": 1001.4962749915081,
+      "min": 1.532365257957047,
+      "median": 11.258579223914396,
+      "max": 91.13198610077876,
+      "geometric_mean": 11.45054427824738,
+      "arithmetic_mean": 16.612593721068215,
+      "wins_over_one_percent": 552,
+      "losses_over_one_percent": 0
+    }
+  }
+}

@@ -2,6 +2,7 @@
 
 Measured production source:e256e3f01f458c7d56c486e0d69ed247913e511f. Reviewed source:1cd94392142cc22774ebd13a702be0c68ed690f9 (identical production/native/benchmark trees; docs and real integration tests only).
 
+- [Consolidated final M1–8 kernel catalogue](pr63199-final-strategy-summary-e256e3f0/README.md):616 combinations,613native/3protectedfallback, uniform protocol and provider-specific aggregates.
 - [Kernel M1–5 catalogue, repeat and contention](pr63199-redo-307d60c3/README.md)
 - [Added M6–8 catalogue and strategy study](pr63199-final231-51c75d6d/README.md)
 - [Native host-argument validation, GPU identity and image bindings](pr63199-native-contract-e256e3f0/README.md)
