@@ -15,3 +15,5 @@ Measured production source:e256e3f01f458c7d56c486e0d69ed247913e511f. Reviewed so
 Each result retains its original protocol and revision. Existing serving artifacts are immutable; supplements do not rewrite original measurements. Task accuracy is reported separately and these fixed-length results do not claim task accuracy or uninterrupted model stability.
 
 Each directory supplies integrity hashes. The complete embedded GPU payload is byte-identical between the timed native binary and the final host-validation build. Native M1–5 arithmetic/AUTO are unchanged; added M6–8 admission is fallback- and resource-aware. No exact N/K routing exceptions or second resident weight representation are introduced.
+
+- [Batch-dependent DSpark C6–8 versus AITER](pr63199-hybrid-e256e3f0/README.md):all six completed; fixed-five speculation retained.

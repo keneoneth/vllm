@@ -1,0 +1,109 @@
+{
+  "status": "PASS_REAL_DECODE_K0_TO_K5_AND_EXACT_OBSERVER_REMOVAL",
+  "role": "role_a",
+  "config": {
+    "method": "dspark",
+    "num_speculative_tokens": 5,
+    "draft_sample_method": "greedy",
+    "num_speculative_tokens_per_batch_size": [
+      [
+        1,
+        5,
+        5
+      ],
+      [
+        6,
+        8,
+        0
+      ]
+    ]
+  },
+  "K0": {
+    "num_reqs": 6,
+    "num_tokens": 6,
+    "supplied_K": 0,
+    "context": 1,
+    "query_full": 0,
+    "query_eager": 0,
+    "query_descriptor": null,
+    "has_prefill": false,
+    "dummy": false,
+    "profile": false,
+    "context_kv_only": false
+  },
+  "K5": {
+    "num_reqs": 5,
+    "num_tokens": 5,
+    "supplied_K": 5,
+    "context": 0,
+    "query_full": 1,
+    "query_eager": 0,
+    "query_descriptor": {
+      "cg_mode": "FULL",
+      "num_tokens": 30,
+      "num_reqs": 6,
+      "uniform_token_count": 5
+    },
+    "has_prefill": false,
+    "dummy": false,
+    "profile": false,
+    "context_kv_only": false
+  },
+  "same_surviving_request_count": 5,
+  "later_step_verified": true,
+  "restored_methods": [
+    {
+      "object_type": "ModelCudaGraphManager",
+      "method": "run_fullgraph",
+      "original_code_sha256": "42f4129ff2235f475dc36a9c0392b70bbd1f063d28d2cc9d58f116ae8dcb1327",
+      "restored_code_sha256": "42f4129ff2235f475dc36a9c0392b70bbd1f063d28d2cc9d58f116ae8dcb1327",
+      "exact_callable_identity_restored": true,
+      "instance_attribute_restored": true
+    },
+    {
+      "object_type": "DFlashCudaGraphManager",
+      "method": "run_fullgraph",
+      "original_code_sha256": "79fa16800ecdb491e0e82e0bc7a1a564b717567acf32aa8483b67b8f93b59f92",
+      "restored_code_sha256": "79fa16800ecdb491e0e82e0bc7a1a564b717567acf32aa8483b67b8f93b59f92",
+      "exact_callable_identity_restored": true,
+      "instance_attribute_restored": true
+    },
+    {
+      "object_type": "DSparkSpeculator",
+      "method": "_generate_draft",
+      "original_code_sha256": "a2895709c7c730b008d63d6c23a294399f9041eb89b68bd6e7c81dc183705ce7",
+      "restored_code_sha256": "a2895709c7c730b008d63d6c23a294399f9041eb89b68bd6e7c81dc183705ce7",
+      "exact_callable_identity_restored": true,
+      "instance_attribute_restored": true
+    },
+    {
+      "object_type": "DSparkSpeculator",
+      "method": "_precompute_context_kv",
+      "original_code_sha256": "308a05bfd7b1ee6221f4ee3492e4f3dd89852d830affbd9df9d08b983710155f",
+      "restored_code_sha256": "308a05bfd7b1ee6221f4ee3492e4f3dd89852d830affbd9df9d08b983710155f",
+      "exact_callable_identity_restored": true,
+      "instance_attribute_restored": true
+    },
+    {
+      "object_type": "DSparkSpeculator",
+      "method": "propose",
+      "original_code_sha256": "f38b123276a2963687462ed0c23b9d520a6058716ecb1dde62233eb7fd58e10c",
+      "restored_code_sha256": "f38b123276a2963687462ed0c23b9d520a6058716ecb1dde62233eb7fd58e10c",
+      "exact_callable_identity_restored": true,
+      "instance_attribute_restored": true
+    },
+    {
+      "object_type": "GPUModelRunner",
+      "method": "execute_model",
+      "original_code_sha256": "f38b123276a2963687462ed0c23b9d520a6058716ecb1dde62233eb7fd58e10c",
+      "restored_code_sha256": "f38b123276a2963687462ed0c23b9d520a6058716ecb1dde62233eb7fd58e10c",
+      "exact_callable_identity_restored": true,
+      "instance_attribute_restored": true
+    }
+  ],
+  "observer_removed": true,
+  "no_inference_callbacks_remaining": true,
+  "no_tensor_copy_or_synchronization": true,
+  "private_request_and_process_IDs_omitted": true,
+  "not_GPU_kernel_time_or_launch_counts": true
+}

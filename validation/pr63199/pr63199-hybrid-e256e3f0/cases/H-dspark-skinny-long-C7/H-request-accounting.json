@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "expected_total_delta": 8,
+  "observed_total_delta": 8,
+  "observed_length_delta": 8,
+  "delta_by_engine_finish_reason": {
+    "0:stop": 0,
+    "0:length": 8,
+    "0:abort": 0,
+    "0:error": 0,
+    "0:repetition": 0
+  },
+  "fixed_warmup_requests": 1,
+  "timed_requests": 7,
+  "extra_inference_or_missing_request_rejected": false,
+  "automatic_retry_or_acceptance": false,
+  "H_speculative_counter_observation": {
+    "before": {
+      "num_drafts": 479,
+      "num_draft_tokens": 2395,
+      "num_accepted_tokens": 2106,
+      "num_verified_tokens": 2395
+    },
+    "after": {
+      "num_drafts": 674,
+      "num_draft_tokens": 3370,
+      "num_accepted_tokens": 2982,
+      "num_verified_tokens": 3370
+    },
+    "delta_including_fixed_warmup": {
+      "num_drafts": 195,
+      "num_accepted_tokens": 876,
+      "num_draft_tokens": 975,
+      "num_verified_tokens": 975
+    },
+    "scope": "Whole command including fixed warmup; not a timed-only counter snapshot",
+    "missing_CLI_timed_acceptance_is_unavailable_not_fabricated_zero": true
+  }
+}

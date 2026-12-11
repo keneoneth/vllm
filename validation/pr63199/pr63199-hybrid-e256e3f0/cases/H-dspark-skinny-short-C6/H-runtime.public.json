@@ -1,0 +1,83 @@
+{
+  "source_revision": "e256e3f01f458c7d56c486e0d69ed247913e511f",
+  "source_base_revision": "700f104e3302b695ca874ec234de6ae1fc150bc8",
+  "candidate_delta_sha256": "c14a7b18292bd693964f57efc62fa1b87c3efb3ef9b206846a48c734923c1d1c",
+  "package_manifest_sha256": "e9ac53da8c9508d3b5446c9b45c705b8cbf844b9fd37eff02efc1c3071f2eef0",
+  "launcher_files_sha256": {
+    "start-server.sh": "c64022d14b8e9138e41f453f307004493caf0fd7f0d25371897a6fad8ed77099",
+    "common.sh": "11f33218493ac8c9b3b36c813fcafb1abd92692a2a310b1476fc26968096a654",
+    "start-ray.sh": "40596dd829ce78b5328f40f14c52738947c36451617d34ed83aaa9d5bca3f3c3"
+  },
+  "runtime_guard_probe_sha256": "4a9546da04361261141d95eb26a6b5d43bc6483ceb5f6fc55178fab1bba2ae30",
+  "pair_alias": "fixed_pair",
+  "environment": {
+    "GPU_MEMORY_UTILIZATION": "0.79",
+    "MAX_MODEL_LEN": "100000",
+    "MAX_NUM_BATCHED_TOKENS": "9216",
+    "MAX_NUM_SEQS": "8",
+    "EXTENSIBLE_KV_CACHE": "0",
+    "VLLM_AMDSMI_PREINIT": "1",
+    "RAY_MEMORY_MONITOR_REFRESH_MS": "0",
+    "WORKER_EXTENSION_CLS": "hybrid_extension.HybridQualificationExtension",
+    "REASONING_PARSER": "deepseek_v4",
+    "SPECULATION_MODE": "dspark"
+  },
+  "compilation_config": {
+    "cudagraph_mode": "FULL_AND_PIECEWISE",
+    "cudagraph_capture_sizes": [
+      4,
+      8
+    ]
+  },
+  "roles": {
+    "role_a": {
+      "file_sha256": {
+        "vllm/_rocm_C.abi3.so": "5cff75e55842b70b945f24f82c06573fca38c4949a47e3ec03729a93e10abf8d",
+        "vllm/model_executor/kernels/linear/fp8/rocm_gfx1151.py": "2c139199102362d672763321c1b034814d6bc69fad7faec262cc215d0cd3f3d4",
+        "vllm/model_executor/kernels/linear/__init__.py": "73d3fc3876f412fc72995e90a5ed5df54e71ec8f3194fcfffceba0d0b523c9b0",
+        "vllm/benchmarks/serve.py": "1406dd98d5af428842483cf926f8e7f98b97561f350f914a5ab612ee32c4c956",
+        "DeepSeek-V4-Flash-0731/config.json": "6c8f3d2d3b48707541b88f32f22ef3f0f8a6b57d8523281e2b8d3cdb0ae9a023",
+        "DeepSeek-V4-Flash-0731/tokenizer.json": "8f9f37ca37fdc4f5fd36d5cf4d3b0e8392edb4e894fd10cc0d70b4957c8633cf",
+        "site-packages/phase9_runtime_guard_20261210.py": "93bfc4910330fd241115306a08207d0c8dad8d4cba1fe75a1cf04062b936dd59",
+        "site-packages/gfx1151_steady_state_api.py": "3ae2ac01234c863cadb11c0d4851e8dcc482052eeddb12c28629b87e3bd44c80",
+        "sitecustomize.py": "171963c0162cc39c5d1fb7ed440ca881f62ea7e5989497b66a3e7b114ecedb5b",
+        "site-packages/hybrid_extension.py": "fd7c65e5fda8c3c66f3c3886d5a6c4dcebe481af96d06676967a1678a51a4267",
+        "site-packages/hybrid_observer.py": "73ad4018b855778b115b5849b44027a9b317cd8a44fa6bf029141769a03dce32"
+      },
+      "image_content_sha256": "2ef5a579de3603e861f17809da6fdc4c3d8e0cb39af85948bc98e70e864e3242"
+    },
+    "role_b": {
+      "file_sha256": {
+        "vllm/_rocm_C.abi3.so": "5cff75e55842b70b945f24f82c06573fca38c4949a47e3ec03729a93e10abf8d",
+        "vllm/model_executor/kernels/linear/fp8/rocm_gfx1151.py": "2c139199102362d672763321c1b034814d6bc69fad7faec262cc215d0cd3f3d4",
+        "vllm/model_executor/kernels/linear/__init__.py": "73d3fc3876f412fc72995e90a5ed5df54e71ec8f3194fcfffceba0d0b523c9b0",
+        "vllm/benchmarks/serve.py": "1406dd98d5af428842483cf926f8e7f98b97561f350f914a5ab612ee32c4c956",
+        "DeepSeek-V4-Flash-0731/config.json": "6c8f3d2d3b48707541b88f32f22ef3f0f8a6b57d8523281e2b8d3cdb0ae9a023",
+        "DeepSeek-V4-Flash-0731/tokenizer.json": "8f9f37ca37fdc4f5fd36d5cf4d3b0e8392edb4e894fd10cc0d70b4957c8633cf",
+        "site-packages/phase9_runtime_guard_20261210.py": "93bfc4910330fd241115306a08207d0c8dad8d4cba1fe75a1cf04062b936dd59",
+        "site-packages/gfx1151_steady_state_api.py": "3ae2ac01234c863cadb11c0d4851e8dcc482052eeddb12c28629b87e3bd44c80",
+        "sitecustomize.py": "e501f2a9c54712a18d32c063e16983c2ea574c2972251644efa536f6d79359a8",
+        "site-packages/hybrid_extension.py": "fd7c65e5fda8c3c66f3c3886d5a6c4dcebe481af96d06676967a1678a51a4267",
+        "site-packages/hybrid_observer.py": "73ad4018b855778b115b5849b44027a9b317cd8a44fa6bf029141769a03dce32"
+      },
+      "image_content_sha256": "5366b0997916021c1478679b9c55c67fcbea0f1556a0085b5ea5feb7cf92a6aa"
+    }
+  },
+  "speculative_config": {
+    "method": "dspark",
+    "num_speculative_tokens": 5,
+    "draft_sample_method": "greedy",
+    "num_speculative_tokens_per_batch_size": [
+      [
+        1,
+        5,
+        5
+      ],
+      [
+        6,
+        8,
+        0
+      ]
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "status": "COMPLETE_H6_CONFIGURATION_ABLATION",
+  "rows": 6,
+  "configuration_ablation": true,
+  "H_performance_acceptance_or_adoption": false,
+  "old_results_modified": false,
+  "no_host_API_GPU_network_actions": true
+}

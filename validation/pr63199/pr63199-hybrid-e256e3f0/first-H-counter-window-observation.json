@@ -1,0 +1,46 @@
+{
+  "status": "CPU_SOURCE_AND_COUNTER_OBSERVATION_NOT_A_DISPOSITION",
+  "original_status": "INCONCLUSIVE",
+  "original_reasons": [
+    "DSpark acceptance counters were not observed"
+  ],
+  "raw_sha256": "6d5d0fc5d62e4ae8ac7223826505c333c5a08fd5466aef76cc8f246c8ffe6813",
+  "before": {
+    "num_drafts": 108,
+    "num_draft_tokens": 540,
+    "num_accepted_tokens": 395,
+    "num_verified_tokens": 540
+  },
+  "after": {
+    "num_drafts": 284,
+    "num_draft_tokens": 1420,
+    "num_accepted_tokens": 1246,
+    "num_verified_tokens": 1420
+  },
+  "whole_command_delta_including_warmup": {
+    "num_drafts": 176,
+    "num_draft_tokens": 880,
+    "num_accepted_tokens": 851,
+    "num_verified_tokens": 880
+  },
+  "timed_only_snapshots_saved": false,
+  "CLI_source_condition": "spec_decode_stats exists only if both metric fetches succeeded AND timed delta_draft_tokens>0; result omits all spec_* fields otherwise",
+  "interpretation": "Counter series definitely observed and monotone across command; absence of raw timed spec_* is compatible with zero drafted tokens OR unavailable internal metric fetch; do not manufacture zeros/acceptance",
+  "requests": {
+    "status": "PASS",
+    "expected_total_delta": 7,
+    "observed_total_delta": 7,
+    "observed_length_delta": 7,
+    "delta_by_engine_finish_reason": {
+      "0:stop": 0,
+      "0:length": 7,
+      "0:abort": 0,
+      "0:error": 0,
+      "0:repetition": 0
+    },
+    "fixed_warmup_requests": 1,
+    "timed_requests": 6,
+    "extra_inference_or_missing_request_rejected": false,
+    "automatic_retry_or_acceptance": false
+  }
+}

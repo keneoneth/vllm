@@ -1,0 +1,32 @@
+{
+  "original_status": {
+    "status": "INCONCLUSIVE",
+    "reasons": [
+      "DSpark acceptance counters were not observed"
+    ],
+    "runtime_sha256": "85c4e16a33409f6cef49bc352d1320a1ca964ebb9011e4f394f83a9a086f4aea",
+    "protocol_sha256": "c50ebbaff3bc9300adb19ad38ffc3c5726244d913c7d39b1e03843d9349b6282"
+  },
+  "external_disposition": {
+    "status": "VALID_H",
+    "root_authorization": "Root approved H-only validation0b80f; missing timed acceptance is UNAVAILABLE, not zero",
+    "raw_and_original_validation_modified": false,
+    "artifact_sha256": {
+      "result.json": "6d5d0fc5d62e4ae8ac7223826505c333c5a08fd5466aef76cc8f246c8ffe6813",
+      "validation.json": "4144004f7277fdca36c0d4625af0cb0119f0afc7a0e2f633134c7b5fb99d9cd7",
+      "request-accounting.json": "e402d34eb0c52a528159061824fb406694f2de5065a1ded79902011fb2b6176f",
+      "identity-before.json": "977f835f722028825c62ed645375e35d90416b7919e26ade56c85c2d5fc41552",
+      "identity-after.json": "28fda8f99f09aca8ecdfc9931f6da4770981ff1d59453d3f03833de5ab364263",
+      "command.json": "e5985ef11c1e0c11751dae0058456e6af0d4895bd8b423a81e969e3edfcc8f19"
+    },
+    "timed_speculative_acceptance": "UNAVAILABLE",
+    "timed_draft_count": "UNAVAILABLE",
+    "not_a_zero_draft_proof": true,
+    "all_generic_numerical_length_error_protocol_checks": "VALID",
+    "actual_full_H_policy_both_rank_transition_and_observer_removal": "PASS",
+    "exact_successful_request_delta": 7,
+    "fixed_B_validation_changed": false,
+    "new_timing_or_retry": false,
+    "configuration_ablation_not_kernel_only_gain": true
+  }
+}
