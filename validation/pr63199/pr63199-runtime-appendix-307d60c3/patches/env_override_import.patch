@@ -1,0 +1,13 @@
+--- a/vllm/env_override.py
++++ b/vllm/env_override.py
+@@ -153,7 +153,9 @@
+ 
+ 
+ _maybe_set_cuda_compatibility_path()
+-_maybe_promote_torch_symbols_for_rocm()
++# Disable early global libtorch promotion on this pinned serving runtime.
++# The normal Torch import owns ROCm library initialization.
++# _maybe_promote_torch_symbols_for_rocm()
+ 
+ import torch
+ 

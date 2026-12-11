@@ -1,0 +1,163 @@
+"""Bounded configured-native adaptation of sealed19; CPU plan unless --go."""
+import argparse
+from datetime import datetime, timezone
+import hashlib
+import importlib.metadata
+import importlib.util
+import json
+import os
+from pathlib import Path
+import statistics
+import sys
+import traceback
+
+NATIVE='891ad67085e0f448d48230cf13bdb946df936fa2fc69b3d0fda00188499ae17f'
+PACKAGE='25da3b48e5a29a4393cc1f9b0db317f6ed9296cba84958ae0db008ef248f6a90'
+PROVIDER='ac6d02147249a76b90c64320244805af2c5d32d052255a67bbea9614e23bb781'
+SOURCE='d4c192fdccadbdd79f999f6e05dcbefd20a9d0cb'
+BASE14='8efa78c05f5e660c90d2d6be1bb3335c568e258cfa87e8144c87bad5bfcf1fde'
+SEALED19='e02db9d8528e6703abe6201e40eca6b7104e435e79104f57b4dfd3b81cc93a46'
+BENCHMARK='cadbbac4b50101f52df63f61ef54380a735867f25814310323e252d97d780ca0'
+TIMER='f87bfc0a0dedb3d0cba1b43369eb581c90288f150935e64f6d0575a5042397a0'
+BF16=[(6,1536,4096),(8,1536,4096),(6,4096,4096),(8,4096,4096),
+      (6,16384,1024),(8,16384,1024),(7,2176,4096),(8,512,2048)]
+BOUNDARY=[(8,1536,8192),(8,4096,8192),(4,2176,16384),(4,8192,16384)]
+SENTINELS=[(6,2176,6144),(7,4096,8192),(5,4096,12288)]
+GRAPH={(6,1536,4096),(7,2176,4096),(8,512,2048),(8,1536,8192),(4,2176,16384)}
+
+
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+
+def save(p,x):Path(p).write_text(json.dumps(x,indent=2,allow_nan=False,default=str)+'\n')
+
+
+def load(name,path,expected):
+    assert sha(path)==expected,'Verified helper changed: '+str(path)
+    spec=importlib.util.spec_from_file_location(name,path);mod=importlib.util.module_from_spec(spec)
+    sys.modules[name]=mod;spec.loader.exec_module(mod);return mod
+
+
+def cpu_plan(sealed):
+    cases=[]
+    for group,shapes in [('bf16',BF16),('boundary',BOUNDARY)]:
+        for m,n,k in shapes:
+            auto=sealed.predict(m,n,k);stage='preconverted-bf16' if group=='bf16' else 'packed-fp8'
+            options=[('BF16_KW1',16,2,1),('BF16_Y4',16,4,auto[2]),('BF16_W8_Y4',8,4,auto[2])] if group=='bf16' else [('PACKED_KW1_Y2',16,2,1),('PACKED_KW1_Y4',16,4,1)]
+            arms=[];dedup=[]
+            for name,w,y,kw in options:
+                config={'waves':w,'y_tile':y,'k_waves':kw,'grid_size':20,'staging':stage,'pipeline':False}
+                resource=m*k*(2 if group=='bf16' else 1)+(w*m*y*4 if kw>1 else 0)
+                assert resource<=65536 and w%kw==0
+                if [w,y,kw,20,2 if group=='bf16' else 1,0]==auto:dedup.append(name)
+                else:arms.append({'id':name,'config':config,'LDS_bytes':resource})
+            cases.append({'group':group,'m':m,'n':n,'k':k,'AUTO':auto,'new_arms':arms,'deduplicated_equal_AUTO':dedup,
+                'current_control':'native_AUTO' if group=='bf16' or m<=5 else 'current_provider_fallback',
+                'changing_inputs':(m,n,k) in GRAPH})
+    assert len(cases)==12 and sum(len(x['new_arms']) for x in cases)==27
+    assert sum(len(x['deduplicated_equal_AUTO']) for x in cases)==5
+    return {'state':'PREPARED_NO_GPU','source_revision':SOURCE,'provider_sha256':PROVIDER,'native_sha256':NATIVE,
+        'package_manifest_sha256':PACKAGE,'cases':cases,'timing':{'captured_calls':64,'replays':8,'rounds':3,'order':'original/control/new arms; reverse; original order','timer_function_sha256':'1433107657490f0d8a4dbeaaeb6df66b04d0685d0720360487bd9896358a06a5'},
+        'metadata_only':[{'m':m,'n':n,'k':k,'AUTO':sealed.predict(m,n,k)} for m,n,k in SENTINELS],
+        'tolerance':{'rtol':.05,'atol':.1},'pad_columns':256,'scope':'12representatives/27newarms; no production edits; Direct is current-control/fallback evidence, never a native-win promotion; all-case selection/robust followup/E2E remain separate'}
+
+
+def run(args,plan,sealed):
+    assert all((args.base14,args.benchmark,args.timer_reference,args.package_manifest,args.package_root,args.output,args.role))
+    assert not args.output.exists(),'Preserve all prior attempts'
+    args.output.mkdir(parents=True);manifest={**plan,'state':'STARTING','role':args.role,'group':args.group,'script_sha256':sha(__file__),'results':[],'started_utc':datetime.now(timezone.utc).isoformat(),
+        'pid':os.getpid(),'start_ticks':(Path('/proc')/str(os.getpid())/'stat').read_text().rsplit(')',1)[1].split()[19]}
+    save(args.output/'manifest.json',manifest)
+    try:
+        assert sha(args.package_manifest)==PACKAGE
+        lines=args.package_manifest.read_text().splitlines();assert len(lines)==3971
+        for line in lines:
+            digest,name=line.split('  ',1);assert not Path(name).is_absolute() and '..' not in Path(name).parts
+            assert sha(Path(args.package_root)/name)==digest,'Package differs: '+name
+        assert not os.environ.get('HSA_TOOLS_LIB')
+        base=load('configured_study_sealed14',args.base14,BASE14)
+        import amdsmi
+        amdsmi.amdsmi_init()
+        import torch,vllm,vllm._rocm_C
+        assert Path(vllm.__file__).resolve().is_relative_to(Path(args.package_root)/'vllm')
+        assert Path(torch.__file__).resolve().is_relative_to('${PYTHON_ENV}') and sha(vllm._rocm_C.__file__)==NATIVE
+        mod=load('configured_study_sealed_benchmark',args.benchmark,BENCHMARK);base.torch,base.module=torch,mod
+        assert mod._MAX_M==8
+        assert sha(args.timer_reference)==TIMER
+        text=base.function_text(args.timer_reference,'bench_graph_calls_wall');assert hashlib.sha256(text.encode()).hexdigest()==plan['timing']['timer_function_sha256']
+        exec(compile(text,str(args.timer_reference),'exec'),base.__dict__)
+        props=torch.cuda.get_device_properties(0);assert props.gcnArchName.startswith('gfx1151') and props.multi_processor_count==20 and props.shared_memory_per_block==65536
+        deps={name:importlib.metadata.version(name) for name in ('torch','triton','amd-aiter','ray','transformers')}
+        assert deps['torch']=='2.13.0+rocm10.0.0' and deps['triton']=='3.8.0+git4cff872c.rocm10.0.0' and deps['amd-aiter']=='0.1.31+rocm10.0.0.torch2.13.93e1cb6.d20261208'
+        manifest.update(state='RUNNING',actual_vllm_origin=vllm.__file__,actual_torch_origin=torch.__file__,dependencies=deps,arch=props.gcnArchName,CU=20,LDS=65536)
+        getter=torch.ops._rocm_C.wvSplitKQBlockScaleConfig
+        for x in plan['metadata_only']:assert list(getter(x['m'],x['n'],x['k'],20,65536))==x['AUTO']
+        save(args.output/'metadata-preservation.json',plan['metadata_only'])
+        from aiter.ops.triton.utils.gemm_config_utils import get_gemm_config
+        for item in plan['cases']:
+            if args.group!='all' and item['group']!=args.group:continue
+            m,n,k=item['m'],item['n'],item['k'];row={**item,'state':'STARTED','seed':20261211+m*100000+n+k,'variants':{}}
+            path=args.output/f'M{m}_N{n}_K{k}.json';save(path,row);manifest['results'].append(row)
+            torch.manual_seed(row['seed']);case=mod.make_case(m,n,256,k);assert case[1].stride()==(k+256,1)
+            row['prepared_same_tensors']=[{'shape':list(t.shape),'stride':list(t.stride()),'dtype':str(t.dtype),'storage_offset':t.storage_offset(),'alignment_mod16':t.data_ptr()%16} for t in case]
+            original=mod._make_provider_dispatch_spec('PROVIDER_UPSTREAM_AUTO',case);assert original.selected_kernel!='RocmGfx1151SkinnyFp8BlockScaledMMKernel'
+            cfg,tuned=get_gemm_config('GEMM-A8W8_BLOCKSCALE',m,n,k)
+            row['original_AUTO']={'selected_kernel':original.selected_kernel,'dispatch_path':original.dispatch_path,'AITER_shape_tuned_predicate':mod.rocm_aiter_ops.is_triton_gemm_w8a8_tuned(n,k),'actual_M_AITER_config':cfg,'actual_M_AITER_tuned':tuned}
+            actual=list(getter(m,n,k,20,65536));assert actual==item['AUTO'];row['actual_AUTO']=actual
+            functions={'original':original.call_factory(case)}
+            row['resolved_calls']={'original':{'selected_kernel':original.selected_kernel,'dispatch_path':original.dispatch_path}}
+            fallback_alias=item['current_control']=='current_provider_fallback'
+            if fallback_alias:
+                functions['current']=functions['original'];row['current_selected_kernel']=original.selected_kernel
+                row['timing_aliases']={'current':'original; source-derived R4 M8 Direct-region fallback, no duplicated GPU timing'}
+                row['resolved_calls']['current']={'alias':'original','native_invocation_claimed':False}
+            else:
+                control=mod._make_direct_dispatch_spec('NATIVE_DEFAULT',20,candidate=None)
+                functions['current']=control.call_factory(case);row['current_selected_kernel']=control.selected_kernel
+                row['resolved_calls']['current']={'selected_symbol':control.selected_kernel,'dispatch_path':control.dispatch_path}
+            for arm in item['new_arms']:
+                config=arm['config'];assert mod.total_lds_bytes(config['staging'],waves=config['waves'],k_waves=config['k_waves'],m=m,k=k,y_tile=config['y_tile'])==arm['LDS_bytes']
+                dispatch=mod._make_direct_dispatch_spec('MANUAL',20,candidate=None,configured_launch=config)
+                assert dispatch.selected_kernel=='wvSplitKQBlockScaleConfigured'
+                functions[arm['id']]=dispatch.call_factory(case)
+                row['resolved_calls'][arm['id']]={'selected_symbol':dispatch.selected_kernel,'configured_launch':config,'helper_dispatch_path_label':dispatch.dispatch_path,'note':'Actual configured symbol/config is authoritative; helper native_default label follows candidate=None'}
+            outputs={'FP32_reference':base.reference(case),'original':functions['original']()};torch.cuda.synchronize()
+            raw=args.output/f'M{m}_N{n}_K{k}-outputs.pt'
+            row['original_errors_vs_reference']=base.errors(outputs['original'],outputs['FP32_reference'])
+            torch.save({label:t.cpu() for label,t in outputs.items()},raw);row['raw_outputs_sha256']=sha(raw);save(path,row)
+            torch.testing.assert_close(outputs['original'].float(),outputs['FP32_reference'],rtol=.05,atol=.1,check_dtype=False)
+            for name,fn in list(functions.items())[1:]:
+                row['active_variant']=name;save(path,row)
+                outputs[name]=outputs['original'] if fallback_alias and name=='current' else fn();torch.cuda.synchronize()
+                row['variants'][name]={'errors_vs_original':base.errors(outputs[name],outputs['original']),'errors_vs_FP32_reference':base.errors(outputs[name],outputs['FP32_reference'])}
+                torch.save({label:t.cpu() for label,t in outputs.items()},raw);row['raw_outputs_sha256']=sha(raw);save(path,row)
+                for expected in (outputs['original'],outputs['FP32_reference']):torch.testing.assert_close(outputs[name],expected,rtol=.05,atol=.1,check_dtype=False)
+                if item['changing_inputs'] and name!='current':row['variants'][name]['changing_input_graph']=base.graph_changed_inputs(case,functions['original'],fn,args.output/f'M{m}_N{n}_K{k}-{name}-graph.pt')
+            labels=[name for name in functions if not (fallback_alias and name=='current')];samples={name:[] for name in labels}
+            for order in (labels,list(reversed(labels)),labels):
+                for name in order:samples[name].append(base.bench_graph_calls_wall([functions[name]]*64,replays=8))
+            if fallback_alias:samples['current']=list(samples['original'])
+            means={name:statistics.mean(values) for name,values in samples.items()}
+            row.update(state='PASS',correctness='PASS_BEFORE_TIMING',samples_us=samples,mean_us=means,
+                speedup_vs_original={name:means['original']/value for name,value in means.items()},
+                speedup_vs_current={name:means['current']/value for name,value in means.items()})
+            save(path,row);save(args.output/'manifest.json',manifest);print('CASE_RESULT '+json.dumps(row),flush=True)
+        manifest['state']='PASS_BOUNDED_CONFIGURED_STUDY'
+    except BaseException as exc:manifest.update(state='STOPPED_FIRST_CONCRETE_ERROR',error=repr(exc),traceback=traceback.format_exc())
+    manifest.update(finished_utc=datetime.now(timezone.utc).isoformat(),completed_cases=sum(x['state']=='PASS' for x in manifest['results']))
+    save(args.output/'manifest.json',manifest);save(args.output/'results.json',manifest['results'])
+    print(json.dumps({'state':manifest['state'],'completed_cases':manifest['completed_cases']}),flush=True)
+    return 0 if manifest['state']=='PASS_BOUNDED_CONFIGURED_STUDY' else 1
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--go',action='store_true')
+    for name in ('staged19','base14','benchmark','timer-reference','package-manifest','output'):parser.add_argument('--'+name,type=Path)
+    parser.add_argument('--package-root',choices=('${PACKAGE_ROOT}','${ALTERNATE_PACKAGE_ROOT}'));parser.add_argument('--group',choices=('bf16','boundary','all'),default='all');parser.add_argument('--role',choices=('head','worker'))
+    args=parser.parse_args();sealed=load('configured_study_sealed19',args.staged19,SEALED19);plan=cpu_plan(sealed)
+    if args.go:return run(args,plan,sealed)
+    if args.output:assert not args.output.exists();save(args.output,plan)
+    print(json.dumps({'GPU_actions':0,'cases':12,'new_arms':27,'deduplicated':5}));return 0
+
+
+if __name__=='__main__':raise SystemExit(main())

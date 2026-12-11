@@ -1,0 +1,10 @@
+{
+  "old_targets": 81,
+  "new_targets": 81,
+  "edge_differences": [],
+  "changed_variable_names": [
+    "TARGET_COMPILE_PDB",
+    "TARGET_PDB"
+  ],
+  "compiler_defines_includes_flags_link_unchanged": true
+}

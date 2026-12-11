@@ -1,0 +1,57 @@
+{
+  "source_revision": "307d60c33adfd2626e2dc7f5aa02061e0b352d74",
+  "source_base_revision": "700f104e3302b695ca874ec234de6ae1fc150bc8",
+  "candidate_delta_sha256": "a8bb6843e37b09426a0a828b83c97143f5e28ca2cd2abb02a55d6b66d68f8da2",
+  "launcher_files_sha256": {
+    "start-server.sh": "c64022d14b8e9138e41f453f307004493caf0fd7f0d25371897a6fad8ed77099",
+    "common.sh": "11f33218493ac8c9b3b36c813fcafb1abd92692a2a310b1476fc26968096a654",
+    "start-ray.sh": "40596dd829ce78b5328f40f14c52738947c36451617d34ed83aaa9d5bca3f3c3"
+  },
+  "pair_alias": "fixed_pair",
+  "environment": {
+    "GPU_MEMORY_UTILIZATION": "0.79",
+    "MAX_MODEL_LEN": "100000",
+    "MAX_NUM_BATCHED_TOKENS": "9216",
+    "MAX_NUM_SEQS": "8",
+    "EXTENSIBLE_KV_CACHE": "0",
+    "VLLM_AMDSMI_PREINIT": "1",
+    "RAY_MEMORY_MONITOR_REFRESH_MS": "0",
+    "WORKER_EXTENSION_CLS": "gfx1151_steady_state_api.ApiRuntimeMitigationExtension",
+    "REASONING_PARSER": "deepseek_v4"
+  },
+  "compilation_config": {
+    "cudagraph_mode": "FULL_AND_PIECEWISE",
+    "cudagraph_capture_sizes": [
+      4,
+      8
+    ]
+  },
+  "roles": {
+    "role_a": {
+      "file_sha256": {
+        "vllm/_rocm_C.abi3.so": "891ad67085e0f448d48230cf13bdb946df936fa2fc69b3d0fda00188499ae17f",
+        "vllm/model_executor/kernels/linear/fp8/rocm_gfx1151.py": "52d5093ea560ecee680af3c5499eedbae3874a10a08548aaa6c1bcf69754ee65",
+        "vllm/model_executor/kernels/linear/__init__.py": "73d3fc3876f412fc72995e90a5ed5df54e71ec8f3194fcfffceba0d0b523c9b0",
+        "vllm/benchmarks/serve.py": "1406dd98d5af428842483cf926f8e7f98b97561f350f914a5ab612ee32c4c956",
+        "DeepSeek-V4-Flash-0731/config.json": "6c8f3d2d3b48707541b88f32f22ef3f0f8a6b57d8523281e2b8d3cdb0ae9a023",
+        "DeepSeek-V4-Flash-0731/tokenizer.json": "8f9f37ca37fdc4f5fd36d5cf4d3b0e8392edb4e894fd10cc0d70b4957c8633cf",
+        "site-packages/phase9_runtime_guard_20261210.py": "93bfc4910330fd241115306a08207d0c8dad8d4cba1fe75a1cf04062b936dd59",
+        "site-packages/gfx1151_steady_state_api.py": "3ae2ac01234c863cadb11c0d4851e8dcc482052eeddb12c28629b87e3bd44c80"
+      },
+      "image_content_sha256": "40f74c71e0cfd8c99ce3a89e2219acdc44a42ef068843ff683f4f0f0ca15222a"
+    },
+    "role_b": {
+      "file_sha256": {
+        "vllm/_rocm_C.abi3.so": "891ad67085e0f448d48230cf13bdb946df936fa2fc69b3d0fda00188499ae17f",
+        "vllm/model_executor/kernels/linear/fp8/rocm_gfx1151.py": "52d5093ea560ecee680af3c5499eedbae3874a10a08548aaa6c1bcf69754ee65",
+        "vllm/model_executor/kernels/linear/__init__.py": "73d3fc3876f412fc72995e90a5ed5df54e71ec8f3194fcfffceba0d0b523c9b0",
+        "vllm/benchmarks/serve.py": "1406dd98d5af428842483cf926f8e7f98b97561f350f914a5ab612ee32c4c956",
+        "DeepSeek-V4-Flash-0731/config.json": "6c8f3d2d3b48707541b88f32f22ef3f0f8a6b57d8523281e2b8d3cdb0ae9a023",
+        "DeepSeek-V4-Flash-0731/tokenizer.json": "8f9f37ca37fdc4f5fd36d5cf4d3b0e8392edb4e894fd10cc0d70b4957c8633cf",
+        "site-packages/phase9_runtime_guard_20261210.py": "93bfc4910330fd241115306a08207d0c8dad8d4cba1fe75a1cf04062b936dd59",
+        "site-packages/gfx1151_steady_state_api.py": "3ae2ac01234c863cadb11c0d4851e8dcc482052eeddb12c28629b87e3bd44c80"
+      },
+      "image_content_sha256": "62be56627a67722557fd0d2f1a864fdae49adc4e16fa916002fae43883b3135a"
+    }
+  }
+}

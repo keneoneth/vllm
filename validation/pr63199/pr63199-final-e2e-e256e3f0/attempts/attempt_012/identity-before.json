@@ -1,0 +1,100 @@
+{
+  "role_a": {
+    "hashes": {
+      "vllm/_rocm_C.abi3.so": "891ad67085e0f448d48230cf13bdb946df936fa2fc69b3d0fda00188499ae17f",
+      "vllm/model_executor/kernels/linear/fp8/rocm_gfx1151.py": "52d5093ea560ecee680af3c5499eedbae3874a10a08548aaa6c1bcf69754ee65",
+      "vllm/model_executor/kernels/linear/__init__.py": "73d3fc3876f412fc72995e90a5ed5df54e71ec8f3194fcfffceba0d0b523c9b0",
+      "vllm/benchmarks/serve.py": "1406dd98d5af428842483cf926f8e7f98b97561f350f914a5ab612ee32c4c956",
+      "DeepSeek-V4-Flash-0731/config.json": "6c8f3d2d3b48707541b88f32f22ef3f0f8a6b57d8523281e2b8d3cdb0ae9a023",
+      "DeepSeek-V4-Flash-0731/tokenizer.json": "8f9f37ca37fdc4f5fd36d5cf4d3b0e8392edb4e894fd10cc0d70b4957c8633cf",
+      "site-packages/phase9_runtime_guard_20261210.py": "93bfc4910330fd241115306a08207d0c8dad8d4cba1fe75a1cf04062b936dd59",
+      "site-packages/gfx1151_steady_state_api.py": "3ae2ac01234c863cadb11c0d4851e8dcc482052eeddb12c28629b87e3bd44c80"
+    },
+    "image_content_sha256": "40f74c71e0cfd8c99ce3a89e2219acdc44a42ef068843ff683f4f0f0ca15222a",
+    "API_port_owned": true,
+    "native_module_mapped": true,
+    "runtime_guard": {
+      "rank": null,
+      "armed": null,
+      "live_expandable_segments": null,
+      "pre_logits_sync": null,
+      "cuda_pynccl_overrides_changed": null
+    },
+    "observed_hook_minimum_counts": {},
+    "actor_start_identity_matched": null,
+    "runtime_guard_stage": "NO_PER_ROW_GUARD_PROBE",
+    "actual_server_argv": [
+      "${EXECUTABLE}",
+      "${VLLM_ENTRYPOINT}",
+      "serve",
+      "DeepSeek-V4-Flash-0731",
+      "--host",
+      "${LISTEN_ADDRESS}",
+      "--port",
+      "${API_PORT}",
+      "--served-model-name",
+      "dsv4-flash",
+      "--trust-remote-code",
+      "--tokenizer-mode",
+      "deepseek_v4",
+      "--tensor-parallel-size",
+      "2",
+      "--distributed-executor-backend",
+      "ray",
+      "--worker-extension-cls",
+      "gfx1151_steady_state_api.ApiRuntimeMitigationExtension",
+      "--kv-cache-dtype",
+      "fp8",
+      "--no-enable-extensible-kv-cache",
+      "--gpu-memory-utilization",
+      "0.79",
+      "--max-model-len",
+      "100000",
+      "--max-num-batched-tokens",
+      "9216",
+      "--max-num-seqs",
+      "8",
+      "--disable-prefix-caching",
+      "--api-key",
+      "${CREDENTIAL_OMITTED}",
+      "--speculative-config",
+      "{\"method\":\"dspark\",\"num_speculative_tokens\":5,\"draft_sample_method\":\"greedy\"}",
+      "--reasoning-parser",
+      "deepseek_v4",
+      "--compilation-config",
+      "{\"cudagraph_mode\":\"FULL_AND_PIECEWISE\",\"cudagraph_capture_sizes\":[4,8]}"
+    ],
+    "actual_environment": {
+      "VLLM_USE_BREAKABLE_CUDAGRAPH": "1",
+      "VLLM_USE_V2_MODEL_RUNNER": "1",
+      "VLLM_ROCM_USE_AITER": "1",
+      "VLLM_DISABLED_KERNELS": "RocmGfx1151SkinnyFp8BlockScaledMMKernel",
+      "HSA_TOOLS_LIB": null
+    }
+  },
+  "role_b": {
+    "hashes": {
+      "vllm/_rocm_C.abi3.so": "891ad67085e0f448d48230cf13bdb946df936fa2fc69b3d0fda00188499ae17f",
+      "vllm/model_executor/kernels/linear/fp8/rocm_gfx1151.py": "52d5093ea560ecee680af3c5499eedbae3874a10a08548aaa6c1bcf69754ee65",
+      "vllm/model_executor/kernels/linear/__init__.py": "73d3fc3876f412fc72995e90a5ed5df54e71ec8f3194fcfffceba0d0b523c9b0",
+      "vllm/benchmarks/serve.py": "1406dd98d5af428842483cf926f8e7f98b97561f350f914a5ab612ee32c4c956",
+      "DeepSeek-V4-Flash-0731/config.json": "6c8f3d2d3b48707541b88f32f22ef3f0f8a6b57d8523281e2b8d3cdb0ae9a023",
+      "DeepSeek-V4-Flash-0731/tokenizer.json": "8f9f37ca37fdc4f5fd36d5cf4d3b0e8392edb4e894fd10cc0d70b4957c8633cf",
+      "site-packages/phase9_runtime_guard_20261210.py": "93bfc4910330fd241115306a08207d0c8dad8d4cba1fe75a1cf04062b936dd59",
+      "site-packages/gfx1151_steady_state_api.py": "3ae2ac01234c863cadb11c0d4851e8dcc482052eeddb12c28629b87e3bd44c80"
+    },
+    "image_content_sha256": "62be56627a67722557fd0d2f1a864fdae49adc4e16fa916002fae43883b3135a",
+    "API_port_owned": null,
+    "native_module_mapped": true,
+    "runtime_guard": {
+      "rank": null,
+      "armed": null,
+      "live_expandable_segments": null,
+      "pre_logits_sync": null,
+      "cuda_pynccl_overrides_changed": null
+    },
+    "observed_hook_minimum_counts": {},
+    "actor_start_identity_matched": null,
+    "runtime_guard_stage": "NO_PER_ROW_GUARD_PROBE"
+  }
+}

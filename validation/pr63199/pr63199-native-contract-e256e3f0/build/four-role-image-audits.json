@@ -1,0 +1,80 @@
+{
+  "status": "FOUR_ROLE_R6_CPU_NATIVE_PACKAGE_AUDITS_PASS_NOT_DEPLOYED",
+  "source_revision": "e256e3f01f458c7d56c486e0d69ed247913e511f",
+  "provider_sha256": "2c139199102362d672763321c1b034814d6bc69fad7faec262cc215d0cd3f3d4",
+  "native_sha256": "5cff75e55842b70b945f24f82c06573fca38c4949a47e3ec03729a93e10abf8d",
+  "package_manifest_sha256": "e9ac53da8c9508d3b5446c9b45c705b8cbf844b9fd37eff02efc1c3071f2eef0",
+  "GPU_code_byte_identical": true,
+  "roles": {
+    "role_a": {
+      "status": "PASS_CPU_NATIVE_ONLY_R6_IMAGE_NOT_DEPLOYED",
+      "source_revision": "e256e3f01f458c7d56c486e0d69ed247913e511f",
+      "provider_sha256": "2c139199102362d672763321c1b034814d6bc69fad7faec262cc215d0cd3f3d4",
+      "native_sha256": "5cff75e55842b70b945f24f82c06573fca38c4949a47e3ec03729a93e10abf8d",
+      "package_manifest_sha256": "e9ac53da8c9508d3b5446c9b45c705b8cbf844b9fd37eff02efc1c3071f2eef0",
+      "changed_package_files": [
+        "vllm/_rocm_C.abi3.so"
+      ],
+      "all_other_3970_files_unchanged": true,
+      "added_image_bytes": 35536332,
+      "added_layers": 1,
+      "configuration_inherited_except_declared_labels": true,
+      "runtime_dependencies_helpers_exact_R5": true,
+      "native7_CPU_loaded": true,
+      "GPU_or_model_requests": false
+    },
+    "role_b": {
+      "status": "PASS_CPU_NATIVE_ONLY_R6_IMAGE_NOT_DEPLOYED",
+      "source_revision": "e256e3f01f458c7d56c486e0d69ed247913e511f",
+      "provider_sha256": "2c139199102362d672763321c1b034814d6bc69fad7faec262cc215d0cd3f3d4",
+      "native_sha256": "5cff75e55842b70b945f24f82c06573fca38c4949a47e3ec03729a93e10abf8d",
+      "package_manifest_sha256": "e9ac53da8c9508d3b5446c9b45c705b8cbf844b9fd37eff02efc1c3071f2eef0",
+      "changed_package_files": [
+        "vllm/_rocm_C.abi3.so"
+      ],
+      "all_other_3970_files_unchanged": true,
+      "added_image_bytes": 35536331,
+      "added_layers": 1,
+      "configuration_inherited_except_declared_labels": true,
+      "runtime_dependencies_helpers_exact_R5": true,
+      "native7_CPU_loaded": true,
+      "GPU_or_model_requests": false
+    },
+    "role_c": {
+      "status": "PASS_CPU_NATIVE_ONLY_R6_IMAGE_NOT_DEPLOYED",
+      "source_revision": "e256e3f01f458c7d56c486e0d69ed247913e511f",
+      "provider_sha256": "2c139199102362d672763321c1b034814d6bc69fad7faec262cc215d0cd3f3d4",
+      "native_sha256": "5cff75e55842b70b945f24f82c06573fca38c4949a47e3ec03729a93e10abf8d",
+      "package_manifest_sha256": "e9ac53da8c9508d3b5446c9b45c705b8cbf844b9fd37eff02efc1c3071f2eef0",
+      "changed_package_files": [
+        "vllm/_rocm_C.abi3.so"
+      ],
+      "all_other_3970_files_unchanged": true,
+      "added_image_bytes": 35536334,
+      "added_layers": 1,
+      "configuration_inherited_except_declared_labels": true,
+      "runtime_dependencies_helpers_exact_R5": true,
+      "native7_CPU_loaded": true,
+      "GPU_or_model_requests": false
+    },
+    "role_d": {
+      "status": "PASS_CPU_NATIVE_ONLY_R6_IMAGE_NOT_DEPLOYED",
+      "source_revision": "e256e3f01f458c7d56c486e0d69ed247913e511f",
+      "provider_sha256": "2c139199102362d672763321c1b034814d6bc69fad7faec262cc215d0cd3f3d4",
+      "native_sha256": "5cff75e55842b70b945f24f82c06573fca38c4949a47e3ec03729a93e10abf8d",
+      "package_manifest_sha256": "e9ac53da8c9508d3b5446c9b45c705b8cbf844b9fd37eff02efc1c3071f2eef0",
+      "changed_package_files": [
+        "vllm/_rocm_C.abi3.so"
+      ],
+      "all_other_3970_files_unchanged": true,
+      "added_image_bytes": 35536334,
+      "added_layers": 1,
+      "configuration_inherited_except_declared_labels": true,
+      "runtime_dependencies_helpers_exact_R5": true,
+      "native7_CPU_loaded": true,
+      "GPU_or_model_requests": false
+    }
+  },
+  "actual_machine_image_tag_ID_origin_and_build_paths_omitted": true,
+  "publication_or_deployment_claimed": false
+}

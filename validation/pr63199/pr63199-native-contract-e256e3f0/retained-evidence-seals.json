@@ -1,0 +1,10 @@
+{
+  "retained385_manifest": {
+    "sha256": "5b6de2325a2f29ac1d5bebd4fd8e23b129c7cb13b6fe82a0545d6b6d300dd981",
+    "scope": "Retained immutable public catalogue manifest; original measured revisions/native/timings remain unchanged"
+  },
+  "retained231_manifest": {
+    "sha256": "ba0755ad5498a2e793bd570f8b57e40f52e525f63f0651d702e9e3fb8dd1df2d",
+    "scope": "Retained immutable public catalogue manifest; original measured revisions/native/timings remain unchanged"
+  }
+}

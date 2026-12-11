@@ -1,0 +1,52 @@
+{
+  "workload_id": "S1-dspark-baseline-long-C5",
+  "group": "A",
+  "status": "VALID",
+  "source_revision": "307d60c33adfd2626e2dc7f5aa02061e0b352d74",
+  "runtime_sha256": "4f6a7c520deb9e6e06280fba64989342465997aa8cd392c2c4c425ad737df550",
+  "protocol_sha256": "c50ebbaff3bc9300adb19ad38ffc3c5726244d913c7d39b1e03843d9349b6282",
+  "error_count": 0,
+  "timeout_count": 0,
+  "metrics": {
+    "request_throughput": 0.010107226508714017,
+    "output_throughput": 10.349799944923154,
+    "total_token_throughput": 93.14819950430838,
+    "mean_ttft_ms": 232419.71235419915,
+    "median_ttft_ms": 231831.84435399744,
+    "std_ttft_ms": 105348.01081720299,
+    "p50_ttft_ms": 231831.84435399744,
+    "p90_ttft_ms": 351938.38832760084,
+    "p95_ttft_ms": 366969.98206380085,
+    "p99_ttft_ms": 378995.25705276086,
+    "mean_tpot_ms": 256.04397341701065,
+    "median_tpot_ms": 256.95255569990644,
+    "std_tpot_ms": 102.5866638648603,
+    "p50_tpot_ms": 256.95255569990644,
+    "p90_tpot_ms": 371.75902994604365,
+    "p95_tpot_ms": 385.7969933219978,
+    "p99_tpot_ms": 397.0273640227611,
+    "mean_itl_ms": 1476.5106246088042,
+    "median_itl_ms": 640.3603679937078,
+    "std_itl_ms": 7829.134080107611,
+    "p50_itl_ms": 640.3603679937078,
+    "p90_itl_ms": 648.4025206009392,
+    "p95_itl_ms": 654.9003662010363,
+    "p99_itl_ms": 72734.34622539961,
+    "mean_e2el_ms": 494352.697159801,
+    "median_e2el_ms": 494694.201323,
+    "std_e2el_ms": 456.2996450782834,
+    "p50_e2el_ms": 494694.201323,
+    "p90_e2el_ms": 494694.90497820225,
+    "p95_e2el_ms": 494695.1036926024,
+    "p99_e2el_ms": 494695.26266412257
+  },
+  "reasons": [],
+  "native_sha256": {
+    "role_a": {
+      "vllm/_rocm_C.abi3.so": "891ad67085e0f448d48230cf13bdb946df936fa2fc69b3d0fda00188499ae17f"
+    },
+    "role_b": {
+      "vllm/_rocm_C.abi3.so": "891ad67085e0f448d48230cf13bdb946df936fa2fc69b3d0fda00188499ae17f"
+    }
+  }
+}

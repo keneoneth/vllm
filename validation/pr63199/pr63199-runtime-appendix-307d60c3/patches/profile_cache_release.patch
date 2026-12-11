@@ -1,0 +1,33 @@
+--- a/vllm/models/deepseek_v4/amd/model.py
++++ b/vllm/models/deepseek_v4/amd/model.py
+@@ -20,6 +20,7 @@
+     get_pp_group,
+     get_tensor_model_parallel_world_size,
+ )
++from vllm.forward_context import get_forward_context, is_forward_context_available
+ from vllm.logger import init_logger
+ from vllm.model_executor.kernels.linear.mxfp8.aiter import (
+     AiterFlyDSLMxfp8LinearKernel,
+@@ -1391,6 +1392,12 @@
+         # (avoids computing hc_post twice when the last layer is also an aux
+         # layer).
+         final_aux_recon: torch.Tensor | None = None
++        release_profile_cache = (
++            current_platform.is_rocm()
++            and is_forward_context_available()
++            and get_forward_context().attn_metadata is None
++            and not torch.cuda.is_current_stream_capturing()
++        )
+         for idx, layer in enumerate(
+             islice(self.layers, self.start_layer, self.end_layer),
+             start=self.start_layer,
+@@ -1403,6 +1410,9 @@
+                 res_mix,
+                 residual,
+             )
++            if release_profile_cache:
++                # Release unused ROCm allocator blocks between dummy layers.
++                torch.accelerator.empty_cache()
+             if (idx + 1) in self.aux_hidden_state_layers:
+                 # On the unfused path the layer already applied hc_post,
+                 # so hidden_states is the reconstructed stream; on the fused

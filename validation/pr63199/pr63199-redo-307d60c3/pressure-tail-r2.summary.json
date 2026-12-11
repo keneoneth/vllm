@@ -1,0 +1,2104 @@
+{
+  "status": "NUMERICAL_PASS_WITH_SCOPED_MIXED_WORK_REGRESSION",
+  "environment": {
+    "vllm_version": "0.27.1.dev0+s2.g757b462c.r2",
+    "baseline_selection": "canonical PROVIDER_UPSTREAM_AUTO factory",
+    "torch": "2.13.0+rocm10.0.0",
+    "hip": "7.15.26333",
+    "gpu": "AMD Radeon 8060S Graphics",
+    "arch": "gfx1151",
+    "cu": 20,
+    "lds": 65536,
+    "shared_memory_per_multiprocessor": 65536,
+    "max_threads_per_multiprocessor": 2048,
+    "timing": "synchronized_wall_clock",
+    "loops": 128,
+    "repeats": 7,
+    "rotations": 16,
+    "pad_cols": 256,
+    "memory_pressure": "calibrated adds over128MiB source/output",
+    "compute_pressure": "calibrated FP32 1024x1024 GEMMs",
+    "pressure_target_ratio": 0.75,
+    "pressure_stream": "independent equal-priority stream, same per-case work for all routes"
+  },
+  "summary": {
+    "passes": 9,
+    "failures": [],
+    "old_system_libc10_loaded": false,
+    "elapsed_s": 44.1
+  },
+  "raw_samples": 189,
+  "completion_query_disagreements": 0,
+  "rows": [
+    {
+      "m": 5,
+      "n": 1536,
+      "k": 4096,
+      "mode": "rotating16",
+      "configs": {
+        "old": {
+          "waves": 16,
+          "y_tile": 2,
+          "k_waves": 2,
+          "grid_size": 20,
+          "staging": "preconverted-bf16",
+          "pipeline": 0
+        },
+        "resource": {
+          "waves": 16,
+          "y_tile": 2,
+          "k_waves": 2,
+          "grid_size": 20,
+          "staging": "preconverted-bf16",
+          "pipeline": 0
+        }
+      },
+      "aiter_tuned": true,
+      "original_selected_kernel": "AiterFp8BlockLinearKernel",
+      "stress_calibration": {
+        "compute": {
+          "count": 36,
+          "unit_us": 570.199,
+          "batch_us": 11521.302,
+          "ratio": 0.749
+        }
+      },
+      "wall_us": {
+        "aiter": 187.8162,
+        "old": 113.1579,
+        "resource": 110.859
+      },
+      "enqueue_order": "none",
+      "pressure_finished_at_main": {
+        "aiter": {
+          "completed_at_main": 7,
+          "samples": 7
+        },
+        "old": {
+          "completed_at_main": 7,
+          "samples": 7
+        },
+        "resource": {
+          "completed_at_main": 7,
+          "samples": 7
+        }
+      },
+      "raw_timing_samples": {
+        "aiter": [
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 161.08296875,
+            "pressure_tail_us": 0.000703125,
+            "total_us": 161.083671875
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 208.8101796875,
+            "pressure_tail_us": 0.000546875,
+            "total_us": 208.8107265625
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 180.9649296875,
+            "pressure_tail_us": 0.000390625,
+            "total_us": 180.9653203125
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 212.8882265625,
+            "pressure_tail_us": 0.00046875,
+            "total_us": 212.8886953125
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 177.7402890625,
+            "pressure_tail_us": 0.00046875,
+            "total_us": 177.7407578125
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 215.8348359375,
+            "pressure_tail_us": 0.0003125,
+            "total_us": 215.8351484375
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 187.81621875,
+            "pressure_tail_us": 0.000390625,
+            "total_us": 187.816609375
+          }
+        ],
+        "old": [
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 141.947,
+            "pressure_tail_us": 0.000703125,
+            "total_us": 141.947703125
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 156.6433125,
+            "pressure_tail_us": 0.000625,
+            "total_us": 156.6439375
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 103.15184375,
+            "pressure_tail_us": 0.0003125,
+            "total_us": 103.15215625
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 113.1578671875,
+            "pressure_tail_us": 0.000390625,
+            "total_us": 113.1582578125
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 106.7264375,
+            "pressure_tail_us": 0.00046875,
+            "total_us": 106.72690625
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 113.24928125,
+            "pressure_tail_us": 0.0003984375,
+            "total_us": 113.2496796875
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 107.2090625,
+            "pressure_tail_us": 0.000390625,
+            "total_us": 107.209453125
+          }
+        ],
+        "resource": [
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 116.2900703125,
+            "pressure_tail_us": 0.0035234375,
+            "total_us": 116.29359375
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 156.0111875,
+            "pressure_tail_us": 0.000625,
+            "total_us": 156.0118125
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 101.1311796875,
+            "pressure_tail_us": 0.0005546875,
+            "total_us": 101.131734375
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 151.90975,
+            "pressure_tail_us": 0.00046875,
+            "total_us": 151.91021875
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 110.85903125,
+            "pressure_tail_us": 0.00046875,
+            "total_us": 110.8595
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 95.0801484375,
+            "pressure_tail_us": 0.0003125,
+            "total_us": 95.0804609375
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 110.79978125,
+            "pressure_tail_us": 0.0003125,
+            "total_us": 110.80009375
+          }
+        ]
+      },
+      "completion_timing": {
+        "aiter": {
+          "foreground_us": 187.8162,
+          "pressure_tail_us": 0.0005,
+          "total_us": 187.8166
+        },
+        "old": {
+          "foreground_us": 113.1579,
+          "pressure_tail_us": 0.0004,
+          "total_us": 113.1583
+        },
+        "resource": {
+          "foreground_us": 110.859,
+          "pressure_tail_us": 0.0005,
+          "total_us": 110.8595
+        }
+      },
+      "mixed_batch_resource_vs_aiter": 1.69419,
+      "resource_vs_old": 1.02074,
+      "resource_vs_aiter": 1.69419,
+      "elapsed_s": 3.0
+    },
+    {
+      "m": 5,
+      "n": 1536,
+      "k": 4096,
+      "mode": "rotating16_compute",
+      "configs": {
+        "old": {
+          "waves": 16,
+          "y_tile": 2,
+          "k_waves": 2,
+          "grid_size": 20,
+          "staging": "preconverted-bf16",
+          "pipeline": 0
+        },
+        "resource": {
+          "waves": 16,
+          "y_tile": 2,
+          "k_waves": 2,
+          "grid_size": 20,
+          "staging": "preconverted-bf16",
+          "pipeline": 0
+        }
+      },
+      "aiter_tuned": true,
+      "original_selected_kernel": "AiterFp8BlockLinearKernel",
+      "stress_calibration": {
+        "compute": {
+          "count": 36,
+          "unit_us": 570.199,
+          "batch_us": 11521.302,
+          "ratio": 0.749
+        }
+      },
+      "wall_us": {
+        "aiter": 242.6759,
+        "old": 182.387,
+        "resource": 172.3971
+      },
+      "enqueue_order": "pressure_first",
+      "pressure_finished_at_main": {
+        "aiter": {
+          "completed_at_main": 7,
+          "samples": 7
+        },
+        "old": {
+          "completed_at_main": 7,
+          "samples": 7
+        },
+        "resource": {
+          "completed_at_main": 7,
+          "samples": 7
+        }
+      },
+      "raw_timing_samples": {
+        "aiter": [
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 243.970171875,
+            "pressure_tail_us": 0.0134609375,
+            "total_us": 243.9836328125
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 242.6759453125,
+            "pressure_tail_us": 0.0143984375,
+            "total_us": 242.69034375
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 228.465078125,
+            "pressure_tail_us": 0.0133046875,
+            "total_us": 228.4783828125
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 228.9919296875,
+            "pressure_tail_us": 0.0115859375,
+            "total_us": 229.003515625
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 248.359796875,
+            "pressure_tail_us": 0.013234375,
+            "total_us": 248.37303125
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 258.2419296875,
+            "pressure_tail_us": 0.0128359375,
+            "total_us": 258.254765625
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 228.61528125,
+            "pressure_tail_us": 0.0110390625,
+            "total_us": 228.6263203125
+          }
+        ],
+        "old": [
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 182.387046875,
+            "pressure_tail_us": 0.01565625,
+            "total_us": 182.402703125
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 186.17978125,
+            "pressure_tail_us": 0.0120546875,
+            "total_us": 186.1918359375
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 186.30878125,
+            "pressure_tail_us": 0.0111875,
+            "total_us": 186.31996875
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 179.3067421875,
+            "pressure_tail_us": 0.0117421875,
+            "total_us": 179.318484375
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 170.74584375,
+            "pressure_tail_us": 0.0115078125,
+            "total_us": 170.7573515625
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 181.9261015625,
+            "pressure_tail_us": 0.0104140625,
+            "total_us": 181.936515625
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 184.500703125,
+            "pressure_tail_us": 0.010953125,
+            "total_us": 184.51165625
+          }
+        ],
+        "resource": [
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 197.9190625,
+            "pressure_tail_us": 0.085703125,
+            "total_us": 198.004765625
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 172.3970703125,
+            "pressure_tail_us": 0.0121328125,
+            "total_us": 172.409203125
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 186.454984375,
+            "pressure_tail_us": 0.0119765625,
+            "total_us": 186.4669609375
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 170.439875,
+            "pressure_tail_us": 0.0117421875,
+            "total_us": 170.4516171875
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 169.306109375,
+            "pressure_tail_us": 0.0117421875,
+            "total_us": 169.3178515625
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 171.0065703125,
+            "pressure_tail_us": 0.0112734375,
+            "total_us": 171.01784375
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 192.9263359375,
+            "pressure_tail_us": 0.0110390625,
+            "total_us": 192.937375
+          }
+        ]
+      },
+      "completion_timing": {
+        "aiter": {
+          "foreground_us": 242.6759,
+          "pressure_tail_us": 0.0132,
+          "total_us": 242.6903
+        },
+        "old": {
+          "foreground_us": 182.387,
+          "pressure_tail_us": 0.0115,
+          "total_us": 182.4027
+        },
+        "resource": {
+          "foreground_us": 172.3971,
+          "pressure_tail_us": 0.0117,
+          "total_us": 172.4092
+        }
+      },
+      "mixed_batch_resource_vs_aiter": 1.40764,
+      "resource_vs_old": 1.05795,
+      "resource_vs_aiter": 1.40766,
+      "elapsed_s": 3.5
+    },
+    {
+      "m": 5,
+      "n": 1536,
+      "k": 4096,
+      "mode": "rotating16_compute",
+      "configs": {
+        "old": {
+          "waves": 16,
+          "y_tile": 2,
+          "k_waves": 2,
+          "grid_size": 20,
+          "staging": "preconverted-bf16",
+          "pipeline": 0
+        },
+        "resource": {
+          "waves": 16,
+          "y_tile": 2,
+          "k_waves": 2,
+          "grid_size": 20,
+          "staging": "preconverted-bf16",
+          "pipeline": 0
+        }
+      },
+      "aiter_tuned": true,
+      "original_selected_kernel": "AiterFp8BlockLinearKernel",
+      "stress_calibration": {
+        "compute": {
+          "count": 36,
+          "unit_us": 570.199,
+          "batch_us": 11521.302,
+          "ratio": 0.749
+        }
+      },
+      "wall_us": {
+        "aiter": 265.2509,
+        "old": 180.3203,
+        "resource": 175.1812
+      },
+      "enqueue_order": "main_first",
+      "pressure_finished_at_main": {
+        "aiter": {
+          "completed_at_main": 7,
+          "samples": 7
+        },
+        "old": {
+          "completed_at_main": 7,
+          "samples": 7
+        },
+        "resource": {
+          "completed_at_main": 7,
+          "samples": 7
+        }
+      },
+      "raw_timing_samples": {
+        "aiter": [
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 265.2508515625,
+            "pressure_tail_us": 0.0111171875,
+            "total_us": 265.26196875
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 255.124359375,
+            "pressure_tail_us": 0.0111171875,
+            "total_us": 255.1354765625
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 292.1253828125,
+            "pressure_tail_us": 0.010796875,
+            "total_us": 292.1361796875
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 253.2263515625,
+            "pressure_tail_us": 0.0106484375,
+            "total_us": 253.237
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 249.43878125,
+            "pressure_tail_us": 0.0105703125,
+            "total_us": 249.4493515625
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 288.1474453125,
+            "pressure_tail_us": 0.0107265625,
+            "total_us": 288.158171875
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 287.6938671875,
+            "pressure_tail_us": 0.0104140625,
+            "total_us": 287.70428125
+          }
+        ],
+        "old": [
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 217.763296875,
+            "pressure_tail_us": 0.0105625,
+            "total_us": 217.773859375
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 170.70984375,
+            "pressure_tail_us": 0.0128359375,
+            "total_us": 170.7226796875
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 170.36121875,
+            "pressure_tail_us": 0.0126015625,
+            "total_us": 170.3738203125
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 219.0723984375,
+            "pressure_tail_us": 0.01040625,
+            "total_us": 219.0828046875
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 180.32028125,
+            "pressure_tail_us": 0.0112734375,
+            "total_us": 180.3315546875
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 215.0446796875,
+            "pressure_tail_us": 0.0106484375,
+            "total_us": 215.055328125
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 167.9879453125,
+            "pressure_tail_us": 0.0131484375,
+            "total_us": 168.00109375
+          }
+        ],
+        "resource": [
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 175.1811875,
+            "pressure_tail_us": 0.0124453125,
+            "total_us": 175.1936328125
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 169.9346328125,
+            "pressure_tail_us": 0.011890625,
+            "total_us": 169.9465234375
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 171.6681171875,
+            "pressure_tail_us": 0.0108828125,
+            "total_us": 171.679
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 200.38140625,
+            "pressure_tail_us": 0.010328125,
+            "total_us": 200.391734375
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 187.2159453125,
+            "pressure_tail_us": 0.0104140625,
+            "total_us": 187.226359375
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 179.395578125,
+            "pressure_tail_us": 0.0110390625,
+            "total_us": 179.4066171875
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 171.514546875,
+            "pressure_tail_us": 0.0111953125,
+            "total_us": 171.5257421875
+          }
+        ]
+      },
+      "completion_timing": {
+        "aiter": {
+          "foreground_us": 265.2509,
+          "pressure_tail_us": 0.0107,
+          "total_us": 265.262
+        },
+        "old": {
+          "foreground_us": 180.3203,
+          "pressure_tail_us": 0.0113,
+          "total_us": 180.3316
+        },
+        "resource": {
+          "foreground_us": 175.1812,
+          "pressure_tail_us": 0.011,
+          "total_us": 175.1936
+        }
+      },
+      "mixed_batch_resource_vs_aiter": 1.51411,
+      "resource_vs_old": 1.02934,
+      "resource_vs_aiter": 1.51415,
+      "elapsed_s": 4.1
+    },
+    {
+      "m": 4,
+      "n": 4096,
+      "k": 12288,
+      "mode": "rotating16",
+      "configs": {
+        "old": {
+          "waves": 16,
+          "y_tile": 2,
+          "k_waves": 2,
+          "grid_size": 20,
+          "staging": "packed-fp8",
+          "pipeline": 0
+        },
+        "resource": {
+          "waves": 16,
+          "y_tile": 8,
+          "k_waves": 4,
+          "grid_size": 20,
+          "staging": "packed-fp8",
+          "pipeline": 0
+        }
+      },
+      "aiter_tuned": true,
+      "original_selected_kernel": "AiterFp8BlockLinearKernel",
+      "stress_calibration": {
+        "compute": {
+          "count": 398,
+          "unit_us": 570.199,
+          "batch_us": 126639.553,
+          "ratio": 0.7517
+        }
+      },
+      "wall_us": {
+        "aiter": 1848.4682,
+        "old": 1426.6303,
+        "resource": 1270.8119
+      },
+      "enqueue_order": "none",
+      "pressure_finished_at_main": {
+        "aiter": {
+          "completed_at_main": 7,
+          "samples": 7
+        },
+        "old": {
+          "completed_at_main": 7,
+          "samples": 7
+        },
+        "resource": {
+          "completed_at_main": 7,
+          "samples": 7
+        }
+      },
+      "raw_timing_samples": {
+        "aiter": [
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1706.930484375,
+            "pressure_tail_us": 0.00046875,
+            "total_us": 1706.930953125
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1734.5752890625,
+            "pressure_tail_us": 0.000390625,
+            "total_us": 1734.5756796875
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1865.8871875,
+            "pressure_tail_us": 0.000390625,
+            "total_us": 1865.887578125
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1848.4681953125,
+            "pressure_tail_us": 0.000546875,
+            "total_us": 1848.4687421875
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1955.1409296875,
+            "pressure_tail_us": 0.0003125,
+            "total_us": 1955.1412421875
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1997.6008515625,
+            "pressure_tail_us": 0.000390625,
+            "total_us": 1997.6012421875
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1803.64203125,
+            "pressure_tail_us": 0.000703125,
+            "total_us": 1803.642734375
+          }
+        ],
+        "old": [
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1374.03021875,
+            "pressure_tail_us": 0.000546875,
+            "total_us": 1374.030765625
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1450.765890625,
+            "pressure_tail_us": 0.000546875,
+            "total_us": 1450.7664375
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1426.6303203125,
+            "pressure_tail_us": 0.000390625,
+            "total_us": 1426.6307109375
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1426.0824140625,
+            "pressure_tail_us": 0.000546875,
+            "total_us": 1426.0829609375
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1428.0982265625,
+            "pressure_tail_us": 0.000390625,
+            "total_us": 1428.0986171875
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1349.7281640625,
+            "pressure_tail_us": 0.000390625,
+            "total_us": 1349.7285546875
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1429.8407109375,
+            "pressure_tail_us": 0.000546875,
+            "total_us": 1429.8412578125
+          }
+        ],
+        "resource": [
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1270.8119296875,
+            "pressure_tail_us": 0.001953125,
+            "total_us": 1270.8138828125
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1294.8644375,
+            "pressure_tail_us": 0.000546875,
+            "total_us": 1294.864984375
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1252.6981171875,
+            "pressure_tail_us": 0.000390625,
+            "total_us": 1252.6985078125
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1291.3454921875,
+            "pressure_tail_us": 0.00046875,
+            "total_us": 1291.3459609375
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1307.0567578125,
+            "pressure_tail_us": 0.000390625,
+            "total_us": 1307.0571484375
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1126.815671875,
+            "pressure_tail_us": 0.0003984375,
+            "total_us": 1126.8160703125
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1215.7446875,
+            "pressure_tail_us": 0.001640625,
+            "total_us": 1215.746328125
+          }
+        ]
+      },
+      "completion_timing": {
+        "aiter": {
+          "foreground_us": 1848.4682,
+          "pressure_tail_us": 0.0004,
+          "total_us": 1848.4687
+        },
+        "old": {
+          "foreground_us": 1426.6303,
+          "pressure_tail_us": 0.0005,
+          "total_us": 1426.6307
+        },
+        "resource": {
+          "foreground_us": 1270.8119,
+          "pressure_tail_us": 0.0005,
+          "total_us": 1270.8139
+        }
+      },
+      "mixed_batch_resource_vs_aiter": 1.45455,
+      "resource_vs_old": 1.12261,
+      "resource_vs_aiter": 1.45456,
+      "elapsed_s": 12.0
+    },
+    {
+      "m": 4,
+      "n": 4096,
+      "k": 12288,
+      "mode": "rotating16_compute",
+      "configs": {
+        "old": {
+          "waves": 16,
+          "y_tile": 2,
+          "k_waves": 2,
+          "grid_size": 20,
+          "staging": "packed-fp8",
+          "pipeline": 0
+        },
+        "resource": {
+          "waves": 16,
+          "y_tile": 8,
+          "k_waves": 4,
+          "grid_size": 20,
+          "staging": "packed-fp8",
+          "pipeline": 0
+        }
+      },
+      "aiter_tuned": true,
+      "original_selected_kernel": "AiterFp8BlockLinearKernel",
+      "stress_calibration": {
+        "compute": {
+          "count": 398,
+          "unit_us": 570.199,
+          "batch_us": 126639.553,
+          "ratio": 0.7517
+        }
+      },
+      "wall_us": {
+        "aiter": 1517.8066,
+        "old": 1924.4693,
+        "resource": 2057.6734
+      },
+      "enqueue_order": "pressure_first",
+      "pressure_finished_at_main": {
+        "aiter": {
+          "completed_at_main": 0,
+          "samples": 7
+        },
+        "old": {
+          "completed_at_main": 7,
+          "samples": 7
+        },
+        "resource": {
+          "completed_at_main": 7,
+          "samples": 7
+        }
+      },
+      "raw_timing_samples": {
+        "aiter": [
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 1479.5035078125,
+            "pressure_tail_us": 534.2641328125,
+            "total_us": 2013.767640625
+          },
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 1517.8066484375,
+            "pressure_tail_us": 539.9402421875,
+            "total_us": 2057.746890625
+          },
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 1512.681015625,
+            "pressure_tail_us": 526.91003125,
+            "total_us": 2039.591046875
+          },
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 1493.0701015625,
+            "pressure_tail_us": 520.26828125,
+            "total_us": 2013.3383828125
+          },
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 1545.658703125,
+            "pressure_tail_us": 536.118390625,
+            "total_us": 2081.77709375
+          },
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 1527.10821875,
+            "pressure_tail_us": 552.8235390625,
+            "total_us": 2079.9317578125
+          },
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 1572.633328125,
+            "pressure_tail_us": 507.15353125,
+            "total_us": 2079.786859375
+          }
+        ],
+        "old": [
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1904.67959375,
+            "pressure_tail_us": 0.018390625,
+            "total_us": 1904.697984375
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1914.7313984375,
+            "pressure_tail_us": 0.0133828125,
+            "total_us": 1914.74478125
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1924.46934375,
+            "pressure_tail_us": 0.0133828125,
+            "total_us": 1924.4827265625
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1932.82665625,
+            "pressure_tail_us": 0.0149453125,
+            "total_us": 1932.8416015625
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1863.104046875,
+            "pressure_tail_us": 0.0130703125,
+            "total_us": 1863.1171171875
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1927.6207109375,
+            "pressure_tail_us": 0.0139375,
+            "total_us": 1927.6346484375
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1926.284765625,
+            "pressure_tail_us": 0.0129921875,
+            "total_us": 1926.2977578125
+          }
+        ],
+        "resource": [
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 2015.20940625,
+            "pressure_tail_us": 0.0686484375,
+            "total_us": 2015.2780546875
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 2016.7467421875,
+            "pressure_tail_us": 0.0139296875,
+            "total_us": 2016.760671875
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 2082.458765625,
+            "pressure_tail_us": 0.0138515625,
+            "total_us": 2082.4726171875
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 2062.5562890625,
+            "pressure_tail_us": 0.0133125,
+            "total_us": 2062.5696015625
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 2068.1416015625,
+            "pressure_tail_us": 0.0133046875,
+            "total_us": 2068.15490625
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1982.010109375,
+            "pressure_tail_us": 0.0134609375,
+            "total_us": 1982.0235703125
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 2057.673375,
+            "pressure_tail_us": 0.0127578125,
+            "total_us": 2057.6861328125
+          }
+        ]
+      },
+      "completion_timing": {
+        "aiter": {
+          "foreground_us": 1517.8066,
+          "pressure_tail_us": 534.2641,
+          "total_us": 2057.7469
+        },
+        "old": {
+          "foreground_us": 1924.4693,
+          "pressure_tail_us": 0.0134,
+          "total_us": 1924.4827
+        },
+        "resource": {
+          "foreground_us": 2057.6734,
+          "pressure_tail_us": 0.0135,
+          "total_us": 2057.6861
+        }
+      },
+      "mixed_batch_resource_vs_aiter": 1.00003,
+      "resource_vs_old": 0.93526,
+      "resource_vs_aiter": 0.73763,
+      "elapsed_s": 17.4
+    },
+    {
+      "m": 4,
+      "n": 4096,
+      "k": 12288,
+      "mode": "rotating16_compute",
+      "configs": {
+        "old": {
+          "waves": 16,
+          "y_tile": 2,
+          "k_waves": 2,
+          "grid_size": 20,
+          "staging": "packed-fp8",
+          "pipeline": 0
+        },
+        "resource": {
+          "waves": 16,
+          "y_tile": 8,
+          "k_waves": 4,
+          "grid_size": 20,
+          "staging": "packed-fp8",
+          "pipeline": 0
+        }
+      },
+      "aiter_tuned": true,
+      "original_selected_kernel": "AiterFp8BlockLinearKernel",
+      "stress_calibration": {
+        "compute": {
+          "count": 398,
+          "unit_us": 570.199,
+          "batch_us": 126639.553,
+          "ratio": 0.7517
+        }
+      },
+      "wall_us": {
+        "aiter": 2738.3251,
+        "old": 2418.8652,
+        "resource": 2052.032
+      },
+      "enqueue_order": "main_first",
+      "pressure_finished_at_main": {
+        "aiter": {
+          "completed_at_main": 6,
+          "samples": 7
+        },
+        "old": {
+          "completed_at_main": 7,
+          "samples": 7
+        },
+        "resource": {
+          "completed_at_main": 7,
+          "samples": 7
+        }
+      },
+      "raw_timing_samples": {
+        "aiter": [
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 2680.6478046875,
+            "pressure_tail_us": 0.233015625,
+            "total_us": 2680.8808203125
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 2435.7402578125,
+            "pressure_tail_us": 0.091890625,
+            "total_us": 2435.8321484375
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 2972.523625,
+            "pressure_tail_us": 0.0122109375,
+            "total_us": 2972.5358359375
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 2738.3251484375,
+            "pressure_tail_us": 0.0127578125,
+            "total_us": 2738.33790625
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 2749.916171875,
+            "pressure_tail_us": 0.0123671875,
+            "total_us": 2749.9285390625
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 2866.8815546875,
+            "pressure_tail_us": 0.0203515625,
+            "total_us": 2866.90190625
+          },
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 1484.826578125,
+            "pressure_tail_us": 531.2801640625,
+            "total_us": 2016.1067421875
+          }
+        ],
+        "old": [
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 2455.391484375,
+            "pressure_tail_us": 0.014953125,
+            "total_us": 2455.4064375
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1939.625078125,
+            "pressure_tail_us": 0.018,
+            "total_us": 1939.643078125
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 2434.55225,
+            "pressure_tail_us": 0.0154140625,
+            "total_us": 2434.5676640625
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 2418.86525,
+            "pressure_tail_us": 0.0129140625,
+            "total_us": 2418.8781640625
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 2418.07634375,
+            "pressure_tail_us": 0.0120546875,
+            "total_us": 2418.0883984375
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1921.11590625,
+            "pressure_tail_us": 0.014796875,
+            "total_us": 1921.130703125
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 2449.895671875,
+            "pressure_tail_us": 0.013703125,
+            "total_us": 2449.909375
+          }
+        ],
+        "resource": [
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 2017.9424765625,
+            "pressure_tail_us": 0.0195703125,
+            "total_us": 2017.962046875
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 2368.90753125,
+            "pressure_tail_us": 0.0205859375,
+            "total_us": 2368.9281171875
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 2343.8187734375,
+            "pressure_tail_us": 0.0133828125,
+            "total_us": 2343.83215625
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 2017.198875,
+            "pressure_tail_us": 0.0125234375,
+            "total_us": 2017.2113984375
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 2052.0319921875,
+            "pressure_tail_us": 0.014171875,
+            "total_us": 2052.0461640625
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 2272.5039375,
+            "pressure_tail_us": 0.0126796875,
+            "total_us": 2272.5166171875
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 2040.741203125,
+            "pressure_tail_us": 0.0143203125,
+            "total_us": 2040.7555234375
+          }
+        ]
+      },
+      "completion_timing": {
+        "aiter": {
+          "foreground_us": 2738.3251,
+          "pressure_tail_us": 0.0204,
+          "total_us": 2738.3379
+        },
+        "old": {
+          "foreground_us": 2418.8652,
+          "pressure_tail_us": 0.0148,
+          "total_us": 2418.8782
+        },
+        "resource": {
+          "foreground_us": 2052.032,
+          "pressure_tail_us": 0.0142,
+          "total_us": 2052.0462
+        }
+      },
+      "mixed_batch_resource_vs_aiter": 1.33444,
+      "resource_vs_old": 1.17877,
+      "resource_vs_aiter": 1.33445,
+      "elapsed_s": 23.7
+    },
+    {
+      "m": 5,
+      "n": 4096,
+      "k": 12288,
+      "mode": "rotating16",
+      "configs": {
+        "old": {
+          "waves": 16,
+          "y_tile": 8,
+          "k_waves": 4,
+          "grid_size": 20,
+          "staging": "packed-fp8",
+          "pipeline": 0
+        },
+        "resource": {
+          "waves": 16,
+          "y_tile": 8,
+          "k_waves": 4,
+          "grid_size": 20,
+          "staging": "packed-fp8",
+          "pipeline": 0
+        }
+      },
+      "aiter_tuned": true,
+      "original_selected_kernel": "AiterFp8BlockLinearKernel",
+      "stress_calibration": {
+        "compute": {
+          "count": 424,
+          "unit_us": 570.199,
+          "batch_us": 136514.411,
+          "ratio": 0.754
+        }
+      },
+      "wall_us": {
+        "aiter": 1875.0148,
+        "old": 1417.5763,
+        "resource": 1437.1766
+      },
+      "enqueue_order": "none",
+      "pressure_finished_at_main": {
+        "aiter": {
+          "completed_at_main": 7,
+          "samples": 7
+        },
+        "old": {
+          "completed_at_main": 7,
+          "samples": 7
+        },
+        "resource": {
+          "completed_at_main": 7,
+          "samples": 7
+        }
+      },
+      "raw_timing_samples": {
+        "aiter": [
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1875.0148359375,
+            "pressure_tail_us": 0.0003984375,
+            "total_us": 1875.015234375
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1956.7818203125,
+            "pressure_tail_us": 0.00046875,
+            "total_us": 1956.7822890625
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1842.2668671875,
+            "pressure_tail_us": 0.000625,
+            "total_us": 1842.2674921875
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1802.7431640625,
+            "pressure_tail_us": 0.000625,
+            "total_us": 1802.7437890625
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1913.94946875,
+            "pressure_tail_us": 0.000546875,
+            "total_us": 1913.950015625
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1829.37903125,
+            "pressure_tail_us": 0.000625,
+            "total_us": 1829.37965625
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1967.06428125,
+            "pressure_tail_us": 0.000390625,
+            "total_us": 1967.064671875
+          }
+        ],
+        "old": [
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1365.8977109375,
+            "pressure_tail_us": 0.000625,
+            "total_us": 1365.8983359375
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1461.8369765625,
+            "pressure_tail_us": 0.0009375,
+            "total_us": 1461.8379140625
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1432.1024609375,
+            "pressure_tail_us": 0.000390625,
+            "total_us": 1432.1028515625
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1333.30590625,
+            "pressure_tail_us": 0.000625,
+            "total_us": 1333.30653125
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1432.242015625,
+            "pressure_tail_us": 0.000390625,
+            "total_us": 1432.24240625
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1343.318421875,
+            "pressure_tail_us": 0.000546875,
+            "total_us": 1343.31896875
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1417.5763203125,
+            "pressure_tail_us": 0.000390625,
+            "total_us": 1417.5767109375
+          }
+        ],
+        "resource": [
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1334.7911953125,
+            "pressure_tail_us": 0.0040703125,
+            "total_us": 1334.795265625
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1346.884328125,
+            "pressure_tail_us": 0.000546875,
+            "total_us": 1346.884875
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1437.17659375,
+            "pressure_tail_us": 0.000546875,
+            "total_us": 1437.177140625
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1340.8954453125,
+            "pressure_tail_us": 0.0005546875,
+            "total_us": 1340.896
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1462.2186875,
+            "pressure_tail_us": 0.0004765625,
+            "total_us": 1462.2191640625
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1460.54234375,
+            "pressure_tail_us": 0.000390625,
+            "total_us": 1460.542734375
+          },
+          {
+            "pressureFinishedAtMain": true,
+            "pressureStreamFinishedAtMain": true,
+            "foreground_us": 1485.613171875,
+            "pressure_tail_us": 0.000390625,
+            "total_us": 1485.6135625
+          }
+        ]
+      },
+      "completion_timing": {
+        "aiter": {
+          "foreground_us": 1875.0148,
+          "pressure_tail_us": 0.0005,
+          "total_us": 1875.0152
+        },
+        "old": {
+          "foreground_us": 1417.5763,
+          "pressure_tail_us": 0.0005,
+          "total_us": 1417.5767
+        },
+        "resource": {
+          "foreground_us": 1437.1766,
+          "pressure_tail_us": 0.0005,
+          "total_us": 1437.1771
+        }
+      },
+      "mixed_batch_resource_vs_aiter": 1.30465,
+      "resource_vs_old": 0.98636,
+      "resource_vs_aiter": 1.30465,
+      "elapsed_s": 30.8
+    },
+    {
+      "m": 5,
+      "n": 4096,
+      "k": 12288,
+      "mode": "rotating16_compute",
+      "configs": {
+        "old": {
+          "waves": 16,
+          "y_tile": 8,
+          "k_waves": 4,
+          "grid_size": 20,
+          "staging": "packed-fp8",
+          "pipeline": 0
+        },
+        "resource": {
+          "waves": 16,
+          "y_tile": 8,
+          "k_waves": 4,
+          "grid_size": 20,
+          "staging": "packed-fp8",
+          "pipeline": 0
+        }
+      },
+      "aiter_tuned": true,
+      "original_selected_kernel": "AiterFp8BlockLinearKernel",
+      "stress_calibration": {
+        "compute": {
+          "count": 424,
+          "unit_us": 570.199,
+          "batch_us": 136514.411,
+          "ratio": 0.754
+        }
+      },
+      "wall_us": {
+        "aiter": 1475.8574,
+        "old": 2479.0988,
+        "resource": 2549.2405
+      },
+      "enqueue_order": "pressure_first",
+      "pressure_finished_at_main": {
+        "aiter": {
+          "completed_at_main": 0,
+          "samples": 7
+        },
+        "old": {
+          "completed_at_main": 0,
+          "samples": 7
+        },
+        "resource": {
+          "completed_at_main": 0,
+          "samples": 7
+        }
+      },
+      "raw_timing_samples": {
+        "aiter": [
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 1506.1052578125,
+            "pressure_tail_us": 611.753453125,
+            "total_us": 2117.8587109375
+          },
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 1475.8573828125,
+            "pressure_tail_us": 589.7591640625,
+            "total_us": 2065.616546875
+          },
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 1455.6622421875,
+            "pressure_tail_us": 630.4081953125,
+            "total_us": 2086.0704375
+          },
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 1461.1399375,
+            "pressure_tail_us": 614.7155625,
+            "total_us": 2075.8555
+          },
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 1443.3064140625,
+            "pressure_tail_us": 614.8181015625,
+            "total_us": 2058.124515625
+          },
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 1513.4346953125,
+            "pressure_tail_us": 619.4935859375,
+            "total_us": 2132.92828125
+          },
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 1525.5061484375,
+            "pressure_tail_us": 604.0325546875,
+            "total_us": 2129.538703125
+          }
+        ],
+        "old": [
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 2507.6867109375,
+            "pressure_tail_us": 103.3663046875,
+            "total_us": 2611.053015625
+          },
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 2472.6793515625,
+            "pressure_tail_us": 110.956703125,
+            "total_us": 2583.6360546875
+          },
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 2707.1498046875,
+            "pressure_tail_us": 67.826703125,
+            "total_us": 2774.9765078125
+          },
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 2568.790546875,
+            "pressure_tail_us": 86.402703125,
+            "total_us": 2655.19325
+          },
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 2356.90375,
+            "pressure_tail_us": 135.7456015625,
+            "total_us": 2492.6493515625
+          },
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 2435.2136953125,
+            "pressure_tail_us": 116.70646875,
+            "total_us": 2551.9201640625
+          },
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 2479.09878125,
+            "pressure_tail_us": 106.6975546875,
+            "total_us": 2585.7963359375
+          }
+        ],
+        "resource": [
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 2681.118671875,
+            "pressure_tail_us": 74.3728828125,
+            "total_us": 2755.4915546875
+          },
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 2378.875203125,
+            "pressure_tail_us": 141.226109375,
+            "total_us": 2520.1013125
+          },
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 2498.11696875,
+            "pressure_tail_us": 99.2035703125,
+            "total_us": 2597.3205390625
+          },
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 2549.2404609375,
+            "pressure_tail_us": 98.3683359375,
+            "total_us": 2647.608796875
+          },
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 2450.35740625,
+            "pressure_tail_us": 115.8384296875,
+            "total_us": 2566.1958359375
+          },
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 2746.0218125,
+            "pressure_tail_us": 59.5574453125,
+            "total_us": 2805.5792578125
+          },
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 2699.012421875,
+            "pressure_tail_us": 71.28896875,
+            "total_us": 2770.301390625
+          }
+        ]
+      },
+      "completion_timing": {
+        "aiter": {
+          "foreground_us": 1475.8574,
+          "pressure_tail_us": 614.7156,
+          "total_us": 2086.0704
+        },
+        "old": {
+          "foreground_us": 2479.0988,
+          "pressure_tail_us": 106.6976,
+          "total_us": 2585.7963
+        },
+        "resource": {
+          "foreground_us": 2549.2405,
+          "pressure_tail_us": 98.3683,
+          "total_us": 2647.6088
+        }
+      },
+      "mixed_batch_resource_vs_aiter": 0.78791,
+      "resource_vs_old": 0.97249,
+      "resource_vs_aiter": 0.57894,
+      "elapsed_s": 37.4
+    },
+    {
+      "m": 5,
+      "n": 4096,
+      "k": 12288,
+      "mode": "rotating16_compute",
+      "configs": {
+        "old": {
+          "waves": 16,
+          "y_tile": 8,
+          "k_waves": 4,
+          "grid_size": 20,
+          "staging": "packed-fp8",
+          "pipeline": 0
+        },
+        "resource": {
+          "waves": 16,
+          "y_tile": 8,
+          "k_waves": 4,
+          "grid_size": 20,
+          "staging": "packed-fp8",
+          "pipeline": 0
+        }
+      },
+      "aiter_tuned": true,
+      "original_selected_kernel": "AiterFp8BlockLinearKernel",
+      "stress_calibration": {
+        "compute": {
+          "count": 424,
+          "unit_us": 570.199,
+          "batch_us": 136514.411,
+          "ratio": 0.754
+        }
+      },
+      "wall_us": {
+        "aiter": 1495.7175,
+        "old": 2587.2969,
+        "resource": 2590.0388
+      },
+      "enqueue_order": "main_first",
+      "pressure_finished_at_main": {
+        "aiter": {
+          "completed_at_main": 0,
+          "samples": 7
+        },
+        "old": {
+          "completed_at_main": 0,
+          "samples": 7
+        },
+        "resource": {
+          "completed_at_main": 0,
+          "samples": 7
+        }
+      },
+      "raw_timing_samples": {
+        "aiter": [
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 1469.036671875,
+            "pressure_tail_us": 597.64559375,
+            "total_us": 2066.682265625
+          },
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 1480.8978984375,
+            "pressure_tail_us": 601.406234375,
+            "total_us": 2082.3041328125
+          },
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 1477.1339609375,
+            "pressure_tail_us": 603.94340625,
+            "total_us": 2081.0773671875
+          },
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 1516.7592734375,
+            "pressure_tail_us": 616.6901953125,
+            "total_us": 2133.44946875
+          },
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 1495.717546875,
+            "pressure_tail_us": 608.53803125,
+            "total_us": 2104.255578125
+          },
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 1517.5473046875,
+            "pressure_tail_us": 596.21234375,
+            "total_us": 2113.7596484375
+          },
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 1528.71628125,
+            "pressure_tail_us": 624.2360625,
+            "total_us": 2152.95234375
+          }
+        ],
+        "old": [
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 2471.9770703125,
+            "pressure_tail_us": 120.2143671875,
+            "total_us": 2592.1914375
+          },
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 2609.9037734375,
+            "pressure_tail_us": 82.0143125,
+            "total_us": 2691.9180859375
+          },
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 2563.931015625,
+            "pressure_tail_us": 98.72384375,
+            "total_us": 2662.654859375
+          },
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 2702.2443984375,
+            "pressure_tail_us": 75.5694140625,
+            "total_us": 2777.8138125
+          },
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 2518.84921875,
+            "pressure_tail_us": 96.6656875,
+            "total_us": 2615.51490625
+          },
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 2619.8368359375,
+            "pressure_tail_us": 76.0461640625,
+            "total_us": 2695.883
+          },
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 2587.29690625,
+            "pressure_tail_us": 82.7620390625,
+            "total_us": 2670.0589453125
+          }
+        ],
+        "resource": [
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 2643.2990625,
+            "pressure_tail_us": 81.33303125,
+            "total_us": 2724.63209375
+          },
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 2572.6604375,
+            "pressure_tail_us": 99.583265625,
+            "total_us": 2672.243703125
+          },
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 2696.10390625,
+            "pressure_tail_us": 79.7863828125,
+            "total_us": 2775.8902890625
+          },
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 2342.9433984375,
+            "pressure_tail_us": 129.2187578125,
+            "total_us": 2472.16215625
+          },
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 2492.48815625,
+            "pressure_tail_us": 118.666390625,
+            "total_us": 2611.154546875
+          },
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 2603.980375,
+            "pressure_tail_us": 81.2956953125,
+            "total_us": 2685.2760703125
+          },
+          {
+            "pressureFinishedAtMain": false,
+            "pressureStreamFinishedAtMain": false,
+            "foreground_us": 2590.0387734375,
+            "pressure_tail_us": 95.5903125,
+            "total_us": 2685.6290859375
+          }
+        ]
+      },
+      "completion_timing": {
+        "aiter": {
+          "foreground_us": 1495.7175,
+          "pressure_tail_us": 603.9434,
+          "total_us": 2104.2556
+        },
+        "old": {
+          "foreground_us": 2587.2969,
+          "pressure_tail_us": 82.762,
+          "total_us": 2670.0589
+        },
+        "resource": {
+          "foreground_us": 2590.0388,
+          "pressure_tail_us": 95.5903,
+          "total_us": 2685.2761
+        }
+      },
+      "mixed_batch_resource_vs_aiter": 0.78363,
+      "resource_vs_old": 0.99894,
+      "resource_vs_aiter": 0.57749,
+      "elapsed_s": 44.1
+    }
+  ]
+}

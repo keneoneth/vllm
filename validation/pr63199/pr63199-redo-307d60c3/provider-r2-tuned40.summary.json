@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "rows": 40,
+  "protocol": "same coherent r2 originalAUTO/candidateAUTO,64calls8replays3rounds",
+  "speedup_gmean": 2.488425029912936,
+  "minimum_speedup": 1.4205,
+  "maximum_speedup": 4.2322,
+  "candidate_slower": 0,
+  "long_k_rows": [
+    {
+      "m": "1",
+      "n": "4096",
+      "k": "12288",
+      "baseline_us": "1696.8907",
+      "candidate_us": "564.1031",
+      "speedup": "3.0081",
+      "baseline_samples_us": "[1676.5517, 1720.6594, 1693.4609]",
+      "candidate_samples_us": "[560.4679, 556.8412, 575.0001]"
+    },
+    {
+      "m": "2",
+      "n": "4096",
+      "k": "12288",
+      "baseline_us": "1736.596",
+      "candidate_us": "633.4164",
+      "speedup": "2.7416",
+      "baseline_samples_us": "[1646.2041, 1833.9424, 1729.6416]",
+      "candidate_samples_us": "[644.8193, 622.5991, 632.8307]"
+    },
+    {
+      "m": "3",
+      "n": "4096",
+      "k": "12288",
+      "baseline_us": "1674.0267",
+      "candidate_us": "1131.7354",
+      "speedup": "1.4792",
+      "baseline_samples_us": "[1694.7597, 1700.4836, 1626.8368]",
+      "candidate_samples_us": "[1134.5832, 1079.978, 1180.645]"
+    },
+    {
+      "m": "4",
+      "n": "4096",
+      "k": "12288",
+      "baseline_us": "1803.3416",
+      "candidate_us": "1226.2192",
+      "speedup": "1.4707",
+      "baseline_samples_us": "[1725.9828, 1889.4451, 1794.5968]",
+      "candidate_samples_us": "[1251.4782, 1215.295, 1211.8845]"
+    },
+    {
+      "m": "5",
+      "n": "4096",
+      "k": "12288",
+      "baseline_us": "1846.3318",
+      "candidate_us": "1299.7626",
+      "speedup": "1.4205",
+      "baseline_samples_us": "[1742.7661, 1900.9184, 1895.3109]",
+      "candidate_samples_us": "[1307.6049, 1311.4138, 1280.269]"
+    }
+  ]
+}

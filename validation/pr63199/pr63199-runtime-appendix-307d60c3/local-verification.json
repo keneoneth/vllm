@@ -1,0 +1,18 @@
+{
+  "status": "HASH_REFERENCE_PRIVACY_CHECKS_PASS",
+  "source_files": 7,
+  "preinit_AST_equivalent": true,
+  "patches_applied_in_memory": [
+    "vllm/env_override.py",
+    "vllm/models/deepseek_v4/amd/model.py",
+    "aiter/ops/triton/_triton_kernels/attention/pa_mqa_logits.py"
+  ],
+  "source_files_modified": false,
+  "GPU_host_network_calls": 0,
+  "container_build_or_new_runtime_validation": false,
+  "source_inputs_unchanged": true,
+  "all_copied_sources_byte_identical": true,
+  "header_transformations": "none; original/public hashes equal",
+  "original_public_hashes_recorded": true,
+  "binary_or_secret_files_included": false
+}

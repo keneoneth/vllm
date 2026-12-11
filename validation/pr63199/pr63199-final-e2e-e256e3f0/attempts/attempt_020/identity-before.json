@@ -1,0 +1,100 @@
+{
+  "role_a": {
+    "hashes": {
+      "vllm/_rocm_C.abi3.so": "5cff75e55842b70b945f24f82c06573fca38c4949a47e3ec03729a93e10abf8d",
+      "vllm/model_executor/kernels/linear/fp8/rocm_gfx1151.py": "2c139199102362d672763321c1b034814d6bc69fad7faec262cc215d0cd3f3d4",
+      "vllm/model_executor/kernels/linear/__init__.py": "73d3fc3876f412fc72995e90a5ed5df54e71ec8f3194fcfffceba0d0b523c9b0",
+      "vllm/benchmarks/serve.py": "1406dd98d5af428842483cf926f8e7f98b97561f350f914a5ab612ee32c4c956",
+      "DeepSeek-V4-Flash-0731/config.json": "6c8f3d2d3b48707541b88f32f22ef3f0f8a6b57d8523281e2b8d3cdb0ae9a023",
+      "DeepSeek-V4-Flash-0731/tokenizer.json": "8f9f37ca37fdc4f5fd36d5cf4d3b0e8392edb4e894fd10cc0d70b4957c8633cf",
+      "site-packages/phase9_runtime_guard_20261210.py": "93bfc4910330fd241115306a08207d0c8dad8d4cba1fe75a1cf04062b936dd59",
+      "site-packages/gfx1151_steady_state_api.py": "3ae2ac01234c863cadb11c0d4851e8dcc482052eeddb12c28629b87e3bd44c80",
+      "sitecustomize.py": "171963c0162cc39c5d1fb7ed440ca881f62ea7e5989497b66a3e7b114ecedb5b"
+    },
+    "image_content_sha256": "2ef5a579de3603e861f17809da6fdc4c3d8e0cb39af85948bc98e70e864e3242",
+    "API_port_owned": true,
+    "native_module_mapped": true,
+    "runtime_guard": {
+      "rank": 0,
+      "armed": true,
+      "live_expandable_segments": false,
+      "pre_logits_sync": true,
+      "cuda_pynccl_overrides_changed": false
+    },
+    "observed_hook_minimum_counts": {},
+    "actor_start_identity_matched": true,
+    "runtime_guard_stage": "INITIAL_ARM_ONLY",
+    "actual_server_argv": [
+      "${EXECUTABLE}",
+      "${VLLM_ENTRYPOINT}",
+      "serve",
+      "DeepSeek-V4-Flash-0731",
+      "--host",
+      "${LISTEN_ADDRESS}",
+      "--port",
+      "${API_PORT}",
+      "--served-model-name",
+      "dsv4-flash",
+      "--trust-remote-code",
+      "--tokenizer-mode",
+      "deepseek_v4",
+      "--tensor-parallel-size",
+      "2",
+      "--distributed-executor-backend",
+      "ray",
+      "--worker-extension-cls",
+      "gfx1151_steady_state_api.ApiRuntimeMitigationExtension",
+      "--kv-cache-dtype",
+      "fp8",
+      "--no-enable-extensible-kv-cache",
+      "--gpu-memory-utilization",
+      "0.79",
+      "--max-model-len",
+      "100000",
+      "--max-num-batched-tokens",
+      "9216",
+      "--max-num-seqs",
+      "8",
+      "--disable-prefix-caching",
+      "--api-key",
+      "${CREDENTIAL_OMITTED}",
+      "--reasoning-parser",
+      "deepseek_v4",
+      "--compilation-config",
+      "{\"cudagraph_mode\":\"FULL_AND_PIECEWISE\",\"cudagraph_capture_sizes\":[4,8]}"
+    ],
+    "actual_environment": {
+      "VLLM_USE_BREAKABLE_CUDAGRAPH": "1",
+      "VLLM_USE_V2_MODEL_RUNNER": "1",
+      "VLLM_ROCM_USE_AITER": "1",
+      "VLLM_DISABLED_KERNELS": null,
+      "HSA_TOOLS_LIB": null
+    }
+  },
+  "role_b": {
+    "hashes": {
+      "vllm/_rocm_C.abi3.so": "5cff75e55842b70b945f24f82c06573fca38c4949a47e3ec03729a93e10abf8d",
+      "vllm/model_executor/kernels/linear/fp8/rocm_gfx1151.py": "2c139199102362d672763321c1b034814d6bc69fad7faec262cc215d0cd3f3d4",
+      "vllm/model_executor/kernels/linear/__init__.py": "73d3fc3876f412fc72995e90a5ed5df54e71ec8f3194fcfffceba0d0b523c9b0",
+      "vllm/benchmarks/serve.py": "1406dd98d5af428842483cf926f8e7f98b97561f350f914a5ab612ee32c4c956",
+      "DeepSeek-V4-Flash-0731/config.json": "6c8f3d2d3b48707541b88f32f22ef3f0f8a6b57d8523281e2b8d3cdb0ae9a023",
+      "DeepSeek-V4-Flash-0731/tokenizer.json": "8f9f37ca37fdc4f5fd36d5cf4d3b0e8392edb4e894fd10cc0d70b4957c8633cf",
+      "site-packages/phase9_runtime_guard_20261210.py": "93bfc4910330fd241115306a08207d0c8dad8d4cba1fe75a1cf04062b936dd59",
+      "site-packages/gfx1151_steady_state_api.py": "3ae2ac01234c863cadb11c0d4851e8dcc482052eeddb12c28629b87e3bd44c80",
+      "sitecustomize.py": "e501f2a9c54712a18d32c063e16983c2ea574c2972251644efa536f6d79359a8"
+    },
+    "image_content_sha256": "5366b0997916021c1478679b9c55c67fcbea0f1556a0085b5ea5feb7cf92a6aa",
+    "API_port_owned": null,
+    "native_module_mapped": true,
+    "runtime_guard": {
+      "rank": 1,
+      "armed": true,
+      "live_expandable_segments": false,
+      "pre_logits_sync": true,
+      "cuda_pynccl_overrides_changed": false
+    },
+    "observed_hook_minimum_counts": {},
+    "actor_start_identity_matched": true,
+    "runtime_guard_stage": "INITIAL_ARM_ONLY"
+  }
+}

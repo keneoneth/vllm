@@ -1,0 +1,39 @@
+{
+  "method": "Custom Python drivers import the pinned pytest test module and call exact test functions directly; pytest.raises/MonkeyPatch utilities are used",
+  "full_pytest_suite_executed": false,
+  "new_rejection_function_names": [
+    "test_native_metadata_rejects_int_index_overflow",
+    "test_configured_native_rejects_int64_launch_aliases"
+  ],
+  "cases_by_function": {
+    "test_native_metadata_rejects_int_index_overflow": 6,
+    "test_configured_native_rejects_int64_launch_aliases": 5
+  },
+  "graph_function": "test_gfx1151_skinny_provider_graph_replay_preserves_dispatch_and_math",
+  "graph_function_calls": 4,
+  "tests_source_sha256": "73825af97e8018897dbd1d8ec678025d043a37756aea97efa978be20397aa14e",
+  "recorded_inner_commands_normalized": {
+    "before": [
+      "${PYTHON}",
+      "${CHECKS_DIR}/regressions.py",
+      "--mode",
+      "before"
+    ],
+    "after": [
+      "${PYTHON}",
+      "${CHECKS_DIR}/regressions.py",
+      "--mode",
+      "after"
+    ],
+    "positive_graphs": [
+      "${PYTHON}",
+      "${CHECKS_DIR}/positive_graphs.py",
+      "--native-sha256",
+      "5cff75e55842b70b945f24f82c06573fca38c4949a47e3ec03729a93e10abf8d"
+    ]
+  },
+  "setup": "AMDSMI initialized before Torch; actual pinned package/native source hashes checked; network disabled disposable test process; no serving request",
+  "metadata_scope": "Every M1..8 x11N x7K AUTO configuration; metadata equality is not a616-case numerical/performance rerun",
+  "tensor_scope": "Oversized shape metadata tests allocate no huge tensors; configured aliases use small M1/N512/K1024 tensors",
+  "timing": "No kernel performance timing in these checks"
+}

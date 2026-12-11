@@ -1,0 +1,14 @@
+{
+  "state": "BUILD_EXITED",
+  "source_revision": "e256e3f01f458c7d56c486e0d69ed247913e511f",
+  "started_unix": 1796980855.6173978,
+  "GPU_devices": [],
+  "jobs": 1,
+  "exit_code": 0,
+  "finished_unix": 1796981470.8253968,
+  "source_staged": true,
+  "explicit_configure_skipped": true,
+  "Ninja_automatic_CMake_regeneration": true,
+  "post_regeneration_compile_flags_identical": true,
+  "post_regeneration_command_proof": "post-regeneration-command-comparison.json"
+}

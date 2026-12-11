@@ -1,0 +1,18 @@
+{
+  "status": "PASS_GPU_CODE_BYTE_IDENTICAL",
+  "old_native_sha256": "891ad67085e0f448d48230cf13bdb946df936fa2fc69b3d0fda00188499ae17f",
+  "new_native_sha256": "5cff75e55842b70b945f24f82c06573fca38c4949a47e3ec03729a93e10abf8d",
+  "old_GPU_sections": {
+    ".hip_fatbin": {
+      "bytes": 8966354,
+      "sha256": "07f0d7bd62b84565d9094d5ab998f86d09221787abb3008f9759db4e7bb9854e"
+    }
+  },
+  "new_GPU_sections": {
+    ".hip_fatbin": {
+      "bytes": 8966354,
+      "sha256": "07f0d7bd62b84565d9094d5ab998f86d09221787abb3008f9759db4e7bb9854e"
+    }
+  },
+  "GPU_or_disassembly_executed": false
+}

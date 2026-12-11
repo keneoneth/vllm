@@ -1,0 +1,31 @@
+{
+  "status": "PASS_R6_NATIVE_HOST_VALIDATION_ONLY_BASELINE_REUSE16_COMPATIBLE",
+  "selected_source_revision": "e256e3f01f458c7d56c486e0d69ed247913e511f",
+  "selected_package_manifest_sha256": "e9ac53da8c9508d3b5446c9b45c705b8cbf844b9fd37eff02efc1c3071f2eef0",
+  "selected_native_sha256": "5cff75e55842b70b945f24f82c06573fca38c4949a47e3ec03729a93e10abf8d",
+  "provider_sha256": "2c139199102362d672763321c1b034814d6bc69fad7faec262cc215d0cd3f3d4",
+  "retained_A16_default_attempts_unchanged": true,
+  "repeat_A16_required": false,
+  "previous16row_audit_sha256": "93c5d1dd29d2847cd7dac705631de4da3bda4a9775445dd02a12d17341e4b488",
+  "package_delta_from_original_baseline": [
+    "vllm/_rocm_C.abi3.so",
+    "vllm/model_executor/kernels/linear/fp8/rocm_gfx1151.py"
+  ],
+  "package_delta_from_R5": [
+    "vllm/_rocm_C.abi3.so"
+  ],
+  "disabled_provider_skipped_before_support_constructor_preparation": true,
+  "original_fallback_quantizer_preparation_runtime_core_helpers_unchanged": true,
+  "new_native_host_changes": "Only ordered index-domain/configured-argument validation for skinny AUTO/metadata/Configured entrypoints; unrelated CPU entrypoints and all device source/AUTO/launch paths unchanged. Original AITER/Triton baseline does not call the added skinny entrypoints.",
+  "all_embedded_GPU_bytes_identical": true,
+  "old_kernel_catalogue_reused_without_perf_repeat": true,
+  "all616_metadata_configs_unchanged": true,
+  "no_baseline_or_model_queries_in_this_addendum": true,
+  "new_actual_final_E2E_rows_required": 22,
+  "retained_per_row_hook_probe_present": false,
+  "old_actual_API_and_rank_identity_stable_all16_verified_locally": true,
+  "safe_limitations": [
+    "Old baseline has group-level hooks and matching per-row API/rank identity; no missing per-row hook counters are invented.",
+    "Transport equivalence uses saved negotiated/configured Ethernet; no old observed RCCL NET trace is invented."
+  ]
+}

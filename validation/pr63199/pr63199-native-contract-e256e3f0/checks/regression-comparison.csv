@@ -1,0 +1,14 @@
+kind,case,unsafe_accept_before,existing_rejection_message_control,before_observed,after_status
+metadata,"[8, 536870912, 128, 20, ""M\\*N""]",True,False,Failed: DID NOT RAISE RuntimeError,REJECTED_AS_EXPECTED
+metadata,"[8, 128, 536870912, 20, ""M\\*K""]",True,False,Failed: DID NOT RAISE RuntimeError,REJECTED_AS_EXPECTED
+metadata,"[1, 1048576, 33554432, 20, ""block scale count""]",True,False,Failed: DID NOT RAISE RuntimeError,REJECTED_AS_EXPECTED
+metadata,"[1, 128, 2147483520, 20, ""K loop""]",True,False,Failed: DID NOT RAISE RuntimeError,REJECTED_AS_EXPECTED
+metadata,"[1, 128, 128, 2147483647, ""persistent grid stride""]",True,False,Failed: DID NOT RAISE RuntimeError,REJECTED_AS_EXPECTED
+metadata,"[1, 128, 128, 2147483648, ""launch budget""]",False,True,"AssertionError: Regex pattern did not match.
+  Expected regex: 'launch budget'
+  Actual message: 'invalid skinny launch dimensions or resource limits'",REJECTED_AS_EXPECTED
+configured,"[""waves"", 4294967312, ""waves must""]",True,False,Failed: DID NOT RAISE RuntimeError,REJECTED_AS_EXPECTED
+configured,"[""y_tile"", 4294967298, ""y_tile must""]",True,False,Failed: DID NOT RAISE RuntimeError,REJECTED_AS_EXPECTED
+configured,"[""k_waves"", 4294967297, ""k_waves must""]",True,False,Failed: DID NOT RAISE RuntimeError,REJECTED_AS_EXPECTED
+configured,"[""grid_size"", 4294967297, ""grid_size must""]",True,False,Failed: DID NOT RAISE RuntimeError,REJECTED_AS_EXPECTED
+configured,"[""staging_code"", 4294967296, ""invalid skinny launch staging code""]",True,False,Failed: DID NOT RAISE RuntimeError,REJECTED_AS_EXPECTED

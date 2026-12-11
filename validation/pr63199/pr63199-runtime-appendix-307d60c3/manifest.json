@@ -1,0 +1,85 @@
+{
+  "purpose": "Separate serving runtime prerequisites, outside the PR63199 kernel diff",
+  "source_revision": "307d60c33adfd2626e2dc7f5aa02061e0b352d74",
+  "native_sha256": "891ad67085e0f448d48230cf13bdb946df936fa2fc69b3d0fda00188499ae17f",
+  "aiter_revision": "93e1cb6be4deac2896fce35498ef44ca7fb269ad",
+  "files": {
+    "phase9_runtime_guard_20261210.py": {
+      "original_sha256": "93bfc4910330fd241115306a08207d0c8dad8d4cba1fe75a1cf04062b936dd59",
+      "public_sha256": "93bfc4910330fd241115306a08207d0c8dad8d4cba1fe75a1cf04062b936dd59",
+      "bytes": 4885,
+      "transformation": "none"
+    },
+    "gfx1151_steady_state_api.py": {
+      "original_sha256": "3ae2ac01234c863cadb11c0d4851e8dcc482052eeddb12c28629b87e3bd44c80",
+      "public_sha256": "3ae2ac01234c863cadb11c0d4851e8dcc482052eeddb12c28629b87e3bd44c80",
+      "bytes": 1605,
+      "transformation": "none"
+    },
+    "patches/env_override_import.patch": {
+      "original_sha256": "c4ebec57ea520b471b620b6b6c987606c05f5eac715a52ff19c2c5e3706d9ad1",
+      "public_sha256": "c4ebec57ea520b471b620b6b6c987606c05f5eac715a52ff19c2c5e3706d9ad1",
+      "bytes": 354,
+      "transformation": "none"
+    },
+    "patches/profile_cache_release.patch": {
+      "original_sha256": "e8d32937cea68d60b3333c4c532cd2bd0d105839871a6765d2d712f6be78b9c2",
+      "public_sha256": "e8d32937cea68d60b3333c4c532cd2bd0d105839871a6765d2d712f6be78b9c2",
+      "bytes": 1427,
+      "transformation": "none"
+    },
+    "patches/aiter_paged_mqa_wide_offsets.patch": {
+      "original_sha256": "a4760a848aa33c3d4d54d72635eaed5553d01dcc299201091abb544e0d7c6128",
+      "public_sha256": "a4760a848aa33c3d4d54d72635eaed5553d01dcc299201091abb544e0d7c6128",
+      "bytes": 384,
+      "transformation": "none"
+    },
+    "preinit/sitecustomize.head.py.reference": {
+      "original_sha256": "171963c0162cc39c5d1fb7ed440ca881f62ea7e5989497b66a3e7b114ecedb5b",
+      "public_sha256": "171963c0162cc39c5d1fb7ed440ca881f62ea7e5989497b66a3e7b114ecedb5b",
+      "bytes": 156,
+      "transformation": "none"
+    },
+    "preinit/sitecustomize.worker.py.reference": {
+      "original_sha256": "e501f2a9c54712a18d32c063e16983c2ea574c2972251644efa536f6d79359a8",
+      "public_sha256": "e501f2a9c54712a18d32c063e16983c2ea574c2972251644efa536f6d79359a8",
+      "bytes": 155,
+      "transformation": "none"
+    }
+  },
+  "patch_targets": [
+    {
+      "patch": "patches/env_override_import.patch",
+      "target": "vllm/env_override.py",
+      "source": "vllm",
+      "base_revision": "307d60c33adfd2626e2dc7f5aa02061e0b352d74",
+      "base_sha256": "ca1ac98a5ef7a70e6018be6fa07ed8d9afe0dfbade80ec11d0a86002c368e592",
+      "tested_patched_sha256": "bb36f762ebb9ac0df23a630d2d1ff49c9087ea8a6ad734088fe0874cccb99ca6",
+      "local_in_memory_application_verified": true,
+      "header_transformation": "none; already relative a/b source paths"
+    },
+    {
+      "patch": "patches/profile_cache_release.patch",
+      "target": "vllm/models/deepseek_v4/amd/model.py",
+      "source": "vllm",
+      "base_revision": "307d60c33adfd2626e2dc7f5aa02061e0b352d74",
+      "base_sha256": "ca47d4186a7cb9477d1e609ef97f76397f8ef35a4e44e41a925fee39694ccd73",
+      "tested_patched_sha256": "66d3924623befa9f00d726609ef29b42bb8cbea44b67bad38576b16e9de8410b",
+      "local_in_memory_application_verified": true,
+      "header_transformation": "none; already relative a/b source paths"
+    },
+    {
+      "patch": "patches/aiter_paged_mqa_wide_offsets.patch",
+      "target": "aiter/ops/triton/_triton_kernels/attention/pa_mqa_logits.py",
+      "source": "aiter",
+      "base_revision": "93e1cb6be4deac2896fce35498ef44ca7fb269ad",
+      "base_sha256": "e3717f63a070bbb3b764c7a92e7271c8cffae12b4a7680e564da27da938c3e55",
+      "tested_patched_sha256": "10fe46800c2c092d87c9d28fae404c3e49e314b00e5f408eae649988555bcd7d",
+      "local_in_memory_application_verified": true,
+      "header_transformation": "none; already relative a/b source paths"
+    }
+  ],
+  "preinit_semantics": "AST-equivalent head/worker sources; flag alone is insufficient without the actual sitecustomize module",
+  "new_build_claim": false,
+  "privacy": "No private infrastructure identifiers. Generic temporary evidence roots and proc interfaces remain byte-identical in tested helpers."
+}

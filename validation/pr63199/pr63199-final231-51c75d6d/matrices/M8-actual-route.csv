@@ -1,0 +1,12 @@
+N/K,1024,2048,4096,6144,8192,12288,16384
+512,native,native,native,native,native,native,native
+1024,native,native,native,native,native,native,native
+1536,native,native,native,native,native,native,native
+2048,native,native,native,native,native,native,native
+2176,native,native,native,native,native,native,native
+3072,native,native,native,native,native,native,native
+4096,native,native,native,native,native,fallback,native
+6144,native,native,native,native,native,native,native
+8192,native,native,native,native,native,native,native
+12288,native,native,native,native,native,native,native
+16384,native,native,native,native,native,native,native

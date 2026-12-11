@@ -1,0 +1,294 @@
+{
+  "status": "PASS",
+  "torch_version": "2.13.0+rocm10.0.0",
+  "torch_file": "${TORCH_ROOT}/__init__.py",
+  "cpu_only": true,
+  "gpu_devices_passed_to_container": false,
+  "hip_visible_devices": "",
+  "extensions": [
+    {
+      "extension": "vllm/_C.abi3.so",
+      "sha256": "37b19ca379f7bc1bdf72d81e330e1c77f10ffa0adc403c578b174e7d37016b56",
+      "needed": [
+        "libtorch.so",
+        "libc10.so",
+        "libtorch_cpu.so",
+        "libtorch_hip.so",
+        "libc10_hip.so",
+        "libamdhip64.so.7",
+        "libstdc++.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6"
+      ],
+      "torch_c10_resolutions": {
+        "libtorch.so": "${TORCH_ROOT}/lib/libtorch.so",
+        "libc10.so": "${TORCH_ROOT}/lib/libc10.so",
+        "libtorch_cpu.so": "${TORCH_ROOT}/lib/libtorch_cpu.so",
+        "libtorch_hip.so": "${TORCH_ROOT}/lib/libtorch_hip.so",
+        "libc10_hip.so": "${TORCH_ROOT}/lib/libc10_hip.so",
+        "libtorch_rocshmem.so": "${TORCH_ROOT}/lib/libtorch_rocshmem.so"
+      },
+      "raw_missing_satisfied_by_torch_sdk_bootstrap": [
+        "librocm-openblas.so.0",
+        "librocm_sysdeps_numa.so.1"
+      ],
+      "runtime_sdk_torch_c10_resolutions": {
+        "libtorch.so": "${TORCH_ROOT}/lib/libtorch.so",
+        "libc10.so": "${TORCH_ROOT}/lib/libc10.so",
+        "libtorch_cpu.so": "${TORCH_ROOT}/lib/libtorch_cpu.so",
+        "libtorch_hip.so": "${TORCH_ROOT}/lib/libtorch_hip.so",
+        "libc10_hip.so": "${TORCH_ROOT}/lib/libc10_hip.so",
+        "libtorch_rocshmem.so": "${TORCH_ROOT}/lib/libtorch_rocshmem.so"
+      },
+      "rpath_or_runpath": [
+        "0x000000000000001d (RUNPATH)            Library runpath: [${TORCH_ROOT}/lib]"
+      ]
+    },
+    {
+      "extension": "vllm/_C_stable_libtorch.abi3.so",
+      "sha256": "d16b79bc16fcb16e6d3ff9990884093bebcfdba6f8e86632e936b2f18eefb4ec",
+      "needed": [
+        "libtorch.so",
+        "libc10.so",
+        "libtorch_cpu.so",
+        "libtorch_hip.so",
+        "libhipblas.so.3",
+        "libamdhip64.so.7",
+        "libstdc++.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2"
+      ],
+      "torch_c10_resolutions": {
+        "libtorch.so": "${TORCH_ROOT}/lib/libtorch.so",
+        "libc10.so": "${TORCH_ROOT}/lib/libc10.so",
+        "libtorch_cpu.so": "${TORCH_ROOT}/lib/libtorch_cpu.so",
+        "libtorch_hip.so": "${TORCH_ROOT}/lib/libtorch_hip.so",
+        "libtorch_rocshmem.so": "${TORCH_ROOT}/lib/libtorch_rocshmem.so",
+        "libc10_hip.so": "${TORCH_ROOT}/lib/libc10_hip.so"
+      },
+      "raw_missing_satisfied_by_torch_sdk_bootstrap": [
+        "librocm-openblas.so.0",
+        "librocm_sysdeps_numa.so.1"
+      ],
+      "runtime_sdk_torch_c10_resolutions": {
+        "libtorch.so": "${TORCH_ROOT}/lib/libtorch.so",
+        "libc10.so": "${TORCH_ROOT}/lib/libc10.so",
+        "libtorch_cpu.so": "${TORCH_ROOT}/lib/libtorch_cpu.so",
+        "libtorch_hip.so": "${TORCH_ROOT}/lib/libtorch_hip.so",
+        "libtorch_rocshmem.so": "${TORCH_ROOT}/lib/libtorch_rocshmem.so",
+        "libc10_hip.so": "${TORCH_ROOT}/lib/libc10_hip.so"
+      },
+      "rpath_or_runpath": [
+        "0x000000000000001d (RUNPATH)            Library runpath: [${TORCH_ROOT}/lib]"
+      ]
+    },
+    {
+      "extension": "vllm/_moe_C_stable_libtorch.abi3.so",
+      "sha256": "81598f2732bcac44548b9202fbbb3b6ce3d2f3871e95fc4e7a69ca6058931520",
+      "needed": [
+        "libtorch.so",
+        "libc10.so",
+        "libtorch_cpu.so",
+        "libtorch_hip.so",
+        "libamdhip64.so.7",
+        "libstdc++.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6"
+      ],
+      "torch_c10_resolutions": {
+        "libtorch.so": "${TORCH_ROOT}/lib/libtorch.so",
+        "libc10.so": "${TORCH_ROOT}/lib/libc10.so",
+        "libtorch_cpu.so": "${TORCH_ROOT}/lib/libtorch_cpu.so",
+        "libtorch_hip.so": "${TORCH_ROOT}/lib/libtorch_hip.so",
+        "libtorch_rocshmem.so": "${TORCH_ROOT}/lib/libtorch_rocshmem.so",
+        "libc10_hip.so": "${TORCH_ROOT}/lib/libc10_hip.so"
+      },
+      "raw_missing_satisfied_by_torch_sdk_bootstrap": [
+        "librocm-openblas.so.0",
+        "librocm_sysdeps_numa.so.1"
+      ],
+      "runtime_sdk_torch_c10_resolutions": {
+        "libtorch.so": "${TORCH_ROOT}/lib/libtorch.so",
+        "libc10.so": "${TORCH_ROOT}/lib/libc10.so",
+        "libtorch_cpu.so": "${TORCH_ROOT}/lib/libtorch_cpu.so",
+        "libtorch_hip.so": "${TORCH_ROOT}/lib/libtorch_hip.so",
+        "libtorch_rocshmem.so": "${TORCH_ROOT}/lib/libtorch_rocshmem.so",
+        "libc10_hip.so": "${TORCH_ROOT}/lib/libc10_hip.so"
+      },
+      "rpath_or_runpath": [
+        "0x000000000000001d (RUNPATH)            Library runpath: [${TORCH_ROOT}/lib]"
+      ]
+    },
+    {
+      "extension": "vllm/_rocm_C.abi3.so",
+      "sha256": "5cff75e55842b70b945f24f82c06573fca38c4949a47e3ec03729a93e10abf8d",
+      "needed": [
+        "libc10.so",
+        "libtorch.so",
+        "libtorch_cpu.so",
+        "libtorch_hip.so",
+        "libc10_hip.so",
+        "libamdhip64.so.7",
+        "libstdc++.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6"
+      ],
+      "torch_c10_resolutions": {
+        "libc10.so": "${TORCH_ROOT}/lib/libc10.so",
+        "libtorch.so": "${TORCH_ROOT}/lib/libtorch.so",
+        "libtorch_cpu.so": "${TORCH_ROOT}/lib/libtorch_cpu.so",
+        "libtorch_hip.so": "${TORCH_ROOT}/lib/libtorch_hip.so",
+        "libc10_hip.so": "${TORCH_ROOT}/lib/libc10_hip.so",
+        "libtorch_rocshmem.so": "${TORCH_ROOT}/lib/libtorch_rocshmem.so"
+      },
+      "raw_missing_satisfied_by_torch_sdk_bootstrap": [
+        "librocm-openblas.so.0",
+        "librocm_sysdeps_numa.so.1"
+      ],
+      "runtime_sdk_torch_c10_resolutions": {
+        "libc10.so": "${TORCH_ROOT}/lib/libc10.so",
+        "libtorch.so": "${TORCH_ROOT}/lib/libtorch.so",
+        "libtorch_cpu.so": "${TORCH_ROOT}/lib/libtorch_cpu.so",
+        "libtorch_hip.so": "${TORCH_ROOT}/lib/libtorch_hip.so",
+        "libc10_hip.so": "${TORCH_ROOT}/lib/libc10_hip.so",
+        "libtorch_rocshmem.so": "${TORCH_ROOT}/lib/libtorch_rocshmem.so"
+      },
+      "rpath_or_runpath": [
+        "0x000000000000001d (RUNPATH)            Library runpath: [${TORCH_ROOT}/lib]"
+      ]
+    },
+    {
+      "extension": "vllm/cumem_allocator.abi3.so",
+      "sha256": "f9a5fa306753067c572df8d98dc6770241ca962373e30f50c96951c7a44107b9",
+      "needed": [
+        "libamdhip64.so.7",
+        "libtorch.so",
+        "libtorch_cpu.so",
+        "libtorch_hip.so",
+        "libstdc++.so.6",
+        "libc.so.6"
+      ],
+      "torch_c10_resolutions": {
+        "libtorch.so": "${TORCH_ROOT}/lib/libtorch.so",
+        "libtorch_cpu.so": "${TORCH_ROOT}/lib/libtorch_cpu.so",
+        "libtorch_hip.so": "${TORCH_ROOT}/lib/libtorch_hip.so",
+        "libc10.so": "${TORCH_ROOT}/lib/libc10.so",
+        "libtorch_rocshmem.so": "${TORCH_ROOT}/lib/libtorch_rocshmem.so",
+        "libc10_hip.so": "${TORCH_ROOT}/lib/libc10_hip.so"
+      },
+      "raw_missing_satisfied_by_torch_sdk_bootstrap": [
+        "librocm-openblas.so.0"
+      ],
+      "runtime_sdk_torch_c10_resolutions": {
+        "libtorch.so": "${TORCH_ROOT}/lib/libtorch.so",
+        "libtorch_cpu.so": "${TORCH_ROOT}/lib/libtorch_cpu.so",
+        "libtorch_hip.so": "${TORCH_ROOT}/lib/libtorch_hip.so",
+        "libc10.so": "${TORCH_ROOT}/lib/libc10.so",
+        "libtorch_rocshmem.so": "${TORCH_ROOT}/lib/libtorch_rocshmem.so",
+        "libc10_hip.so": "${TORCH_ROOT}/lib/libc10_hip.so"
+      },
+      "rpath_or_runpath": [
+        "0x000000000000001d (RUNPATH)            Library runpath: [${TORCH_ROOT}/lib]"
+      ]
+    },
+    {
+      "extension": "vllm/fs_io_C.abi3.so",
+      "sha256": "d4d03d2cb170a95536b81f74e35df88cd035dc775c86c6f9cda8e9b5a0aac6af",
+      "needed": [
+        "libtorch.so",
+        "libtorch_cpu.so",
+        "libtorch_hip.so",
+        "libstdc++.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6"
+      ],
+      "torch_c10_resolutions": {
+        "libtorch.so": "${TORCH_ROOT}/lib/libtorch.so",
+        "libtorch_cpu.so": "${TORCH_ROOT}/lib/libtorch_cpu.so",
+        "libtorch_hip.so": "${TORCH_ROOT}/lib/libtorch_hip.so",
+        "libc10.so": "${TORCH_ROOT}/lib/libc10.so",
+        "libtorch_rocshmem.so": "${TORCH_ROOT}/lib/libtorch_rocshmem.so",
+        "libc10_hip.so": "${TORCH_ROOT}/lib/libc10_hip.so"
+      },
+      "raw_missing_satisfied_by_torch_sdk_bootstrap": [
+        "librocm-openblas.so.0",
+        "librocm_sysdeps_numa.so.1"
+      ],
+      "runtime_sdk_torch_c10_resolutions": {
+        "libtorch.so": "${TORCH_ROOT}/lib/libtorch.so",
+        "libtorch_cpu.so": "${TORCH_ROOT}/lib/libtorch_cpu.so",
+        "libtorch_hip.so": "${TORCH_ROOT}/lib/libtorch_hip.so",
+        "libc10.so": "${TORCH_ROOT}/lib/libc10.so",
+        "libtorch_rocshmem.so": "${TORCH_ROOT}/lib/libtorch_rocshmem.so",
+        "libc10_hip.so": "${TORCH_ROOT}/lib/libc10_hip.so"
+      },
+      "rpath_or_runpath": [
+        "0x000000000000001d (RUNPATH)            Library runpath: [${TORCH_ROOT}/lib]"
+      ]
+    },
+    {
+      "extension": "vllm/spinloop.abi3.so",
+      "sha256": "5b7bae13d1a51e48e064a6761427a6f7369261c997fe593d6ef4e6e387fc8960",
+      "needed": [
+        "libtorch_cpu.so",
+        "libtorch_hip.so",
+        "libtorch.so",
+        "libc.so.6"
+      ],
+      "torch_c10_resolutions": {
+        "libtorch_cpu.so": "${TORCH_ROOT}/lib/libtorch_cpu.so",
+        "libtorch_hip.so": "${TORCH_ROOT}/lib/libtorch_hip.so",
+        "libtorch.so": "${TORCH_ROOT}/lib/libtorch.so",
+        "libc10.so": "${TORCH_ROOT}/lib/libc10.so",
+        "libtorch_rocshmem.so": "${TORCH_ROOT}/lib/libtorch_rocshmem.so",
+        "libc10_hip.so": "${TORCH_ROOT}/lib/libc10_hip.so"
+      },
+      "raw_missing_satisfied_by_torch_sdk_bootstrap": [
+        "librocm-openblas.so.0",
+        "librocm_sysdeps_numa.so.1"
+      ],
+      "runtime_sdk_torch_c10_resolutions": {
+        "libtorch_cpu.so": "${TORCH_ROOT}/lib/libtorch_cpu.so",
+        "libtorch_hip.so": "${TORCH_ROOT}/lib/libtorch_hip.so",
+        "libtorch.so": "${TORCH_ROOT}/lib/libtorch.so",
+        "libc10.so": "${TORCH_ROOT}/lib/libc10.so",
+        "libtorch_rocshmem.so": "${TORCH_ROOT}/lib/libtorch_rocshmem.so",
+        "libc10_hip.so": "${TORCH_ROOT}/lib/libc10_hip.so"
+      },
+      "rpath_or_runpath": [
+        "0x000000000000001d (RUNPATH)            Library runpath: [${TORCH_ROOT}/lib]"
+      ]
+    }
+  ],
+  "cpu_loaded_extensions": [
+    "vllm/_C.abi3.so",
+    "vllm/_C_stable_libtorch.abi3.so",
+    "vllm/_moe_C_stable_libtorch.abi3.so",
+    "vllm/_rocm_C.abi3.so",
+    "vllm/cumem_allocator.abi3.so",
+    "vllm/fs_io_C.abi3.so",
+    "vllm/spinloop.abi3.so"
+  ],
+  "mapped_torch_c10": [
+    "${TORCH_ROOT}/lib/libc10.so",
+    "${TORCH_ROOT}/lib/libc10_hip.so",
+    "${TORCH_ROOT}/lib/libtorch.so",
+    "${TORCH_ROOT}/lib/libtorch_cpu.so",
+    "${TORCH_ROOT}/lib/libtorch_global_deps.so",
+    "${TORCH_ROOT}/lib/libtorch_hip.so",
+    "${TORCH_ROOT}/lib/libtorch_python.so",
+    "${TORCH_ROOT}/lib/libtorch_rocshmem.so"
+  ],
+  "outside_mapped_torch_c10": [],
+  "torch_sdk_preloaded_libraries": [
+    "${TORCH_SDK}/lib/host-math/lib/librocm-openblas.so.0",
+    "${TORCH_SDK}/lib/rocm_sysdeps/lib/librocm_sysdeps_numa.so.1"
+  ],
+  "ldd_runtime_sdk_search_dirs": [
+    "${TORCH_SDK}/lib/host-math/lib",
+    "${TORCH_SDK}/lib/rocm_sysdeps/lib"
+  ],
+  "cpu_process_ld_library_path": null,
+  "publication_status": "DIAGNOSTIC_SOURCE_SNAPSHOT_NOT_FOR_PROMOTION"
+}

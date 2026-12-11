@@ -1,0 +1,43 @@
+{
+  "review_revision": "1cd94392142cc22774ebd13a702be0c68ed690f9",
+  "measured_revision": "e256e3f01f458c7d56c486e0d69ed247913e511f",
+  "base_revision": "700f104e3302b695ca874ec234de6ae1fc150bc8",
+  "production_git_objects": {
+    "vllm": {
+      "measured": "de9215cb6edbc721902782e9c0f57d6636d19339",
+      "review": "de9215cb6edbc721902782e9c0f57d6636d19339"
+    },
+    "csrc": {
+      "measured": "5d16327b6aa14f8fd707b2682731d9939dc366a9",
+      "review": "5d16327b6aa14f8fd707b2682731d9939dc366a9"
+    },
+    "CMakeLists.txt": {
+      "measured": "c9187d8fb3481a9f316ba66ad19ee5764ec8c656",
+      "review": "c9187d8fb3481a9f316ba66ad19ee5764ec8c656"
+    },
+    "benchmarks": {
+      "measured": "5caef2b7958513ec6598d7c314c8c6450f055c01",
+      "review": "5caef2b7958513ec6598d7c314c8c6450f055c01"
+    }
+  },
+  "all_production_objects_equal": true,
+  "changed_from_measured_files": [
+    "docs/features/quantization/kernels.md",
+    "tests/kernels/core/test_w8a8_blockscale_skinny.py",
+    "tests/kernels/quantization/test_scaled_mm_kernel_selection.py",
+    "tests/quantization/test_fp8.py"
+  ],
+  "review_diff_sha256": "1f5e8f2b43a3ab29a4a6c2d879e521132a6833d3a26b3d834daefda927a74f3d",
+  "full_base_to_review_binary_patch_sha256": "43c364723e967dbcde06ffe3f6642f837e751e31af734ac4c887e9850d049721",
+  "full_base_to_review_stat": "CMakeLists.txt                                     |    1 +\n .../kernels/benchmark_w8a8_blockscale_skinny.py    | 1430 ++++++++++++++++++++\n csrc/rocm/ops.h                                    |   18 +\n csrc/rocm/skinny_gemms_fp8_blockscale.cu           | 1010 ++++++++++++++\n csrc/rocm/torch_bindings.cpp                       |   19 +\n docs/features/quantization/kernels.md              |   11 +\n tests/kernels/core/test_w8a8_blockscale_skinny.py  | 1211 +++++++++++++++++\n vllm/_custom_ops.py                                |   73 +\n vllm/model_executor/kernels/linear/__init__.py     |   37 +-\n .../kernels/linear/fp8/rocm_gfx1151.py             |  228 ++++\n vllm/model_executor/layers/quantization/fp8.py     |   11 +-\n 11 files changed, 4044 insertions(+), 5 deletions(-)",
+  "restored_files_equal_base": [
+    "tests/kernels/quantization/test_scaled_mm_kernel_selection.py",
+    "tests/quantization/test_fp8.py"
+  ],
+  "proof_commands": [
+    "git diff --name-only e256e3f01f458c7d56c486e0d69ed247913e511f 1cd94392142cc22774ebd13a702be0c68ed690f9",
+    "git diff --exit-code e256e3f01f458c7d56c486e0d69ed247913e511f 1cd94392142cc22774ebd13a702be0c68ed690f9 -- vllm csrc CMakeLists.txt benchmarks",
+    "git rev-parse <revision>:<path>"
+  ],
+  "new_runtime_build_or_perf_rerun_attributed_to_review_commit": false
+}

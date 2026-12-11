@@ -1,0 +1,76 @@
+{
+  "status": "PASS_4_POSITIVE_CHANGED_INPUT_GRAPH_PATHS",
+  "native_sha256": "5cff75e55842b70b945f24f82c06573fca38c4949a47e3ec03729a93e10abf8d",
+  "tests_sha256": "73825af97e8018897dbd1d8ec678025d043a37756aea97efa978be20397aa14e",
+  "cases": [
+    {
+      "label": "BF16",
+      "m": 6,
+      "n": 1536,
+      "k": 4096,
+      "native_expected": true,
+      "original_provider": "AiterFp8BlockLinearKernel",
+      "AUTO_metadata": {
+        "waves": 16,
+        "y_tile": 2,
+        "k_waves": 2,
+        "grid_size": 20,
+        "staging": "preconverted-bf16",
+        "pipeline": 0
+      },
+      "status": "PASS_EXISTING_CHANGED_INPUT_GRAPH_STORAGE_AND_MATH"
+    },
+    {
+      "label": "PackedFP8",
+      "m": 7,
+      "n": 4096,
+      "k": 8192,
+      "native_expected": true,
+      "original_provider": "AiterFp8BlockLinearKernel",
+      "AUTO_metadata": {
+        "waves": 16,
+        "y_tile": 8,
+        "k_waves": 4,
+        "grid_size": 20,
+        "staging": "packed-fp8",
+        "pipeline": 0
+      },
+      "status": "PASS_EXISTING_CHANGED_INPUT_GRAPH_STORAGE_AND_MATH"
+    },
+    {
+      "label": "Direct_generic_original",
+      "m": 8,
+      "n": 1536,
+      "k": 8192,
+      "native_expected": true,
+      "original_provider": "TritonFp8BlockLinearKernel",
+      "AUTO_metadata": {
+        "waves": 16,
+        "y_tile": 8,
+        "k_waves": 4,
+        "grid_size": 20,
+        "staging": "direct",
+        "pipeline": 0
+      },
+      "status": "PASS_EXISTING_CHANGED_INPUT_GRAPH_STORAGE_AND_MATH"
+    },
+    {
+      "label": "Original_AITER_fallback",
+      "m": 6,
+      "n": 4096,
+      "k": 12288,
+      "native_expected": false,
+      "original_provider": "AiterFp8BlockLinearKernel",
+      "AUTO_metadata": {
+        "waves": 16,
+        "y_tile": 8,
+        "k_waves": 4,
+        "grid_size": 20,
+        "staging": "direct",
+        "pipeline": 0
+      },
+      "status": "PASS_EXISTING_CHANGED_INPUT_GRAPH_STORAGE_AND_MATH"
+    }
+  ],
+  "new_tolerances_or_timing": false
+}

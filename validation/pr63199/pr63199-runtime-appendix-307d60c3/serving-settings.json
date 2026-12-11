@@ -1,0 +1,89 @@
+{
+  "runtime_dependencies": {
+    "python": "3.12.13",
+    "torch": "2.13.0+rocm10.0.0",
+    "triton": "3.8.0+git4cff872c.rocm10.0.0",
+    "amd-aiter": "0.1.31+rocm10.0.0.torch2.13.93e1cb6.d20261208",
+    "ray": "2.55.1",
+    "transformers": "5.27.0"
+  },
+  "startup_environment": {
+    "VLLM_AMDSMI_PREINIT": "1",
+    "RAY_memory_monitor_refresh_ms": "0",
+    "PYTORCH_HIP_ALLOC_CONF": "expandable_segments:True",
+    "VLLM_TARGET_DEVICE": "rocm",
+    "VLLM_USE_V2_MODEL_RUNNER": "1",
+    "VLLM_USE_BREAKABLE_CUDAGRAPH": "1",
+    "VLLM_ROCM_USE_AITER": "1",
+    "VLLM_ROCM_USE_AITER_RMSNORM": "0",
+    "VLLM_SPARSE_INDEXER_MAX_LOGITS_MB": "256",
+    "VLLM_GFX1151_ALLOW_AITER_INDEXER_NO_ENV": "1",
+    "VLLM_GFX1151_ALLOW_FP8_MQA_CUDAGRAPH": "1",
+    "VLLM_GFX1151_SKIP_SPARSE_MLA_ATTENTION_WARMUP": "1",
+    "VLLM_GFX1151_SKIP_FLASHINFER_ATTENTION_WARMUP": "1",
+    "VLLM_GFX1151_SKIP_V2_WARMUP_KERNELS": "1",
+    "NCCL_IB_DISABLE": "1",
+    "VLLM_ENGINE_ITERATION_TIMEOUT_S": "86400",
+    "VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS": "86400",
+    "HIP_VISIBLE_DEVICES": "0"
+  },
+  "unset_environment": [
+    "HSA_TOOLS_LIB"
+  ],
+  "environment_supplied_externally": [
+    "PYTHONPATH with role-appropriate preinit and helper module directories",
+    "RAY_ADDRESS",
+    "NCCL_SOCKET_IFNAME",
+    "GLOO_SOCKET_IFNAME"
+  ],
+  "provider_only_switch": {
+    "baseline": "VLLM_DISABLED_KERNELS=RocmGfx1151SkinnyFp8BlockScaledMMKernel",
+    "candidate": "VLLM_DISABLED_KERNELS="
+  },
+  "API_worker_extension": "gfx1151_steady_state_api.ApiRuntimeMitigationExtension",
+  "API_evidence_environment": "VLLM_GFX1151_RUNTIME_EVIDENCE_DIR",
+  "offline_worker_extension": "phase9_runtime_guard_20261210.RuntimeMitigationExtension",
+  "allocator": "Startup True; synchronize after profile/KV/capture; live transition to False with other flags preserved and per-rank proof",
+  "API_qualified_geometry": {
+    "max_model_len": 100000,
+    "gpu_memory_utilization": 0.79,
+    "max_num_batched_tokens": 9216,
+    "max_num_seqs": 8,
+    "tensor_parallel_size": 2,
+    "kv_cache_dtype": "fp8",
+    "enable_extensible_kv_cache": false,
+    "enable_prefix_caching": false,
+    "cudagraph_mode": "FULL_AND_PIECEWISE",
+    "legacy_capture_sizes": [
+      4,
+      8
+    ],
+    "breakable": 1,
+    "tokenizer_mode": "deepseek_v4",
+    "reasoning_parser": "deepseek_v4",
+    "speculation_variants": [
+      "none",
+      "dspark5"
+    ]
+  },
+  "completed_baseline_GSM8K": {
+    "complete": 1319,
+    "correct": 1241,
+    "invalid": 0,
+    "capped_wrong": 1,
+    "accuracy": 0.9408642911296436,
+    "sequence_cap": 1,
+    "num_shots": 5,
+    "max_tokens": 256,
+    "temperature": 0,
+    "seed": 0,
+    "speculation": "dspark5",
+    "proof_scope": "Combined runtime only; no causal ablation or historical C4 resolution"
+  },
+  "pending": [
+    "Historical prolonged C4 stability resolution",
+    "Final candidate full GSM8K",
+    "Both full GPQA runs",
+    "Final matched E2E acceptance"
+  ]
+}

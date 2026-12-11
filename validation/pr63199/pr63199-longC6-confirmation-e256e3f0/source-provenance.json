@@ -1,0 +1,24 @@
+{
+  "source_revision": "e256e3f01f458c7d56c486e0d69ed247913e511f",
+  "native_sha256": "5cff75e55842b70b945f24f82c06573fca38c4949a47e3ec03729a93e10abf8d",
+  "package_manifest_sha256": "e9ac53da8c9508d3b5446c9b45c705b8cbf844b9fd37eff02efc1c3071f2eef0",
+  "original_analysis_sha256": "ba2ec732c8193a284ddf1c0a5024e3a32ec79163a2dabb62c17ebc15770efdd5",
+  "input_hashes": {
+    "retained_A": {
+      "result_sha256": "ebe351032f7c798ade80d008c41982b5baf74af9ba0bb94daf4fce5f66b9d92e",
+      "validation_sha256": "b2bbd87a88bedb5e8102b08c130ec4b947cd5ba6f3be88c840263b39c3cfa31a",
+      "command_sha256": "f428d1ab7075965e01e1c8065fd5475ec0a2e01f786c24666b80c4cec87b78c1"
+    },
+    "retained_B": {
+      "result_sha256": "0aae4be6ed40e4a9de0dab4c15d27b03264c7f2ffbbc91f3783e77061a15fa40",
+      "validation_sha256": "52dcb1005bafe72880beb7660bd2912dbf3623f3b704f282784d6c3284427a20",
+      "command_sha256": "8a9986afc1fe925935faa33e4c0b27c0897c5930d8fde953b8d7c53b0a13206a"
+    },
+    "additional_A": {
+      "result_sha256": "81ae0d49d1b880955800e6c7e0e90acff522ea4f1987c37cb6dd430186c5eac5",
+      "validation_sha256": "1ab5c54eb84131fc1779e408d69fc92dd4cab344545a5e51360cd22caef6817d",
+      "command_sha256": "8d9f978b3a13eff4ba2b75253cb67755ac848a3d4b29ffc671945281c522c669"
+    }
+  },
+  "privacy_projection": "Infrastructure paths and addresses omitted; numerical fields and generated result text retained."
+}

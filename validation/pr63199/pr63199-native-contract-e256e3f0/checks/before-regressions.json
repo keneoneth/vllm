@@ -1,0 +1,139 @@
+{
+  "status": "PASS_BEFORE",
+  "native_sha256": "891ad67085e0f448d48230cf13bdb946df936fa2fc69b3d0fda00188499ae17f",
+  "results": [
+    {
+      "kind": "metadata",
+      "case": [
+        8,
+        536870912,
+        128,
+        20,
+        "M\\*N"
+      ],
+      "unsafe_accept_before": true,
+      "existing_rejection_message_control": false,
+      "observed": "Failed: DID NOT RAISE RuntimeError"
+    },
+    {
+      "kind": "metadata",
+      "case": [
+        8,
+        128,
+        536870912,
+        20,
+        "M\\*K"
+      ],
+      "unsafe_accept_before": true,
+      "existing_rejection_message_control": false,
+      "observed": "Failed: DID NOT RAISE RuntimeError"
+    },
+    {
+      "kind": "metadata",
+      "case": [
+        1,
+        1048576,
+        33554432,
+        20,
+        "block scale count"
+      ],
+      "unsafe_accept_before": true,
+      "existing_rejection_message_control": false,
+      "observed": "Failed: DID NOT RAISE RuntimeError"
+    },
+    {
+      "kind": "metadata",
+      "case": [
+        1,
+        128,
+        2147483520,
+        20,
+        "K loop"
+      ],
+      "unsafe_accept_before": true,
+      "existing_rejection_message_control": false,
+      "observed": "Failed: DID NOT RAISE RuntimeError"
+    },
+    {
+      "kind": "metadata",
+      "case": [
+        1,
+        128,
+        128,
+        2147483647,
+        "persistent grid stride"
+      ],
+      "unsafe_accept_before": true,
+      "existing_rejection_message_control": false,
+      "observed": "Failed: DID NOT RAISE RuntimeError"
+    },
+    {
+      "kind": "metadata",
+      "case": [
+        1,
+        128,
+        128,
+        2147483648,
+        "launch budget"
+      ],
+      "unsafe_accept_before": false,
+      "existing_rejection_message_control": true,
+      "observed": "AssertionError: Regex pattern did not match.\n  Expected regex: 'launch budget'\n  Actual message: 'invalid skinny launch dimensions or resource limits'"
+    },
+    {
+      "kind": "configured",
+      "case": [
+        "waves",
+        4294967312,
+        "waves must"
+      ],
+      "unsafe_accept_before": true,
+      "observed": "Failed: DID NOT RAISE RuntimeError"
+    },
+    {
+      "kind": "configured",
+      "case": [
+        "y_tile",
+        4294967298,
+        "y_tile must"
+      ],
+      "unsafe_accept_before": true,
+      "observed": "Failed: DID NOT RAISE RuntimeError"
+    },
+    {
+      "kind": "configured",
+      "case": [
+        "k_waves",
+        4294967297,
+        "k_waves must"
+      ],
+      "unsafe_accept_before": true,
+      "observed": "Failed: DID NOT RAISE RuntimeError"
+    },
+    {
+      "kind": "configured",
+      "case": [
+        "grid_size",
+        4294967297,
+        "grid_size must"
+      ],
+      "unsafe_accept_before": true,
+      "observed": "Failed: DID NOT RAISE RuntimeError"
+    },
+    {
+      "kind": "configured",
+      "case": [
+        "staging_code",
+        4294967296,
+        "invalid skinny launch staging code"
+      ],
+      "unsafe_accept_before": true,
+      "observed": "Failed: DID NOT RAISE RuntimeError"
+    }
+  ],
+  "metadata_configs": 616,
+  "large_tensors_allocated": false,
+  "kernel_timing": false,
+  "unsafe_accept_before": 10,
+  "existing_rejection_message_controls": 1
+}

@@ -1,0 +1,38 @@
+{
+  "status": "PASS_ACTUAL_STARTUP_BACKEND_TABLE",
+  "group": "B",
+  "selected_backend": "RocmGfx1151SkinnyFp8BlockScaledMMKernel",
+  "target_count": 279,
+  "draft_count": 19,
+  "entries": [
+    {
+      "count": 279,
+      "backend": "RocmGfx1151SkinnyFp8BlockScaledMMKernel",
+      "line": "(RayWorkerProc pid=${ACTOR}) (Worker_TP0 pid=${ACTOR}) INFO 12-11 13:30:36 [utils.py:412]   linear    |   279 | RocmGfx1151SkinnyFp8BlockScaledMMKernel         | model.layers.[0-42].attn.{fused_wqa_wkv,wq_b,wo_a,wo_b}, model.layers.[0-42].ffn.shared_experts.{gate_up_proj,down_proj}, model.layers.[2-42 (21)].attn.indexer.wq_b"
+    },
+    {
+      "count": 19,
+      "backend": "RocmGfx1151SkinnyFp8BlockScaledMMKernel",
+      "line": "(RayWorkerProc pid=${ACTOR}) (Worker_TP0 pid=${ACTOR}) INFO 12-11 13:31:23 [utils.py:412]   linear    |    19 | RocmGfx1151SkinnyFp8BlockScaledMMKernel         | model.main_proj, model.layers.[0-2].attn.{fused_wqa_wkv,wq_b,wo_a,wo_b}, model.layers.[0-2].ffn.shared_experts.{gate_up_proj,down_proj}"
+    }
+  ],
+  "startup_began_unix": 1796995762.472767,
+  "actual_rank0_armed_at": 1796995980.5079572,
+  "actual_arm_PID_start_time_and_log_window_verified_locally": true,
+  "both_rank_initial_arms_and_source_verified_locally": true,
+  "initial_API_environment": {
+    "VLLM_USE_BREAKABLE_CUDAGRAPH": "1",
+    "VLLM_USE_V2_MODEL_RUNNER": "1",
+    "VLLM_ROCM_USE_AITER": "1",
+    "VLLM_DISABLED_KERNELS": null,
+    "HSA_TOOLS_LIB": null
+  },
+  "worker_proc_environ_authoritative": false,
+  "new_worker_callbacks_or_observers": false,
+  "source_hashes": {
+    "selector-state.json": "ff4f2ab35cf82710a709f549fe0665351028da0a3e81931f0ffaae0e0f68223a",
+    "identity-initial-arm-only.json": "75ca442f98b9d54a2a0dedcc81906b7f05f156de8c76986e9ec9d8ae0990cc15",
+    "actual-selector-backend.log": "7235cbbeb61fe3650ece81ff6932699536a5219e606d452eb27ba33babf4c252"
+  },
+  "scope": "Actual rank0 startup target/draft class selection, not GPU invocation counts; canonical API disablement and both-rank source/arms/row hooks remain separately required."
+}

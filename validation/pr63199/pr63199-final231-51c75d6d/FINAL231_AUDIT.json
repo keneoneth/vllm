@@ -1,0 +1,174 @@
+{
+  "state": "PASS_FINAL231_CORRECTNESS_ROUTING_RAW_SECURED",
+  "time": 1796978064.8225133,
+  "rows": 231,
+  "native_rows": 228,
+  "fallback_rows": 3,
+  "native_staging": {
+    "BF16": 99,
+    "Packed": 55,
+    "Direct": 74
+  },
+  "original_backends": {
+    "AiterFp8BlockLinearKernel": 24,
+    "TritonFp8BlockLinearKernel": 207
+  },
+  "changed_input_graph_cases": 4,
+  "long_rechecks": 0,
+  "native_broad_losses": 0,
+  "aggregates": {
+    "all231_including_3_labeled_fallbacks": {
+      "rows": 231,
+      "arithmetic_mean_speedup": 9.358477266523014,
+      "geometric_mean_speedup": 6.050436025004072,
+      "min_speedup": 0.9962231112584204,
+      "max_speedup": 52.89817880437922,
+      "arithmetic_mean_original_us": 4527.106088812229,
+      "arithmetic_mean_policy_us": 1366.9572968073594,
+      "ratio_of_mean_latencies": 3.311812372914396,
+      "policy_slower_rows": 3
+    },
+    "native228": {
+      "rows": 228,
+      "arithmetic_mean_speedup": 9.468489313326526,
+      "geometric_mean_speedup": 6.195655999366115,
+      "min_speedup": 1.1768480502563277,
+      "max_speedup": 52.89817880437922,
+      "arithmetic_mean_original_us": 4571.066610197368,
+      "arithmetic_mean_policy_us": 1369.2984289336623,
+      "ratio_of_mean_latencies": 3.3382544766060054,
+      "policy_slower_rows": 0
+    },
+    "protected_AITER_fallback3": {
+      "rows": 3,
+      "arithmetic_mean_speedup": 0.9975617094561433,
+      "geometric_mean_speedup": 0.9975606437577865,
+      "min_speedup": 0.9962231112584204,
+      "max_speedup": 0.9995901590554506,
+      "arithmetic_mean_original_us": 1186.1064635416667,
+      "arithmetic_mean_policy_us": 1189.0312552083333,
+      "ratio_of_mean_latencies": 0.997540189415665,
+      "policy_slower_rows": 3
+    },
+    "BF16_native": {
+      "rows": 99,
+      "arithmetic_mean_speedup": 12.71683750845083,
+      "geometric_mean_speedup": 8.46519194601099,
+      "min_speedup": 1.1768480502563277,
+      "max_speedup": 52.89817880437922,
+      "arithmetic_mean_original_us": 1281.7265578440656,
+      "arithmetic_mean_policy_us": 163.81490333017678,
+      "ratio_of_mean_latencies": 7.824236573034411,
+      "policy_slower_rows": 0
+    },
+    "Packed_native": {
+      "rows": 55,
+      "arithmetic_mean_speedup": 7.010337541279674,
+      "geometric_mean_speedup": 5.02140850375611,
+      "min_speedup": 1.702829306423366,
+      "max_speedup": 26.825066548620203,
+      "arithmetic_mean_original_us": 4587.0713806818185,
+      "arithmetic_mean_policy_us": 1411.3378852272726,
+      "ratio_of_mean_latencies": 3.2501581858572064,
+      "policy_slower_rows": 0
+    },
+    "Direct_native": {
+      "rows": 74,
+      "arithmetic_mean_speedup": 6.949730882857209,
+      "geometric_mean_speedup": 4.770607668701594,
+      "min_speedup": 1.532365257957047,
+      "max_speedup": 27.452503392437112,
+      "arithmetic_mean_original_us": 8959.774756228886,
+      "arithmetic_mean_policy_us": 2950.7943605363175,
+      "ratio_of_mean_latencies": 3.0363941574703346,
+      "policy_slower_rows": 0
+    },
+    "original_class_AiterFp8BlockLinearKernel": {
+      "rows": 24,
+      "arithmetic_mean_speedup": 1.8608435381626245,
+      "geometric_mean_speedup": 1.7700151506858075,
+      "min_speedup": 0.9962231112584204,
+      "max_speedup": 2.8707013803051744,
+      "arithmetic_mean_original_us": 352.0690979817708,
+      "arithmetic_mean_policy_us": 252.51426529947915,
+      "ratio_of_mean_latencies": 1.3942542911950766,
+      "policy_slower_rows": 3
+    },
+    "original_class_TritonFp8BlockLinearKernel": {
+      "rows": 207,
+      "arithmetic_mean_speedup": 10.227768133579291,
+      "geometric_mean_speedup": 6.977143442968621,
+      "min_speedup": 1.532365257957047,
+      "max_speedup": 52.89817880437922,
+      "arithmetic_mean_original_us": 5011.168348618659,
+      "arithmetic_mean_policy_us": 1496.1680830691425,
+      "ratio_of_mean_latencies": 3.349335148454091,
+      "policy_slower_rows": 0
+    },
+    "M6": {
+      "rows": 77,
+      "arithmetic_mean_speedup": 10.613647619535811,
+      "geometric_mean_speedup": 7.229755675668006,
+      "min_speedup": 0.9995901590554506,
+      "max_speedup": 52.89817880437922,
+      "arithmetic_mean_original_us": 4526.054161830357,
+      "arithmetic_mean_policy_us": 1030.174719155844,
+      "ratio_of_mean_latencies": 4.39348207412733,
+      "policy_slower_rows": 1
+    },
+    "M7": {
+      "rows": 77,
+      "arithmetic_mean_speedup": 9.135583486048029,
+      "geometric_mean_speedup": 5.829606796239909,
+      "min_speedup": 0.9962231112584204,
+      "max_speedup": 49.792512399226595,
+      "arithmetic_mean_original_us": 4521.2451402191555,
+      "arithmetic_mean_policy_us": 1428.7270228287337,
+      "ratio_of_mean_latencies": 3.1645269306011667,
+      "policy_slower_rows": 1
+    },
+    "M8": {
+      "rows": 77,
+      "arithmetic_mean_speedup": 8.3262006939852,
+      "geometric_mean_speedup": 5.255295439653502,
+      "min_speedup": 0.9968718580545589,
+      "max_speedup": 47.2348782639508,
+      "arithmetic_mean_original_us": 4534.018964387175,
+      "arithmetic_mean_policy_us": 1641.9701484375,
+      "ratio_of_mean_latencies": 2.7613284983906383,
+      "policy_slower_rows": 1
+    },
+    "native_with_original_AITER21": {
+      "rows": 21,
+      "arithmetic_mean_speedup": 1.9841695136921218,
+      "geometric_mean_speedup": 1.921116910096638,
+      "min_speedup": 1.1768480502563277,
+      "max_speedup": 2.8707013803051744,
+      "arithmetic_mean_original_us": 232.92090290178572,
+      "arithmetic_mean_policy_us": 118.72612388392857,
+      "ratio_of_mean_latencies": 1.9618336325836643,
+      "policy_slower_rows": 0
+    },
+    "native_with_original_Triton207": {
+      "rows": 207,
+      "arithmetic_mean_speedup": 10.227768133579291,
+      "geometric_mean_speedup": 6.977143442968621,
+      "min_speedup": 1.532365257957047,
+      "max_speedup": 52.89817880437922,
+      "arithmetic_mean_original_us": 5011.168348618659,
+      "arithmetic_mean_policy_us": 1496.1680830691425,
+      "ratio_of_mean_latencies": 3.349335148454091,
+      "policy_slower_rows": 0
+    }
+  },
+  "max_observed_policy_vs_original_abs": 0.015625,
+  "max_observed_policy_vs_FP32_abs": 0.015644073486328125,
+  "source_policy_commit": "51c75d6d2e2001dbba01cb03b9e10f50907e5dad",
+  "source_policy_sha256": "2c139199102362d672763321c1b034814d6bc69fad7faec262cc215d0cd3f3d4",
+  "installed_package_manifest": "25da3b48e5a29a4393cc1f9b0db317f6ed9296cba84958ae0db008ef248f6a90",
+  "selected_package_reference": "47691dca4a6e6586dcf3811cf8d8458f467b5dfb57e86722696060da2e245ecd",
+  "native_unchanged": "891ad67085e0f448d48230cf13bdb946df936fa2fc69b3d0fda00188499ae17f",
+  "old385_rerun": false,
+  "raw_collection_audit_sha256": "4f9de3c71d84eec06d40ff94021298be2c622f04fae03d608dc9d70b6c514907",
+  "E2E_or_accuracy_acceptance_claimed": false
+}

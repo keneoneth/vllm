@@ -1,0 +1,3968 @@
+{
+  "state": "PREPARED_NO_GPU",
+  "candidate_commit": "51c75d6d2e2001dbba01cb03b9e10f50907e5dad",
+  "candidate_provider_sha256": "2c139199102362d672763321c1b034814d6bc69fad7faec262cc215d0cd3f3d4",
+  "native_sha256": "891ad67085e0f448d48230cf13bdb946df936fa2fc69b3d0fda00188499ae17f",
+  "cases": [
+    {
+      "m": 6,
+      "n": 512,
+      "k": 1024,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": true,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 6,
+      "n": 512,
+      "k": 2048,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 6,
+      "n": 512,
+      "k": 4096,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "AiterFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 6,
+      "n": 512,
+      "k": 6144,
+      "AUTO": [
+        16,
+        4,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 6,
+      "n": 512,
+      "k": 8192,
+      "AUTO": [
+        16,
+        4,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 6,
+      "n": 512,
+      "k": 12288,
+      "AUTO": [
+        16,
+        4,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 6,
+      "n": 512,
+      "k": 16384,
+      "AUTO": [
+        16,
+        4,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 6,
+      "n": 1024,
+      "k": 1024,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 6,
+      "n": 1024,
+      "k": 2048,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 6,
+      "n": 1024,
+      "k": 4096,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 6,
+      "n": 1024,
+      "k": 6144,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 6,
+      "n": 1024,
+      "k": 8192,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 6,
+      "n": 1024,
+      "k": 12288,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 6,
+      "n": 1024,
+      "k": 16384,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 6,
+      "n": 1536,
+      "k": 1024,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 6,
+      "n": 1536,
+      "k": 2048,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 6,
+      "n": 1536,
+      "k": 4096,
+      "AUTO": [
+        16,
+        2,
+        2,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "AiterFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 6,
+      "n": 1536,
+      "k": 6144,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 6,
+      "n": 1536,
+      "k": 8192,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 6,
+      "n": 1536,
+      "k": 12288,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 6,
+      "n": 1536,
+      "k": 16384,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 6,
+      "n": 2048,
+      "k": 1024,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 6,
+      "n": 2048,
+      "k": 2048,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 6,
+      "n": 2048,
+      "k": 4096,
+      "AUTO": [
+        16,
+        2,
+        2,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "AiterFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 6,
+      "n": 2048,
+      "k": 6144,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 6,
+      "n": 2048,
+      "k": 8192,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 6,
+      "n": 2048,
+      "k": 12288,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 6,
+      "n": 2048,
+      "k": 16384,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 6,
+      "n": 2176,
+      "k": 1024,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 6,
+      "n": 2176,
+      "k": 2048,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 6,
+      "n": 2176,
+      "k": 4096,
+      "AUTO": [
+        16,
+        2,
+        2,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 6,
+      "n": 2176,
+      "k": 6144,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 6,
+      "n": 2176,
+      "k": 8192,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 6,
+      "n": 2176,
+      "k": 12288,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 6,
+      "n": 2176,
+      "k": 16384,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 6,
+      "n": 3072,
+      "k": 1024,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 6,
+      "n": 3072,
+      "k": 2048,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 6,
+      "n": 3072,
+      "k": 4096,
+      "AUTO": [
+        16,
+        2,
+        2,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 6,
+      "n": 3072,
+      "k": 6144,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 6,
+      "n": 3072,
+      "k": 8192,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 6,
+      "n": 3072,
+      "k": 12288,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 6,
+      "n": 3072,
+      "k": 16384,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 6,
+      "n": 4096,
+      "k": 1024,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "AiterFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 6,
+      "n": 4096,
+      "k": 2048,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 6,
+      "n": 4096,
+      "k": 4096,
+      "AUTO": [
+        16,
+        2,
+        2,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "AiterFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 6,
+      "n": 4096,
+      "k": 6144,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 6,
+      "n": 4096,
+      "k": 8192,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 6,
+      "n": 4096,
+      "k": 12288,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "fallback",
+      "changing_inputs": true,
+      "expected_original_from_unchanged385": "AiterFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 6,
+      "n": 4096,
+      "k": 16384,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 6,
+      "n": 6144,
+      "k": 1024,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 6,
+      "n": 6144,
+      "k": 2048,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 6,
+      "n": 6144,
+      "k": 4096,
+      "AUTO": [
+        16,
+        2,
+        2,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 6,
+      "n": 6144,
+      "k": 6144,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 6,
+      "n": 6144,
+      "k": 8192,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 6,
+      "n": 6144,
+      "k": 12288,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 6,
+      "n": 6144,
+      "k": 16384,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 6,
+      "n": 8192,
+      "k": 1024,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "AiterFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 6,
+      "n": 8192,
+      "k": 2048,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 6,
+      "n": 8192,
+      "k": 4096,
+      "AUTO": [
+        16,
+        2,
+        2,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 6,
+      "n": 8192,
+      "k": 6144,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 6,
+      "n": 8192,
+      "k": 8192,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 6,
+      "n": 8192,
+      "k": 12288,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 6,
+      "n": 8192,
+      "k": 16384,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 6,
+      "n": 12288,
+      "k": 1024,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 6,
+      "n": 12288,
+      "k": 2048,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 6,
+      "n": 12288,
+      "k": 4096,
+      "AUTO": [
+        16,
+        2,
+        2,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 6,
+      "n": 12288,
+      "k": 6144,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 6,
+      "n": 12288,
+      "k": 8192,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 6,
+      "n": 12288,
+      "k": 12288,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 6,
+      "n": 12288,
+      "k": 16384,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 6,
+      "n": 16384,
+      "k": 1024,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "AiterFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 6,
+      "n": 16384,
+      "k": 2048,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 6,
+      "n": 16384,
+      "k": 4096,
+      "AUTO": [
+        16,
+        2,
+        2,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 6,
+      "n": 16384,
+      "k": 6144,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 6,
+      "n": 16384,
+      "k": 8192,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 6,
+      "n": 16384,
+      "k": 12288,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 6,
+      "n": 16384,
+      "k": 16384,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 7,
+      "n": 512,
+      "k": 1024,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 7,
+      "n": 512,
+      "k": 2048,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 7,
+      "n": 512,
+      "k": 4096,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "AiterFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 7,
+      "n": 512,
+      "k": 6144,
+      "AUTO": [
+        16,
+        4,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 7,
+      "n": 512,
+      "k": 8192,
+      "AUTO": [
+        16,
+        4,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 7,
+      "n": 512,
+      "k": 12288,
+      "AUTO": [
+        16,
+        4,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 7,
+      "n": 512,
+      "k": 16384,
+      "AUTO": [
+        16,
+        4,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 7,
+      "n": 1024,
+      "k": 1024,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 7,
+      "n": 1024,
+      "k": 2048,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 7,
+      "n": 1024,
+      "k": 4096,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 7,
+      "n": 1024,
+      "k": 6144,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 7,
+      "n": 1024,
+      "k": 8192,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 7,
+      "n": 1024,
+      "k": 12288,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 7,
+      "n": 1024,
+      "k": 16384,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 7,
+      "n": 1536,
+      "k": 1024,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 7,
+      "n": 1536,
+      "k": 2048,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 7,
+      "n": 1536,
+      "k": 4096,
+      "AUTO": [
+        16,
+        2,
+        2,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "AiterFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 7,
+      "n": 1536,
+      "k": 6144,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 7,
+      "n": 1536,
+      "k": 8192,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 7,
+      "n": 1536,
+      "k": 12288,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 7,
+      "n": 1536,
+      "k": 16384,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 7,
+      "n": 2048,
+      "k": 1024,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 7,
+      "n": 2048,
+      "k": 2048,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 7,
+      "n": 2048,
+      "k": 4096,
+      "AUTO": [
+        16,
+        2,
+        2,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "AiterFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 7,
+      "n": 2048,
+      "k": 6144,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 7,
+      "n": 2048,
+      "k": 8192,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 7,
+      "n": 2048,
+      "k": 12288,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 7,
+      "n": 2048,
+      "k": 16384,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 7,
+      "n": 2176,
+      "k": 1024,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 7,
+      "n": 2176,
+      "k": 2048,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 7,
+      "n": 2176,
+      "k": 4096,
+      "AUTO": [
+        16,
+        2,
+        2,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 7,
+      "n": 2176,
+      "k": 6144,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 7,
+      "n": 2176,
+      "k": 8192,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": true,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 7,
+      "n": 2176,
+      "k": 12288,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 7,
+      "n": 2176,
+      "k": 16384,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 7,
+      "n": 3072,
+      "k": 1024,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 7,
+      "n": 3072,
+      "k": 2048,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 7,
+      "n": 3072,
+      "k": 4096,
+      "AUTO": [
+        16,
+        2,
+        2,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 7,
+      "n": 3072,
+      "k": 6144,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 7,
+      "n": 3072,
+      "k": 8192,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 7,
+      "n": 3072,
+      "k": 12288,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 7,
+      "n": 3072,
+      "k": 16384,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 7,
+      "n": 4096,
+      "k": 1024,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "AiterFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 7,
+      "n": 4096,
+      "k": 2048,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 7,
+      "n": 4096,
+      "k": 4096,
+      "AUTO": [
+        16,
+        2,
+        2,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "AiterFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 7,
+      "n": 4096,
+      "k": 6144,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 7,
+      "n": 4096,
+      "k": 8192,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 7,
+      "n": 4096,
+      "k": 12288,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "fallback",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "AiterFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 7,
+      "n": 4096,
+      "k": 16384,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 7,
+      "n": 6144,
+      "k": 1024,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 7,
+      "n": 6144,
+      "k": 2048,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 7,
+      "n": 6144,
+      "k": 4096,
+      "AUTO": [
+        16,
+        2,
+        2,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 7,
+      "n": 6144,
+      "k": 6144,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 7,
+      "n": 6144,
+      "k": 8192,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 7,
+      "n": 6144,
+      "k": 12288,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 7,
+      "n": 6144,
+      "k": 16384,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 7,
+      "n": 8192,
+      "k": 1024,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "AiterFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 7,
+      "n": 8192,
+      "k": 2048,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 7,
+      "n": 8192,
+      "k": 4096,
+      "AUTO": [
+        16,
+        2,
+        2,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 7,
+      "n": 8192,
+      "k": 6144,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 7,
+      "n": 8192,
+      "k": 8192,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 7,
+      "n": 8192,
+      "k": 12288,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 7,
+      "n": 8192,
+      "k": 16384,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 7,
+      "n": 12288,
+      "k": 1024,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 7,
+      "n": 12288,
+      "k": 2048,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 7,
+      "n": 12288,
+      "k": 4096,
+      "AUTO": [
+        16,
+        2,
+        2,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 7,
+      "n": 12288,
+      "k": 6144,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 7,
+      "n": 12288,
+      "k": 8192,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 7,
+      "n": 12288,
+      "k": 12288,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 7,
+      "n": 12288,
+      "k": 16384,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 7,
+      "n": 16384,
+      "k": 1024,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "AiterFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 7,
+      "n": 16384,
+      "k": 2048,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 7,
+      "n": 16384,
+      "k": 4096,
+      "AUTO": [
+        16,
+        2,
+        2,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 7,
+      "n": 16384,
+      "k": 6144,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 7,
+      "n": 16384,
+      "k": 8192,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 7,
+      "n": 16384,
+      "k": 12288,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 7,
+      "n": 16384,
+      "k": 16384,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 8,
+      "n": 512,
+      "k": 1024,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 8,
+      "n": 512,
+      "k": 2048,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 8,
+      "n": 512,
+      "k": 4096,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "AiterFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 8,
+      "n": 512,
+      "k": 6144,
+      "AUTO": [
+        16,
+        4,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 8,
+      "n": 512,
+      "k": 8192,
+      "AUTO": [
+        16,
+        4,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 8,
+      "n": 512,
+      "k": 12288,
+      "AUTO": [
+        16,
+        4,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 8,
+      "n": 512,
+      "k": 16384,
+      "AUTO": [
+        16,
+        4,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 8,
+      "n": 1024,
+      "k": 1024,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 8,
+      "n": 1024,
+      "k": 2048,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 8,
+      "n": 1024,
+      "k": 4096,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 8,
+      "n": 1024,
+      "k": 6144,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 8,
+      "n": 1024,
+      "k": 8192,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 8,
+      "n": 1024,
+      "k": 12288,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 8,
+      "n": 1024,
+      "k": 16384,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 8,
+      "n": 1536,
+      "k": 1024,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 8,
+      "n": 1536,
+      "k": 2048,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 8,
+      "n": 1536,
+      "k": 4096,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "AiterFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 8,
+      "n": 1536,
+      "k": 6144,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 8,
+      "n": 1536,
+      "k": 8192,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": true,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 8,
+      "n": 1536,
+      "k": 12288,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 8,
+      "n": 1536,
+      "k": 16384,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 8,
+      "n": 2048,
+      "k": 1024,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 8,
+      "n": 2048,
+      "k": 2048,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 8,
+      "n": 2048,
+      "k": 4096,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "AiterFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 8,
+      "n": 2048,
+      "k": 6144,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 8,
+      "n": 2048,
+      "k": 8192,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 8,
+      "n": 2048,
+      "k": 12288,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 8,
+      "n": 2048,
+      "k": 16384,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 8,
+      "n": 2176,
+      "k": 1024,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 8,
+      "n": 2176,
+      "k": 2048,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 8,
+      "n": 2176,
+      "k": 4096,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 8,
+      "n": 2176,
+      "k": 6144,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 8,
+      "n": 2176,
+      "k": 8192,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 8,
+      "n": 2176,
+      "k": 12288,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 8,
+      "n": 2176,
+      "k": 16384,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 8,
+      "n": 3072,
+      "k": 1024,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 8,
+      "n": 3072,
+      "k": 2048,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 8,
+      "n": 3072,
+      "k": 4096,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 8,
+      "n": 3072,
+      "k": 6144,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 8,
+      "n": 3072,
+      "k": 8192,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 8,
+      "n": 3072,
+      "k": 12288,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 8,
+      "n": 3072,
+      "k": 16384,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 8,
+      "n": 4096,
+      "k": 1024,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "AiterFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 8,
+      "n": 4096,
+      "k": 2048,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 8,
+      "n": 4096,
+      "k": 4096,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "AiterFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 8,
+      "n": 4096,
+      "k": 6144,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 8,
+      "n": 4096,
+      "k": 8192,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 8,
+      "n": 4096,
+      "k": 12288,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "fallback",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "AiterFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 8,
+      "n": 4096,
+      "k": 16384,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 8,
+      "n": 6144,
+      "k": 1024,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 8,
+      "n": 6144,
+      "k": 2048,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 8,
+      "n": 6144,
+      "k": 4096,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 8,
+      "n": 6144,
+      "k": 6144,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 8,
+      "n": 6144,
+      "k": 8192,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 8,
+      "n": 6144,
+      "k": 12288,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 8,
+      "n": 6144,
+      "k": 16384,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 8,
+      "n": 8192,
+      "k": 1024,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "AiterFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 8,
+      "n": 8192,
+      "k": 2048,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 8,
+      "n": 8192,
+      "k": 4096,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 8,
+      "n": 8192,
+      "k": 6144,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 8,
+      "n": 8192,
+      "k": 8192,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 8,
+      "n": 8192,
+      "k": 12288,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 8,
+      "n": 8192,
+      "k": 16384,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 8,
+      "n": 12288,
+      "k": 1024,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 8,
+      "n": 12288,
+      "k": 2048,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 8,
+      "n": 12288,
+      "k": 4096,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 8,
+      "n": 12288,
+      "k": 6144,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 8,
+      "n": 12288,
+      "k": 8192,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 8,
+      "n": 12288,
+      "k": 12288,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 8,
+      "n": 12288,
+      "k": 16384,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 8,
+      "n": 16384,
+      "k": 1024,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "AiterFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 8,
+      "n": 16384,
+      "k": 2048,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 8,
+      "n": 16384,
+      "k": 4096,
+      "AUTO": [
+        16,
+        2,
+        1,
+        20,
+        2,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 8,
+      "n": 16384,
+      "k": 6144,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        1,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    },
+    {
+      "m": 8,
+      "n": 16384,
+      "k": 8192,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 8,
+      "n": 16384,
+      "k": 12288,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_b"
+    },
+    {
+      "m": 8,
+      "n": 16384,
+      "k": 16384,
+      "AUTO": [
+        16,
+        8,
+        4,
+        20,
+        0,
+        0
+      ],
+      "expected_route": "native",
+      "changing_inputs": false,
+      "expected_original_from_unchanged385": "TritonFp8BlockLinearKernel",
+      "role": "role_a"
+    }
+  ],
+  "predicted_counts": {
+    "native": 228,
+    "fallback": 3,
+    "BF16_native": 99,
+    "Packed_native": 55,
+    "Direct_native": 74,
+    "original_AITER": 24,
+    "original_Triton": 207
+  },
+  "timing": {
+    "broad_calls": 16,
+    "replays": 8,
+    "rounds": 1,
+    "order": "alternating original/policy order by global row index",
+    "wall_timer_sha256": "1433107657490f0d8a4dbeaaeb6df66b04d0685d0720360487bd9896358a06a5",
+    "matches_retained385": true
+  },
+  "long_recheck": {
+    "native_speedup_at_most": 1.05,
+    "calls": 64,
+    "replays": 8,
+    "rounds": 3,
+    "preserve_broad_result": true,
+    "intentional_same_backend_fallbacks_not_promoted_as_native_wins": true
+  },
+  "correctness": {
+    "rtol": 0.05,
+    "atol": 0.1,
+    "pad_columns": 256,
+    "raw_outputs_and_error_stats": true
+  },
+  "overlay_scope": "Existing class method plus its newTriton type import only, in this isolated process; no installed-source/native/package mutation",
+  "old385_rerun": false
+}

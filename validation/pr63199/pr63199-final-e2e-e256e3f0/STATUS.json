@@ -1,0 +1,17 @@
+{
+  "status": "FINAL_ACCEPTED_PUBLIC_PACKET",
+  "mode": "final",
+  "complete38": true,
+  "performance_accepted": true,
+  "primary_valid_rows": 38,
+  "selected_valid_rows": 22,
+  "attempts_retained": 44,
+  "control_cohort_status": "BOTH_ACTUAL_CONTROLS_VALID_UNACCEPTED",
+  "control_attempts_retained": 2,
+  "control_setup_failures_retained": 1,
+  "pending_regression_disposition_case_ids": [],
+  "missing_or_rejected_ids": [],
+  "raw_gaps": [],
+  "no_fastest_promotion_or_repeat_averaging": true,
+  "no_host_API_GPU_network_actions": true
+}

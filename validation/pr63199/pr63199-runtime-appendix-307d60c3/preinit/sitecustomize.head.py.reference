@@ -1,0 +1,9 @@
+import os
+
+if os.environ.get("VLLM_AMDSMI_PREINIT") == "1":
+    try:
+        import amdsmi
+
+        amdsmi.amdsmi_init()
+    except Exception:
+        pass

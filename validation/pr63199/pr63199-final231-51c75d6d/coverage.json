@@ -1,0 +1,37 @@
+{
+  "retained_catalogue": {
+    "M": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "rows": 385,
+    "bundle": "../pr63199-redo-307d60c3/",
+    "csv_sha256": "fc5b750a60a2a0c24a9c4b0ebde0d36ce685be113d87aaece14bd2612e26bbfa",
+    "rerun_for_this_bundle": false
+  },
+  "added_catalogue": {
+    "M": [
+      6,
+      7,
+      8
+    ],
+    "rows": 231,
+    "native": 228,
+    "fallback": 3
+  },
+  "disjoint_shape_total": 616,
+  "native_shape_total": 613,
+  "fallback_shape_total": 3,
+  "not_additional_shape_counts": [
+    "overlapping tuned40 repeat",
+    "focused151 tests",
+    "focused14 source checks",
+    "direct21 and19 diagnostics",
+    "bounded configured/heldout/pressure alternatives"
+  ],
+  "cross_cohort_performance_pooled": false,
+  "identical_physical_device_across_cohorts_claimed": false
+}

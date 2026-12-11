@@ -1,0 +1,69 @@
+{
+  "workload_id": "S1-dspark-baseline-long-C6",
+  "group": "A",
+  "status": "VALID",
+  "reasons": [],
+  "source_revision": "e256e3f01f458c7d56c486e0d69ed247913e511f",
+  "runtime_sha256": "4f7c66c39cd00c14b01d5df77a6895e0b5a1746094834c3ab89a9540b6fe5a3c",
+  "protocol_sha256": "c50ebbaff3bc9300adb19ad38ffc3c5726244d913c7d39b1e03843d9349b6282",
+  "image_ids": {
+    "head": "sha256:2ef5a579de3603e861f17809da6fdc4c3d8e0cb39af85948bc98e70e864e3242",
+    "worker": "sha256:5366b0997916021c1478679b9c55c67fcbea0f1556a0085b5ea5feb7cf92a6aa"
+  },
+  "native_sha256": {
+    "head": {
+      "${PRIVATE_PATH}": "5cff75e55842b70b945f24f82c06573fca38c4949a47e3ec03729a93e10abf8d"
+    },
+    "worker": {
+      "${PRIVATE_PATH}": "5cff75e55842b70b945f24f82c06573fca38c4949a47e3ec03729a93e10abf8d"
+    }
+  },
+  "benchmark_command": "${WORKSPACE}/gpu-pr-resolution/logs/integration/phase8_final_c6_baseline_retry_20261211/runs/A/20261211T165900.604222Z/S1-dspark-baseline-long-C6/command.json",
+  "raw_result": "${WORKSPACE}/gpu-pr-resolution/logs/integration/phase8_final_c6_baseline_retry_20261211/runs/A/20261211T165900.604222Z/S1-dspark-baseline-long-C6/result.json",
+  "error_count": 0,
+  "timeout_count": 0,
+  "metrics": {
+    "request_throughput": 0.010069978184499968,
+    "output_throughput": 10.311657660927967,
+    "total_token_throughput": 92.8049189483517,
+    "mean_ttft_ms": 269271.1784589992,
+    "median_ttft_ms": 269235.2842819964,
+    "std_ttft_ms": 128185.88544437679,
+    "p50_ttft_ms": 269235.2842819964,
+    "p90_ttft_ms": 419388.10941550037,
+    "p95_ttft_ms": 438141.73816475156,
+    "p99_ttft_ms": 453144.6411641526,
+    "mean_tpot_ms": 317.6877009540584,
+    "median_tpot_ms": 317.9524544130059,
+    "std_tpot_ms": 124.31250094606337,
+    "p50_tpot_ms": 317.9524544130059,
+    "p90_tpot_ms": 463.16233666226833,
+    "p95_tpot_ms": 481.6303764596834,
+    "p99_tpot_ms": 496.40480829761555,
+    "mean_itl_ms": 1837.8577836531674,
+    "median_itl_ms": 790.9640010038856,
+    "std_itl_ms": 8767.30264637502,
+    "p50_itl_ms": 790.9640010038856,
+    "p90_itl_ms": 801.0287479992257,
+    "p95_itl_ms": 805.822779002483,
+    "p99_itl_ms": 74857.27779220324,
+    "mean_e2el_ms": 594265.6965350009,
+    "median_e2el_ms": 594267.4189154932,
+    "std_e2el_ms": 1080.4349118661298,
+    "p50_e2el_ms": 594267.4189154932,
+    "p90_e2el_ms": 595524.4586045083,
+    "p95_e2el_ms": 595677.1074377575,
+    "p99_e2el_ms": 595799.226504357
+  },
+  "mean_e2e_s": 594.2656965350009,
+  "benchmark_duration_s": 595.8304864289967,
+  "provider_attribution": {
+    "passed": true,
+    "evidence": "${WORKSPACE}/gpu-pr-resolution/logs/integration/phase8_final_c6_baseline_retry_20261211/startup/A/20261211T165505.905153Z/identity-initial-arm-only.json",
+    "scope": "Fresh R6 startup; the canonical A row supplies observed hooks",
+    "provider": "baseline",
+    "skinny_disabled": true,
+    "extra_inference_requests": 0
+  },
+  "server_log": "${WORKSPACE}/gpu-pr-resolution/logs/integration/phase8_final_c6_baseline_retry_20261211/runs/A/20261211T165900.604222Z/api.log"
+}

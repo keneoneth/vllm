@@ -1,0 +1,10 @@
+{
+  "status": "PASS_LOCAL_PUBLIC_CONTENT_SCAN",
+  "redactions": "Private runtime/test/interpreter filesystem prefixes in the pytest log only. No result/case/warning/hash redactions.",
+  "excluded": "Host/IP/user identifiers, container/image/service operational identities, credentials, private source paths and operational launch scripts.",
+  "precommit_log_unmodified": true,
+  "review_diff_unmodified": true,
+  "private_source_log_sha256": "fc161093773feae5f9a7c1ab971705d6b82d0c24b592747da6facd001c3a920c",
+  "sanitized_pytest_log_sha256": "404150f30c278aaa6ead23a6600a12f5618aecb59a4f94867069cc04f405d7fa",
+  "limits": "Sanitization is a local content check, not publication or a new test run."
+}

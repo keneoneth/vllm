@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "tests_passed": 151,
+  "tests_failed": 0,
+  "pytest_warnings": 2,
+  "duration_seconds": 27.75,
+  "runtime_identity": {
+    "vllm": "0.27.1.dev0+s2.g757b462c.r2",
+    "torch": "2.13.0+rocm10.0.0",
+    "native": "_rocm_C.abi3.so",
+    "native_sha256": "891ad67085e0f448d48230cf13bdb946df936fa2fc69b3d0fda00188499ae17f",
+    "provider_sha256": "52d5093ea560ecee680af3c5499eedbae3874a10a08548aaa6c1bcf69754ee65",
+    "metadata_example": [
+      16,
+      2,
+      2,
+      20,
+      2,
+      0
+    ],
+    "torch_maps": [
+      "libc10.so",
+      "libc10_hip.so",
+      "libtorch.so",
+      "libtorch_cpu.so",
+      "libtorch_global_deps.so",
+      "libtorch_hip.so",
+      "libtorch_python.so",
+      "libtorch_rocshmem.so"
+    ]
+  },
+  "runtime_mount": "whole coherent runtime; qualified package origin checked before tests",
+  "log": "final-focused-r2.log",
+  "model_workloads": 0,
+  "profiling_jobs": 0
+}

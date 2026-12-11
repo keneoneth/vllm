@@ -1,0 +1,22 @@
+{
+  "pair_alias": "fixed_pair",
+  "same_private_physical_pair_verified_locally": true,
+  "no_hardware_speed_normalization": true,
+  "roles": {
+    "role_a": {
+      "negotiated_speed_mbps": 1000,
+      "MTU": 1500,
+      "interface_matches_retained_evidence_verified_locally": true,
+      "configured_IB_disabled": true
+    },
+    "role_b": {
+      "negotiated_speed_mbps": 1000,
+      "MTU": 1500,
+      "interface_matches_retained_evidence_verified_locally": true,
+      "configured_IB_disabled": true
+    }
+  },
+  "basis": "Saved negotiated Ethernet and matching configured socket/disabled-IB interface evidence",
+  "observed_RCCL_NET_transport_proof_retained": false,
+  "negotiated_speed_is_not_application_or_Internet_bandwidth": true
+}

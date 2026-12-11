@@ -1,0 +1,12 @@
+N/K,1024,2048,4096,6144,8192,12288,16384
+512,BF16,BF16,BF16,Packed,Packed,Direct,Direct
+1024,BF16,BF16,BF16,Packed,Packed,Direct,Direct
+1536,BF16,BF16,BF16,Packed,Packed,Direct,Direct
+2048,BF16,BF16,BF16,Packed,Packed,Direct,Direct
+2176,BF16,BF16,BF16,Packed,Packed,Direct,Direct
+3072,BF16,BF16,BF16,Packed,Packed,Direct,Direct
+4096,BF16,BF16,BF16,Packed,Packed,Direct,Direct
+6144,BF16,BF16,BF16,Packed,Packed,Direct,Direct
+8192,BF16,BF16,BF16,Packed,Packed,Direct,Direct
+12288,BF16,BF16,BF16,Packed,Packed,Direct,Direct
+16384,BF16,BF16,BF16,Packed,Packed,Direct,Direct

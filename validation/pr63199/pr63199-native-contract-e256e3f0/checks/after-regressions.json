@@ -1,0 +1,122 @@
+{
+  "status": "PASS_AFTER",
+  "native_sha256": "5cff75e55842b70b945f24f82c06573fca38c4949a47e3ec03729a93e10abf8d",
+  "results": [
+    {
+      "kind": "metadata",
+      "case": [
+        8,
+        536870912,
+        128,
+        20,
+        "M\\*N"
+      ],
+      "status": "REJECTED_AS_EXPECTED"
+    },
+    {
+      "kind": "metadata",
+      "case": [
+        8,
+        128,
+        536870912,
+        20,
+        "M\\*K"
+      ],
+      "status": "REJECTED_AS_EXPECTED"
+    },
+    {
+      "kind": "metadata",
+      "case": [
+        1,
+        1048576,
+        33554432,
+        20,
+        "block scale count"
+      ],
+      "status": "REJECTED_AS_EXPECTED"
+    },
+    {
+      "kind": "metadata",
+      "case": [
+        1,
+        128,
+        2147483520,
+        20,
+        "K loop"
+      ],
+      "status": "REJECTED_AS_EXPECTED"
+    },
+    {
+      "kind": "metadata",
+      "case": [
+        1,
+        128,
+        128,
+        2147483647,
+        "persistent grid stride"
+      ],
+      "status": "REJECTED_AS_EXPECTED"
+    },
+    {
+      "kind": "metadata",
+      "case": [
+        1,
+        128,
+        128,
+        2147483648,
+        "launch budget"
+      ],
+      "status": "REJECTED_AS_EXPECTED"
+    },
+    {
+      "kind": "configured",
+      "case": [
+        "waves",
+        4294967312,
+        "waves must"
+      ],
+      "status": "REJECTED_AS_EXPECTED"
+    },
+    {
+      "kind": "configured",
+      "case": [
+        "y_tile",
+        4294967298,
+        "y_tile must"
+      ],
+      "status": "REJECTED_AS_EXPECTED"
+    },
+    {
+      "kind": "configured",
+      "case": [
+        "k_waves",
+        4294967297,
+        "k_waves must"
+      ],
+      "status": "REJECTED_AS_EXPECTED"
+    },
+    {
+      "kind": "configured",
+      "case": [
+        "grid_size",
+        4294967297,
+        "grid_size must"
+      ],
+      "status": "REJECTED_AS_EXPECTED"
+    },
+    {
+      "kind": "configured",
+      "case": [
+        "staging_code",
+        4294967296,
+        "invalid skinny launch staging code"
+      ],
+      "status": "REJECTED_AS_EXPECTED"
+    }
+  ],
+  "metadata_configs": 616,
+  "large_tensors_allocated": false,
+  "kernel_timing": false,
+  "unsafe_accept_before": 0,
+  "existing_rejection_message_controls": 0
+}

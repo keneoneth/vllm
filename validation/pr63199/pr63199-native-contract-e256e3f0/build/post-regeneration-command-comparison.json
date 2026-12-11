@@ -1,0 +1,820 @@
+{
+  "status": "DIFFERENCES_RECORDED",
+  "old_targets": 81,
+  "new_targets": 81,
+  "added": [],
+  "removed": [],
+  "variable_differences": {
+    "CMakeFiles/_rocm_C_rdna_attn.dir/rdna_attn/prefill_d96_bf16.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_rdna_attn.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_rdna_attn.dir/rdna_attn/decode_d64_bf16.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_rdna_attn.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_skinny.dir/csrc/rocm/skinny_gemms_int4_n8.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_skinny.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C.dir/csrc/rocm/attention_paged_attn_h128_f16_fp8_f16_bs32.hip.o": {
+      "TARGET_PDB": {
+        "old": "_rocm_C.pdb",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_skinny.dir/csrc/rocm/skinny_gemms_fp8_blockscale.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_skinny.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C.dir/csrc/rocm/attention_paged_attn_h64_f16_auto_bs16.hip.o": {
+      "TARGET_PDB": {
+        "old": "_rocm_C.pdb",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C.dir/csrc/rocm/attention_paged_attn_h128_f16_auto_bs32.hip.o": {
+      "TARGET_PDB": {
+        "old": "_rocm_C.pdb",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_rdna_attn.dir/rdna_attn/prefill_d128_bf16.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_rdna_attn.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C.dir/csrc/rocm/attention_paged_attn_h64_bf16_auto_bs32.hip.o": {
+      "TARGET_PDB": {
+        "old": "_rocm_C.pdb",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C.dir/csrc/rocm/attention_dispatch.hip.o": {
+      "TARGET_PDB": {
+        "old": "_rocm_C.pdb",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C.dir/csrc/rocm/attention_paged_attn_h64_bf16_fp8_fp8_bs32.hip.o": {
+      "TARGET_PDB": {
+        "old": "_rocm_C.pdb",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_rdna_attn.dir/rdna_attn/prefill_d256_fp16.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_rdna_attn.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_skinny.dir/csrc/rocm/skinny_gemms_int8_n2.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_skinny.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_skinny.dir/csrc/rocm/skinny_gemms_int4_api.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_skinny.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_skinny.dir/csrc/rocm/skinny_gemms_swmmac.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_skinny.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C.dir/csrc/rocm/attention_paged_attn_h128_bf16_fp8_fp8_bs32.hip.o": {
+      "TARGET_PDB": {
+        "old": "_rocm_C.pdb",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_rdna_attn.dir/rdna_attn/decode_d512_bf16.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_rdna_attn.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_skinny.dir/csrc/rocm/skinny_gemms_wvsplitkrc.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_skinny.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_rdna_attn.dir/rdna_attn/decode_batch_d64_fp16.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_rdna_attn.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C.dir/csrc/rocm/attention_paged_attn_h128_bf16_auto_bs32.hip.o": {
+      "TARGET_PDB": {
+        "old": "_rocm_C.pdb",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C.dir/csrc/rocm/attention_paged_attn_h64_f16_fp8_f16_bs32.hip.o": {
+      "TARGET_PDB": {
+        "old": "_rocm_C.pdb",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C.dir/csrc/rocm/torch_bindings.cpp.o": {
+      "TARGET_PDB": {
+        "old": "_rocm_C.pdb",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_skinny.dir/csrc/rocm/skinny_gemms_int8_n1.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_skinny.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_rdna_attn.dir/rdna_attn/decode_d96_bf16.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_rdna_attn.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_rdna_attn.dir/rdna_attn/decode_batch_d256_fp16.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_rdna_attn.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_rdna_attn.dir/rdna_attn/prefill_d512_bf16.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_rdna_attn.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C.dir/csrc/rocm/attention_paged_attn_h128_f16_fp8_fp8_bs32.hip.o": {
+      "TARGET_PDB": {
+        "old": "_rocm_C.pdb",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C.dir/csrc/rocm/attention_paged_attn_h64_f16_fp8_fp8_bs16.hip.o": {
+      "TARGET_PDB": {
+        "old": "_rocm_C.pdb",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_rdna_attn.dir/rdna_attn/decode_d128_fp16.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_rdna_attn.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_skinny.dir/csrc/rocm/skinny_gemms_int4_n3.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_skinny.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C.dir/csrc/rocm/rdna35_gdn_chunked.hip.o": {
+      "TARGET_PDB": {
+        "old": "_rocm_C.pdb",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_rdna_attn.dir/rdna_attn/prefill_d512_fp16.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_rdna_attn.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_rdna_attn.dir/rdna_attn/decode_batch_d128_bf16.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_rdna_attn.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_rdna_attn.dir/rdna_attn/decode_d96_fp16.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_rdna_attn.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_skinny.dir/csrc/rocm/skinny_gemms_int4_n4.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_skinny.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_rdna_attn.dir/rdna_attn/decode_d256_fp16.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_rdna_attn.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C.dir/csrc/rocm/attention_paged_attn_h64_f16_fp8_fp8_bs32.hip.o": {
+      "TARGET_PDB": {
+        "old": "_rocm_C.pdb",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_rdna_attn.dir/rdna_attn/decode_d128_bf16.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_rdna_attn.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_rdna_attn.dir/rdna_attn/decode_batch_d256_bf16.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_rdna_attn.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_rdna_attn.dir/rdna_attn/prefill_d128_fp16.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_rdna_attn.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_rdna_attn.dir/rdna_attn/decode_batch_d512_fp16.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_rdna_attn.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_skinny.dir/csrc/rocm/skinny_gemms_int8_n5.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_skinny.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C.dir/csrc/rocm/rdna_registry.hip.o": {
+      "TARGET_PDB": {
+        "old": "_rocm_C.pdb",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C.dir/csrc/rocm/attention_paged_attn_h64_f16_fp8_f16_bs16.hip.o": {
+      "TARGET_PDB": {
+        "old": "_rocm_C.pdb",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_rdna_attn.dir/rdna_attn/decode_batch_d128_fp16.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_rdna_attn.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C.dir/csrc/rocm/attention_paged_attn_h64_bf16_auto_bs16.hip.o": {
+      "TARGET_PDB": {
+        "old": "_rocm_C.pdb",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C.dir/csrc/rocm/attention_paged_attn_h128_f16_fp8_f16_bs16.hip.o": {
+      "TARGET_PDB": {
+        "old": "_rocm_C.pdb",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_skinny.dir/csrc/rocm/skinny_gemms_llmm1.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_skinny.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_rdna_attn.dir/rdna_attn/decode_batch_d512_bf16.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_rdna_attn.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C.dir/csrc/rocm/attention_paged_attn_h64_bf16_fp8_f16_bs32.hip.o": {
+      "TARGET_PDB": {
+        "old": "_rocm_C.pdb",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_skinny.dir/csrc/rocm/skinny_gemms_wvsplitk.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_skinny.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C.dir/csrc/rocm/attention_paged_attn_h128_bf16_fp8_f16_bs32.hip.o": {
+      "TARGET_PDB": {
+        "old": "_rocm_C.pdb",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C.dir/csrc/rocm/moe_w4a8_decode_rdna3.hip.o": {
+      "TARGET_PDB": {
+        "old": "_rocm_C.pdb",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C.dir/csrc/rocm/attention_paged_attn_h128_f16_fp8_fp8_bs16.hip.o": {
+      "TARGET_PDB": {
+        "old": "_rocm_C.pdb",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_rdna_attn.dir/rdna_attn/decode_d64_fp16.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_rdna_attn.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C.dir/csrc/rocm/attention_paged_attn_h128_f16_auto_bs16.hip.o": {
+      "TARGET_PDB": {
+        "old": "_rocm_C.pdb",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C.dir/",
+        "new": null
+      }
+    },
+    "_rocm_C.abi3.so": {
+      "TARGET_PDB": {
+        "old": "_rocm_C.pdb",
+        "new": "_rocm_C.abi3.so.dbg"
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C.dir/csrc/rocm/attention_paged_attn_h128_bf16_auto_bs16.hip.o": {
+      "TARGET_PDB": {
+        "old": "_rocm_C.pdb",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_rdna_attn.dir/rdna_attn/prefill_d64_bf16.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_rdna_attn.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_skinny.dir/csrc/rocm/skinny_gemms_int8_n4.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_skinny.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_rdna_attn.dir/rdna_attn/prefill_d64_fp16.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_rdna_attn.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_rdna_attn.dir/rdna_attn/decode_batch_d64_bf16.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_rdna_attn.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_rdna_attn.dir/rdna_attn/decode_batch_d96_bf16.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_rdna_attn.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_rdna_attn.dir/rdna_attn/prefill_d96_fp16.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_rdna_attn.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_skinny.dir/csrc/rocm/skinny_gemms_int8_n3.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_skinny.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_rdna_attn.dir/rdna_attn/prefill_d256_bf16.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_rdna_attn.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C.dir/csrc/rocm/attention_paged_attn_h128_bf16_fp8_f16_bs16.hip.o": {
+      "TARGET_PDB": {
+        "old": "_rocm_C.pdb",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C.dir/csrc/rocm/attention_paged_attn_h64_bf16_fp8_f16_bs16.hip.o": {
+      "TARGET_PDB": {
+        "old": "_rocm_C.pdb",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C.dir/csrc/rocm/attention_paged_attn_h128_bf16_fp8_fp8_bs16.hip.o": {
+      "TARGET_PDB": {
+        "old": "_rocm_C.pdb",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_rdna_attn.dir/rdna_attn/decode_d256_bf16.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_rdna_attn.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_skinny.dir/csrc/rocm/skinny_gemms_int4_n5.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_skinny.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_rdna_attn.dir/rdna_attn/decode_batch_d96_fp16.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_rdna_attn.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_skinny.dir/csrc/rocm/skinny_gemms_wvsplitkq.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_skinny.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_skinny.dir/csrc/rocm/skinny_gemms_int4_n7.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_skinny.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_skinny.dir/csrc/rocm/skinny_gemms_int4_n6.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_skinny.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_skinny.dir/csrc/rocm/skinny_gemms_int4_n1.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_skinny.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C.dir/csrc/rocm/attention_paged_attn_h64_bf16_fp8_fp8_bs16.hip.o": {
+      "TARGET_PDB": {
+        "old": "_rocm_C.pdb",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_skinny.dir/csrc/rocm/skinny_gemms_int8_api.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_skinny.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_rdna_attn.dir/rdna_attn/decode_d512_fp16.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_rdna_attn.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C.dir/csrc/rocm/attention_paged_attn_h64_f16_auto_bs32.hip.o": {
+      "TARGET_PDB": {
+        "old": "_rocm_C.pdb",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C.dir/",
+        "new": null
+      }
+    },
+    "CMakeFiles/_rocm_C_skinny.dir/csrc/rocm/skinny_gemms_int4_n2.hip.o": {
+      "TARGET_PDB": {
+        "old": "\"\"",
+        "new": null
+      },
+      "TARGET_COMPILE_PDB": {
+        "old": "CMakeFiles/_rocm_C_skinny.dir/",
+        "new": null
+      }
+    }
+  },
+  "edge_differences": []
+}

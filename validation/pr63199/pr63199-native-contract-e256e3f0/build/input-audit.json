@@ -1,0 +1,30 @@
+{
+  "python_version": "3.12.13 (main, Jun 11 2026, 04:03:26) [Clang 22.1.3 ]",
+  "torch_version": "2.13.0+rocm10.0.0",
+  "torch_files_sha256": {
+    "${TORCH_ROOT}/__init__.py": "cf40c075c95864036e835795756d69b8cccfafa76f3bcde5eba9d06065ccd3d1",
+    "${TORCH_ROOT}/lib/libc10.so": "dae4c0b4f23ae0b635b8cfc23a72f7e2a98fddfe83808863431b8735db37b383",
+    "${TORCH_ROOT}/lib/libc10_hip.so": "26eb764752e6733a6ebb574b2a5540690f7492e0e5bd4afd6d1b4e06d7feb1a9",
+    "${TORCH_ROOT}/lib/libtorch_hip.so": "a37740cc5c4f802bc475eb8572a4226e8ae99e0069a4c57095b781afa6708efa",
+    "${TORCH_ROOT}/include/torch/extension.h": "da3bb3c606de5dc77cc031e5f5f0a6fbc8aac49f189eabad79f64034fb969e48",
+    "${TORCH_ROOT}/include/ATen/cuda/CUDAContext.h": "155c61bde5a3550f3ba9e72ffff7e65eb163d47568c014c623fb8151484443d0",
+    "${TORCH_ROOT}/include/ATen/core/TensorBase.h": "3b971634025854a7f627d6b34a8843098a2145e78091efa2cf9ca496c930a1e7",
+    "${TORCH_ROOT}/include/c10/core/TensorImpl.h": "44551659c6cada800f4b3789b6d3b99de9d2864669505b2e667750e244d6753b",
+    "${TORCH_ROOT}/share/cmake/Torch/TorchConfig.cmake": "d31e26e97b0430764907f1cba4eb5c5cc389d26f5312586f05e47f4e60541161",
+    "${TORCH_ROOT}/share/cmake/Caffe2/Caffe2Config.cmake": "dce937dd13968434f17af387ab1963f02c645ea69f685cb765f577d312dca8c6"
+  },
+  "helper_sha256": {
+    "phase9_runtime_guard_20261210.py": "93bfc4910330fd241115306a08207d0c8dad8d4cba1fe75a1cf04062b936dd59",
+    "gfx1151_steady_state_api.py": "3ae2ac01234c863cadb11c0d4851e8dcc482052eeddb12c28629b87e3bd44c80"
+  },
+  "source_sha256": {
+    "CMakeLists.txt": "45a5bbdcc5219cbd3fef86060424437000c71a0433ca4905429e1421ba44a7d2",
+    "cmake/utils.cmake": "4434771d39c5524e87a2ffdc1a62bef573e1937c7922da8b2b245d89247388d3",
+    "csrc/rocm/ops.h": "ca5357d403d9ea6c5996265ac13f528eea72fe0ac933b8128459aa518139d829",
+    "csrc/rocm/torch_bindings.cpp": "dfc5f35101addbfe97ce54a63f9d94da25417bba349dbd8a9d8e995b4ef59547",
+    "csrc/rocm/skinny_gemms_fp8_blockscale.cu": "8b7d8bfce58f59da29cc460e89a0d4a8b15907c4df6bc3634f13621d7e5d73b2"
+  },
+  "gpu_devices": [],
+  "status": "PASS",
+  "selected_source_revision": "e256e3f01f458c7d56c486e0d69ed247913e511f"
+}

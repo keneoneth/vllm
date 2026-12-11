@@ -1,0 +1,19 @@
+{
+  "status": "ROOT_REVIEWED_SIGNED_COMMIT_GPU_BUILD_TESTS_OWNED_BY_PARALLEL_PAIR",
+  "source_revision": "e256e3f01f458c7d56c486e0d69ed247913e511f",
+  "source_base_revision": "700f104e3302b695ca874ec234de6ae1fc150bc8",
+  "parent_revision": "51c75d6d2e2001dbba01cb03b9e10f50907e5dad",
+  "base_to_selected_binary_patch_sha256": "c14a7b18292bd693964f57efc62fa1b87c3efb3ef9b206846a48c734923c1d1c",
+  "parent_to_selected_delta_sha256": "f3cc2a07687493beaa8ad9222d8592dc363b4ca70940d716ce96cfa0ce6c7193",
+  "files_sha256": {
+    "csrc/rocm/skinny_gemms_fp8_blockscale.cu": "8b7d8bfce58f59da29cc460e89a0d4a8b15907c4df6bc3634f13621d7e5d73b2",
+    "tests/kernels/core/test_w8a8_blockscale_skinny.py": "73825af97e8018897dbd1d8ec678025d043a37756aea97efa978be20397aa14e",
+    "benchmarks/kernels/benchmark_w8a8_blockscale_skinny.py": "072de7f90bdfa8b1c029d7c8808b1fdccf52c215d796e236b2c0bd66773b6b80"
+  },
+  "unchanged_first_771_lines_sha256": "9a74f2b9e323a06ffa92996e6c208f516a778d150f367cd4cfe0d8db80dd278c",
+  "device_AUTO_launch_dispatch_prefix_byte_identical": true,
+  "worktree_clean": true,
+  "signed_off": true,
+  "targeted_hooks_pass": true,
+  "new_native_build_or_GPU_tests_performed_by_this_agent": false
+}

@@ -1,0 +1,21 @@
+{
+  "recorded_utc": "2026-12-11T09:10:25.152040+00:00",
+  "source_revision": "e256e3f01f458c7d56c486e0d69ed247913e511f",
+  "command": [
+    "uvx",
+    "pre-commit",
+    "run",
+    "--show-diff-on-failure",
+    "--color=never",
+    "--all-files",
+    "--hook-stage",
+    "manual"
+  ],
+  "exit_code": 0,
+  "all_hooks_passed": true,
+  "skipped_hooks": [],
+  "worktree_clean_after": true,
+  "raw_log": "checks/full-precommit.log",
+  "raw_log_sha256": "a305ac2739e0c6901d6c0ad55a2efea89c5e7f923ebb333d19ebe5bd8eeb8e9c",
+  "native_build_and_new_regression_tests": "PENDING_OWNER_PARALLEL_PAIR"
+}

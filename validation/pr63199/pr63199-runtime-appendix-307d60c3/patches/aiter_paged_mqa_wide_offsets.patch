@@ -1,0 +1,11 @@
+--- a/aiter/ops/triton/_triton_kernels/attention/pa_mqa_logits.py
++++ b/aiter/ops/triton/_triton_kernels/attention/pa_mqa_logits.py
+@@ -586,7 +586,7 @@
+             kv_indices + pid_batch * max_blk_len + logical_block_idx,
+             mask=mask_kv,
+             other=0,
+-        )
++        ).to(tl.int64)
+         block_offset = logical_kv_idx % KVBlockSize
+ 
+         k = tl.load(

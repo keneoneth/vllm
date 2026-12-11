@@ -1,0 +1,70 @@
+{
+  "python": "3.12.13",
+  "native_hashes": {
+    "_C.abi3.so": "37b19ca379f7bc1bdf72d81e330e1c77f10ffa0adc403c578b174e7d37016b56",
+    "_C_stable_libtorch.abi3.so": "d16b79bc16fcb16e6d3ff9990884093bebcfdba6f8e86632e936b2f18eefb4ec",
+    "_moe_C_stable_libtorch.abi3.so": "81598f2732bcac44548b9202fbbb3b6ce3d2f3871e95fc4e7a69ca6058931520",
+    "_rocm_C.abi3.so": "891ad67085e0f448d48230cf13bdb946df936fa2fc69b3d0fda00188499ae17f",
+    "cumem_allocator.abi3.so": "f9a5fa306753067c572df8d98dc6770241ca962373e30f50c96951c7a44107b9",
+    "fs_io_C.abi3.so": "d4d03d2cb170a95536b81f74e35df88cd035dc775c86c6f9cda8e9b5a0aac6af",
+    "spinloop.abi3.so": "5b7bae13d1a51e48e064a6761427a6f7369261c997fe593d6ef4e6e387fc8960"
+  },
+  "dependencies": {
+    "torch": "2.13.0+rocm10.0.0",
+    "triton": "3.8.0+git4cff872c.rocm10.0.0",
+    "amd-aiter": "0.1.31+rocm10.0.0.torch2.13.93e1cb6.d20261208",
+    "ray": "2.55.1",
+    "transformers": "5.27.0"
+  },
+  "gpu": "AMD Radeon 8060S Graphics",
+  "arch": "gfx1151",
+  "cu": 20,
+  "lds": 65536,
+  "environment": {
+    "VLLM_DISABLED_KERNELS": null,
+    "VLLM_ROCM_USE_AITER": "1",
+    "VLLM_ROCM_USE_AITER_LINEAR": "1",
+    "VLLM_AMDSMI_PREINIT": "1",
+    "HSA_TOOLS_LIB": null
+  },
+  "dependency_basis": "Unchanged coherent dependency/native surface; exact whole-package validation before each final231 role",
+  "selected_source_commit": "51c75d6d2e2001dbba01cb03b9e10f50907e5dad",
+  "selected_provider_sha256": "2c139199102362d672763321c1b034814d6bc69fad7faec262cc215d0cd3f3d4",
+  "installed_provider_sha256": "ac6d02147249a76b90c64320244805af2c5d32d052255a67bbea9614e23bb781",
+  "installed_3971_manifest_sha256": "25da3b48e5a29a4393cc1f9b0db317f6ed9296cba84958ae0db008ef248f6a90",
+  "selected_3971_reference_sha256": "47691dca4a6e6586dcf3811cf8d8458f467b5dfb57e86722696060da2e245ecd",
+  "selected_reference_was_installed_for_this_cohort": false,
+  "unchanged_other_package_files": 3970,
+  "execution_roles": {
+    "role_a": {
+      "state": "PASS_FINAL231_ROLE",
+      "script_sha256": "f8f7c0eeb8e733da0c488c18f63416c11a19917e803cd295e3f614f9673a41b4",
+      "began_utc": "2026-12-11T08:25:11.739124+00:00",
+      "finished_utc": "2026-12-11T08:28:13.569226+00:00",
+      "completed_cases": 116,
+      "installed_package_manifest": "25da3b48e5a29a4393cc1f9b0db317f6ed9296cba84958ae0db008ef248f6a90",
+      "exact_policy_overlay": {
+        "policy_sha256": "2c139199102362d672763321c1b034814d6bc69fad7faec262cc215d0cd3f3d4",
+        "installed_provider_sha256": "ac6d02147249a76b90c64320244805af2c5d32d052255a67bbea9614e23bb781",
+        "method_AST_sha256": "98819987ecdf57fd9d36559148591653b31da2b6743f0d69ef7ee857cea8275e",
+        "only_method_and_type_import_semantics_changed": true,
+        "class_object_preserved": true
+      }
+    },
+    "role_b": {
+      "state": "PASS_FINAL231_ROLE",
+      "script_sha256": "f8f7c0eeb8e733da0c488c18f63416c11a19917e803cd295e3f614f9673a41b4",
+      "began_utc": "2026-12-11T08:25:11.732173+00:00",
+      "finished_utc": "2026-12-11T08:28:12.980677+00:00",
+      "completed_cases": 115,
+      "installed_package_manifest": "25da3b48e5a29a4393cc1f9b0db317f6ed9296cba84958ae0db008ef248f6a90",
+      "exact_policy_overlay": {
+        "policy_sha256": "2c139199102362d672763321c1b034814d6bc69fad7faec262cc215d0cd3f3d4",
+        "installed_provider_sha256": "ac6d02147249a76b90c64320244805af2c5d32d052255a67bbea9614e23bb781",
+        "method_AST_sha256": "98819987ecdf57fd9d36559148591653b31da2b6743f0d69ef7ee857cea8275e",
+        "only_method_and_type_import_semantics_changed": true,
+        "class_object_preserved": true
+      }
+    }
+  }
+}

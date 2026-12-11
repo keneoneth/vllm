@@ -1,0 +1,145 @@
+{
+  "performance_accepted": true,
+  "final_results_sha256": "4526d3b33f0ee43ec6ae80437819000da68b56a6c49eff243023e55713d8c834",
+  "final_reader_sha256": "ee6c7bc490d13c4e2115d24d3aa879ba6de387c6717126b721db254f4ad14aec",
+  "baseline_compatibility_audit_sha256": "f5bf8f830fba8671de2bd206b6832ce4ffd11868cdd733f8a0674ccbea2a5cc3",
+  "source_revision": "e256e3f01f458c7d56c486e0d69ed247913e511f",
+  "native_sha256": "5cff75e55842b70b945f24f82c06573fca38c4949a47e3ec03729a93e10abf8d",
+  "provider_sha256": "2c139199102362d672763321c1b034814d6bc69fad7faec262cc215d0cd3f3d4",
+  "package_manifest_sha256": "e9ac53da8c9508d3b5446c9b45c705b8cbf844b9fd37eff02efc1c3071f2eef0",
+  "pair_equivalence_verified": true,
+  "transport_equivalence_verified": true,
+  "source_file_sha256": "8f8a0bee4e13884059bf4ef82eb3dd25e778f3464b670a2e082e9473a57ab0fb",
+  "regression_dispositions": [
+    {
+      "case_id": "S1-dspark-long-C3",
+      "status": "RESOLVED_BY_FRESH_MATCHED_CONTROL",
+      "disposition": "No reproducible provider loss beyond1percent in the fresh same-pair matched A/B control; retain original and resident-repeat losses against the older baseline.",
+      "reason": "Original B and same-resident B repeat trail the retained older A reference. The fresh original-provider control itself has1.4327percent higher TPOT than that reference. Fresh matched A9.655249tok/s,156.327905ms versus B9.691451tok/s,154.993843ms gives throughput+0.37494percent and TPOT0.85337percent lower. This current A/B control does not reproduce a provider regression. Precise causes of timing/trajectory variation remain unisolated. All five corresponding observations remain separate; no averaging, fastest promotion, or primary replacement.",
+      "threshold_pct": 1.0,
+      "attempt_refs": [
+        {
+          "attempt_id": "attempt_008",
+          "workload_id": "S1-dspark-baseline-long-C3",
+          "kind": "original",
+          "primary": true,
+          "source_hashes": {
+            "result.json": "ad8b845e091678d693b5a4b3e251668e3eee2b39d52e7a384bf65b5453e8afff",
+            "command.json": "70f7af137fb886e32952278e828235b95d23cebb49ea46e9de44f0db6de6317f",
+            "validation.json": "c0cb87465ec36d06026861fe83ad0189c4b3d8379a727dac1efb523f4fb88c78",
+            "identity-before.json": "94ff56a0c8cd2892d4ff2d65422b5827537ee6ba870d36bfdee857e6404f7bb2",
+            "identity-after.json": "1ed89a8566f191eb61e81936e036d08617d86508fc80efd5c1e0ece8563b10c4"
+          },
+          "public_files": {
+            "result.json": "attempts/attempt_008/result.json",
+            "command.json": "attempts/attempt_008/command.json",
+            "validation.json": "attempts/attempt_008/validation.json",
+            "identity-before.json": "attempts/attempt_008/identity-before.json",
+            "identity-after.json": "attempts/attempt_008/identity-after.json",
+            "runtime.json": "attempts/attempt_008/runtime.public.json"
+          }
+        },
+        {
+          "attempt_id": "attempt_031",
+          "workload_id": "S1-dspark-skinny-long-C3",
+          "kind": "original",
+          "primary": true,
+          "source_hashes": {
+            "result.json": "0ec868603b736f537e554657b01c449ed726e7591e12cf20de8d9aefc81d8230",
+            "command.json": "8e8d56c3906d38a761da8d948221c01d9fa6a78f6f7e341afea454ef6d3281c7",
+            "validation.json": "ea7174807e5b75ba90573380b6db8aae5398ac8209a0cde1fb05862b3aa2e12d",
+            "request-accounting.json": "f8852af2525158c3325e5622eb3dbc03db840f55321af8e77f67400cf2336b9d",
+            "identity-before.json": "6c4b9fe044bd61588f72126c71551f2f2b5d8e6df78470da83f63d20a534a7e6",
+            "identity-after.json": "4a49e3f9004e30206d0086a3986649d97e55b65a21391336a73a1a5208b263e6"
+          },
+          "public_files": {
+            "result.json": "attempts/attempt_031/result.json",
+            "command.json": "attempts/attempt_031/command.json",
+            "validation.json": "attempts/attempt_031/validation.json",
+            "request-accounting.json": "attempts/attempt_031/request-accounting.json",
+            "identity-before.json": "attempts/attempt_031/identity-before.json",
+            "identity-after.json": "attempts/attempt_031/identity-after.json",
+            "runtime.json": "attempts/attempt_031/runtime.public.json"
+          }
+        },
+        {
+          "attempt_id": "attempt_032",
+          "workload_id": "S1-dspark-skinny-long-C3",
+          "kind": "repeat",
+          "primary": false,
+          "source_hashes": {
+            "result.json": "abc5adfc25d95524373a2003b9f4d80987926692c8daf27e4ff138fe4195671d",
+            "command.json": "ffafac6ba2adf769e1ab99355530e0623600047d275076dc1a72c118c8ae4ef8",
+            "validation.json": "8e9e75e2c697fea7adcb6614450e8c69687459489fd24ced3ba7c5ac0c677487",
+            "request-accounting.json": "f8852af2525158c3325e5622eb3dbc03db840f55321af8e77f67400cf2336b9d",
+            "identity-before.json": "60724226ce0c57bcf8c5d9e2aea0dc3f71942f3fd4a8f30d22fcac4ccea26143",
+            "identity-after.json": "aa55c980720884386ccc9ced573425af93f570466893ae9d4f4e767d60aa59a0"
+          },
+          "public_files": {
+            "result.json": "attempts/attempt_032/result.json",
+            "command.json": "attempts/attempt_032/command.json",
+            "validation.json": "attempts/attempt_032/validation.json",
+            "request-accounting.json": "attempts/attempt_032/request-accounting.json",
+            "identity-before.json": "attempts/attempt_032/identity-before.json",
+            "identity-after.json": "attempts/attempt_032/identity-after.json",
+            "runtime.json": "attempts/attempt_032/runtime.public.json"
+          }
+        },
+        {
+          "attempt_id": "attempt_043",
+          "workload_id": "S1-dspark-baseline-long-C3",
+          "kind": "control_original",
+          "primary": false,
+          "source_hashes": {
+            "result.json": "a96ff9d4ea1117946a2adf20348707a66c3b3fd073e115e4fcefce801bb101d1",
+            "command.json": "0ba98b09a9bf5caf40c70ba63983bf4344d6abb1308027968c32c2ee7e5be47e",
+            "validation.json": "44bccbca10b222d21e792fb5c1ec6e28515929616ae5ec68e86042020d083ac6",
+            "request-accounting.json": "f8852af2525158c3325e5622eb3dbc03db840f55321af8e77f67400cf2336b9d",
+            "identity-before.json": "d8abf68f9aa29de2557edaefab180b04695e9e019fe9b2d4d5382da9f77260a1",
+            "identity-after.json": "6841362c111b456eb29dacc97d1ae2c1a4bb4ed614fbebaa085d1cf87d377c57",
+            "selector-state.json": "d8ca2ad90414afad92975624de8ecd543ab8ad0596b018150a89b32622f97f43",
+            "identity-initial-arm-only.json": "c523dfcc3a45cb0236426c2f1301125318719a6b1280136074fe87d1e6911dfc",
+            "actual-selector-backend.log": "d09e330ad7fc4d2a4724844b2682f1a06e5393e6735210e4838da91a113da902"
+          },
+          "public_files": {
+            "result.json": "attempts/attempt_043/result.json",
+            "command.json": "attempts/attempt_043/command.json",
+            "validation.json": "attempts/attempt_043/validation.json",
+            "request-accounting.json": "attempts/attempt_043/request-accounting.json",
+            "identity-before.json": "attempts/attempt_043/identity-before.json",
+            "identity-after.json": "attempts/attempt_043/identity-after.json",
+            "runtime.json": "attempts/attempt_043/runtime.public.json",
+            "selector-state.json": "attempts/attempt_043/selector-state.public.json"
+          }
+        },
+        {
+          "attempt_id": "attempt_044",
+          "workload_id": "S1-dspark-skinny-long-C3",
+          "kind": "control_original",
+          "primary": false,
+          "source_hashes": {
+            "result.json": "f44dfe4f2d05ce4607bb671495654b95cca4ddd7ce8d6d7c558b57b3f19ae2e9",
+            "command.json": "840659973fe13ee65fc1b7dc03929f642a8ce9e76788a85011792c406b1e0643",
+            "validation.json": "d4f0b7ca781e3b9fc7d7e77cd04f5a9a264cb97f7eb46047aacc27e460e4a105",
+            "request-accounting.json": "f8852af2525158c3325e5622eb3dbc03db840f55321af8e77f67400cf2336b9d",
+            "identity-before.json": "28764ec8861a21ba4ccf9558b81aa10e5f93b4d7bc1d9023451e76f7c157389e",
+            "identity-after.json": "f72ecaf9cdc853b7af74b0fd6b80fdcaa368483a8b2841149f3088eaf2a41506",
+            "selector-state.json": "ff4f2ab35cf82710a709f549fe0665351028da0a3e81931f0ffaae0e0f68223a",
+            "identity-initial-arm-only.json": "75ca442f98b9d54a2a0dedcc81906b7f05f156de8c76986e9ec9d8ae0990cc15",
+            "actual-selector-backend.log": "7235cbbeb61fe3650ece81ff6932699536a5219e606d452eb27ba33babf4c252"
+          },
+          "public_files": {
+            "result.json": "attempts/attempt_044/result.json",
+            "command.json": "attempts/attempt_044/command.json",
+            "validation.json": "attempts/attempt_044/validation.json",
+            "request-accounting.json": "attempts/attempt_044/request-accounting.json",
+            "identity-before.json": "attempts/attempt_044/identity-before.json",
+            "identity-after.json": "attempts/attempt_044/identity-after.json",
+            "runtime.json": "attempts/attempt_044/runtime.public.json",
+            "selector-state.json": "attempts/attempt_044/selector-state.public.json"
+          }
+        }
+      ]
+    }
+  ]
+}

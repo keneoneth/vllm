@@ -1,0 +1,21 @@
+{
+  "status": "PASS_LOCAL_DATA_AND_PRIVACY_VERIFICATION",
+  "full_unique_rows": 385,
+  "AITER_only_followup_rows": 40,
+  "pressure_rows": 9,
+  "pressure_raw_samples": 189,
+  "all_aggregate_facets_recomputed": true,
+  "native_sha256": "891ad67085e0f448d48230cf13bdb946df936fa2fc69b3d0fda00188499ae17f",
+  "ratio_rounding_intervals_verified": true,
+  "numerical_assertion_rtol": 0.05,
+  "numerical_assertion_atol": 0.1,
+  "original_backend_counts": {
+    "TritonFp8BlockLinearKernel": 345,
+    "AiterFp8BlockLinearKernel": 40
+  },
+  "selector_is_not_invocation_count": true,
+  "GPU_host_API_calls_during_packaging": 0,
+  "privacy_scan": "PASS",
+  "copied_CSV_bytes_unchanged": true,
+  "pressure_only_vllm_module_removed": true
+}

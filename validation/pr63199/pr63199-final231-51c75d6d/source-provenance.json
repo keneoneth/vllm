@@ -1,0 +1,227 @@
+{
+  "schema": "pr63199-final231-public-v1",
+  "inputs_by_public_alias": {
+    "final_rows": {
+      "bytes": 1119113,
+      "sha256": "ba7159a085b1259ddfd46f615f2baf6248c494ed00a4868397a89396e2e40b97"
+    },
+    "final_aggregates": {
+      "bytes": 5340,
+      "sha256": "54e3f27d3accc6c96111695d70de5e4f9bdbcbcdb20288785ab37f30c8d5e0fa"
+    },
+    "final_csv": {
+      "bytes": 46978,
+      "sha256": "e83c0f7999024ed8eb71f26e6cb81b1778005f9b325779d8e47519ef73555ec8"
+    },
+    "case_plan": {
+      "bytes": 74349,
+      "sha256": "6be58bc25a95fb38b0bad0b619e7dce8a58134cfae908b8026bd2e6cbdbebbe3"
+    },
+    "final_audit": {
+      "bytes": 6801,
+      "sha256": "2c48d45e3486dd74d5764f90fd7582e0830da95cf1633c9305142677df53a6d3"
+    },
+    "policy": {
+      "bytes": 8486,
+      "sha256": "2c139199102362d672763321c1b034814d6bc69fad7faec262cc215d0cd3f3d4"
+    },
+    "benchmark": {
+      "bytes": 52424,
+      "sha256": "cadbbac4b50101f52df63f61ef54380a735867f25814310323e252d97d780ca0"
+    },
+    "timer": {
+      "bytes": 3272,
+      "sha256": "f87bfc0a0dedb3d0cba1b43369eb581c90288f150935e64f6d0575a5042397a0"
+    },
+    "driver": {
+      "bytes": 14054,
+      "sha256": "f8f7c0eeb8e733da0c488c18f63416c11a19917e803cd295e3f614f9673a41b4"
+    },
+    "configured_helper": {
+      "bytes": 13226,
+      "sha256": "967caec0cd5005436bf1c4321a3ee7b21a99dfb4e00359842c3a3b4dc6f2e268"
+    },
+    "base14_helper": {
+      "bytes": 19078,
+      "sha256": "8efa78c05f5e660c90d2d6be1bb3335c568e258cfa87e8144c87bad5bfcf1fde"
+    },
+    "staged19_helper": {
+      "bytes": 12377,
+      "sha256": "e02db9d8528e6703abe6201e40eca6b7104e435e79104f57b4dfd3b81cc93a46"
+    },
+    "selection_isolated_csv": {
+      "bytes": 11430,
+      "sha256": "d8bfd64469c49468d479a92962aeb5d9206daf161d27c6d197952f6c59f46570"
+    },
+    "selection_pressure_csv": {
+      "bytes": 15891,
+      "sha256": "2a5f861dac9b11d56de309dbe53fb83154621ccaa837ad990e107ac5e7c50f19"
+    },
+    "selection_summary": {
+      "bytes": 1708,
+      "sha256": "aac2453acc38399fc3e76eb54bc443baa4c99347eca44e6fa4f404799c00dc00"
+    },
+    "retained_timer": {
+      "bytes": 2161,
+      "sha256": "8e01a6528bd57df05752b8d0b492172e6b3326edfc43c7e703d748a0faa0c256"
+    },
+    "retained_csv": {
+      "bytes": 109872,
+      "sha256": "fc5b750a60a2a0c24a9c4b0ebde0d36ce685be113d87aaece14bd2612e26bbfa"
+    },
+    "retained_manifest": {
+      "bytes": 10957,
+      "sha256": "5b6de2325a2f29ac1d5bebd4fd8e23b129c7cb13b6fe82a0545d6b6d300dd981"
+    },
+    "retained_pressure": {
+      "bytes": 65443,
+      "sha256": "14aab81576ac1007562a72892d85075a1eaea9b9c5b5c3f2253a5328bd9b268c"
+    },
+    "installed_package_manifest": {
+      "bytes": 452658,
+      "sha256": "25da3b48e5a29a4393cc1f9b0db317f6ed9296cba84958ae0db008ef248f6a90"
+    },
+    "selected_package_manifest": {
+      "bytes": 452658,
+      "sha256": "47691dca4a6e6586dcf3811cf8d8458f467b5dfb57e86722696060da2e245ecd"
+    },
+    "secured_evidence_inventory": {
+      "bytes": 105087,
+      "sha256": "ae74c72a18dfc31032521ebb6e36b6346926dd173b5a4231174afafa22d78035"
+    },
+    "selection_evidence_inventory": {
+      "bytes": 55499,
+      "sha256": "5939423dd09d4fdbbc6de21695f1f518ccf57cef108afe3895b0853dd50aa4d9"
+    },
+    "matrix_M8-original-us.csv": {
+      "bytes": 1259,
+      "sha256": "ecba9ee7ca3fce4e9fa078524f5f30e578d38353b4577d3778b1396bb84ac3a3"
+    },
+    "matrix_M8-policy-us.csv": {
+      "bytes": 1209,
+      "sha256": "82d9addca70a788385a1e13112436c58850daa4621074dcd848093c49b264e35"
+    },
+    "matrix_M7-original-us.csv": {
+      "bytes": 1252,
+      "sha256": "8a70318ba6eb43fe8b702f2c498557c83cafd1c78e767f4e943ce3cb2d60ae9c"
+    },
+    "matrix_M6-AUTO-staging.csv": {
+      "bytes": 582,
+      "sha256": "e74c35bc902dc16e80a927b3b886143dca6538fcc8de88351a88b3fcbf884622"
+    },
+    "matrix_M8-original-backend.csv": {
+      "bytes": 2180,
+      "sha256": "25bd33ca045ab5594fd8eb225604ff5982b72e376302313b0882428e6b54c62f"
+    },
+    "matrix_M7-speedup.csv": {
+      "bytes": 1525,
+      "sha256": "ea8add3f14b5280ac163e74a6dad1aafe872c601c7aa4a4339736f1606298455"
+    },
+    "matrix_M6-original-us.csv": {
+      "bytes": 1249,
+      "sha256": "74d7904b81b8ef8871c081f50946f04b8e515920e16ad9eb36c46debc166a32e"
+    },
+    "matrix_M7-AUTO-staging.csv": {
+      "bytes": 582,
+      "sha256": "e74c35bc902dc16e80a927b3b886143dca6538fcc8de88351a88b3fcbf884622"
+    },
+    "matrix_M8-actual-route.csv": {
+      "bytes": 650,
+      "sha256": "729dd2ef637d10b37061d0e2d959c2c1487ce15fdae1ed3930a3f831d243fcb2"
+    },
+    "matrix_M6-original-backend.csv": {
+      "bytes": 2180,
+      "sha256": "25bd33ca045ab5594fd8eb225604ff5982b72e376302313b0882428e6b54c62f"
+    },
+    "matrix_M7-actual-route.csv": {
+      "bytes": 650,
+      "sha256": "729dd2ef637d10b37061d0e2d959c2c1487ce15fdae1ed3930a3f831d243fcb2"
+    },
+    "matrix_M8-AUTO-staging.csv": {
+      "bytes": 582,
+      "sha256": "4f1a299bf02920c6194aaaf77770be5019bcab5d408d0bc57644e4858f3112d4"
+    },
+    "matrix_M7-original-backend.csv": {
+      "bytes": 2180,
+      "sha256": "25bd33ca045ab5594fd8eb225604ff5982b72e376302313b0882428e6b54c62f"
+    },
+    "matrix_M8-speedup.csv": {
+      "bytes": 1515,
+      "sha256": "4441d11c3ec41db64b0b0fc1e2a2e71fcb975687fd3686319a1c738ff3a79425"
+    },
+    "matrix_M6-speedup.csv": {
+      "bytes": 1525,
+      "sha256": "58e481e5596b70d21ace1ae70a667140c5a37644abdbf0c060823fe4c73b8426"
+    },
+    "matrix_M7-policy-us.csv": {
+      "bytes": 1189,
+      "sha256": "244e71bab578708c9f6d70425baee79144ad1e0361e6e2ba1a169e6f662007a9"
+    },
+    "matrix_M6-policy-us.csv": {
+      "bytes": 1195,
+      "sha256": "1e2a9de07dd246cb23e88fa0ebf9cb88b63c28960ab36cb5c285d850d0d6a2da"
+    },
+    "matrix_M6-actual-route.csv": {
+      "bytes": 650,
+      "sha256": "729dd2ef637d10b37061d0e2d959c2c1487ce15fdae1ed3930a3f831d243fcb2"
+    },
+    "launch": {
+      "bytes": 5081,
+      "sha256": "21605dba191d65e6e8abde83073d4b2427e0c18afc8bf9d239bfec902e7c9776"
+    },
+    "role_head": {
+      "bytes": 682791,
+      "sha256": "47223b0b7cdafcd6372ee841cc84d63bd31250c2dfe953d3f06fe79a3531bf63"
+    },
+    "role_worker": {
+      "bytes": 670811,
+      "sha256": "9a19aa4d2d990025961a73f2b8bf242be9b69734892619c569d16ce7cdec31f5"
+    },
+    "study_initial_head": {
+      "bytes": 136635,
+      "sha256": "641907bdd2324f5d71cad0c2dba958381e60f54825135001ed8174d9e366fcb4"
+    },
+    "study_initial_worker": {
+      "bytes": 71613,
+      "sha256": "bedbb20e85d97591af7f893c7fa7013f90d100e76c57a901960536e100cc56e3"
+    },
+    "study_direct": {
+      "bytes": 60419,
+      "sha256": "a5138ad08b65d05be973396fb068795b725f51cafde106015583e61dc43d3add"
+    },
+    "study_heldout": {
+      "bytes": 52107,
+      "sha256": "f70270c660da47f81c221930e4534fbe181d46e0ac203d16c690fa05dd6c4040"
+    },
+    "study_robustness_head": {
+      "bytes": 45611,
+      "sha256": "85116ecbdfc59ea89697f2c5fa05b536da12a070ff5891bbe16ff5431bdff67d"
+    },
+    "study_robustness_worker": {
+      "bytes": 23956,
+      "sha256": "96beda9d47578bdae49270ed72c9f8a505c5688e854c4b81bdac58d0ed7036d9"
+    }
+  },
+  "field_transformations": {
+    "all231-rows.json": "Recursive exact-value role alias substitution only; every other key/value retained",
+    "final231-broad.csv": "Only role-column value aliases and LF CSV serialization; numeric cell strings unchanged",
+    "source-references/final231.py.txt": "Container installation-prefix literals replaced with named placeholders only; non-executable reference; original and public hashes both recorded",
+    "source-references/configured_study.py.txt": "Container installation-prefix literals replaced with named placeholders only; non-executable reference; original and public hashes both recorded",
+    "source-references/additional14.py.txt": "Container installation-prefix literals replaced with named placeholders only; non-executable reference; original and public hashes both recorded",
+    "source-references/run_staged19.py.txt": "Container installation-prefix literals replaced with named placeholders only; non-executable reference; original and public hashes both recorded",
+    "selection/isolated-all-arms.csv": "Only role-column value aliases and LF CSV serialization; numeric/sample strings unchanged",
+    "selection/robustness-all-samples.csv": "Only role-column value aliases and LF CSV serialization; numeric/sample strings unchanged"
+  },
+  "other_transformations": {
+    "case-plan.json": "Role aliases only",
+    "FINAL231_AUDIT.json": "Byte-identical; already contains only result/count/hash metadata",
+    "aggregate231.json": "Byte-identical; independently recomputed",
+    "matrices/": "18 byte-identical canonical matrices; checked against public rows",
+    "selection/summary.json": "Drop private cohort-location and release-location fields only",
+    "selection/full-result-projection.json": "All result rows and available protocol/calibration values retained; omit top-level process/source/infrastructure metadata",
+    "environment-provenance.json": "Explicit public hardware/dependency/hash/flag and role-proof field projection; omit origins, process IDs, machine/container/image identifiers",
+    "command-protocol.json": "Explicit path normalization to variables; no inference work performed",
+    "coverage.json": "Disjoint shape counts only; no pooled speedup"
+  },
+  "publication": false
+}

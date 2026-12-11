@@ -1,0 +1,114 @@
+{
+  "status": "SIX_REAL_FACTORY_GPU_CASES_AND_FULL_PRECOMMIT_PASS",
+  "review_revision": "1cd94392142cc22774ebd13a702be0c68ed690f9",
+  "measured_production_revision": "e256e3f01f458c7d56c486e0d69ed247913e511f",
+  "base_revision": "700f104e3302b695ca874ec234de6ae1fc150bc8",
+  "scope": "Documentation and real-object test integration; no new runtime build, performance or full-model accuracy claim.",
+  "gpu_pytest": {
+    "summary": "6 passed, 1 warning in 19.10s",
+    "exit_code": 0,
+    "architecture": "gfx1151",
+    "python": "3.12.13",
+    "torch": "2.13.0+rocm10.0.0",
+    "pytest": "9.1.0",
+    "test_file": "tests/kernels/core/test_w8a8_blockscale_skinny.py",
+    "test_file_sha256": "547f4b2819123db7cf3067435a3324cbd21e2dd8981e3aa774b4fac4fab05731",
+    "tested_and_committed_bytes_equal": true,
+    "cases": [
+      "tests/kernels/core/test_w8a8_blockscale_skinny.py::test_gfx1151_factory_backends_prepare_and_compute_real_blockscale[auto-RocmGfx1151SkinnyFp8BlockScaledMMKernel]",
+      "tests/kernels/core/test_w8a8_blockscale_skinny.py::test_gfx1151_factory_backends_prepare_and_compute_real_blockscale[aiter-AiterFp8BlockLinearKernel]",
+      "tests/kernels/core/test_w8a8_blockscale_skinny.py::test_gfx1151_factory_backends_prepare_and_compute_real_blockscale[triton-TritonFp8BlockLinearKernel]",
+      "tests/kernels/core/test_w8a8_blockscale_skinny.py::test_gfx1151_factory_preserves_original_preparation_and_fallback[6-4096-12288-False-AiterFp8BlockLinearKernel]",
+      "tests/kernels/core/test_w8a8_blockscale_skinny.py::test_gfx1151_factory_preserves_original_preparation_and_fallback[8-1536-8192-False-TritonFp8BlockLinearKernel]",
+      "tests/kernels/core/test_w8a8_blockscale_skinny.py::test_gfx1151_factory_preserves_original_preparation_and_fallback[6-1536-8192-True-TritonFp8BlockLinearKernel]"
+    ],
+    "native_sha256": "5cff75e55842b70b945f24f82c06573fca38c4949a47e3ec03729a93e10abf8d",
+    "provider_sha256": "2c139199102362d672763321c1b034814d6bc69fad7faec262cc215d0cd3f3d4",
+    "package_manifest_sha256": "e9ac53da8c9508d3b5446c9b45c705b8cbf844b9fd37eff02efc1c3071f2eef0",
+    "import_proof": {
+      "vllm_and_env_override_from_pinned_runtime_source": true,
+      "torch_and_c10_from_matching_runtime_venv": true,
+      "staged_tests_contain_no_vllm_source": true,
+      "env_override_sha256": "bb36f762ebb9ac0df23a630d2d1ff49c9087ea8a6ad734088fe0874cccb99ca6"
+    },
+    "unredacted_local_log_sha256": "fc161093773feae5f9a7c1ab971705d6b82d0c24b592747da6facd001c3a920c",
+    "log_sanitization": "Only private filesystem prefixes replaced by named placeholders; result, warnings, case IDs and hashes retained.",
+    "embedded_vllm_version_note": "The runtime retains the historical 0.27.1.dev0+s2.g757b462c.r2 version string; source/native/package hashes identify the actual tested bytes.",
+    "scope_exclusions": [
+      "No serving/model requests or performance timing",
+      "No independent per-call GPU-profiler launch count",
+      "Existing graph and torch.compile coverage was retained rather than rerun by these six cases",
+      "Not a full test-suite or full-model accuracy pass"
+    ]
+  },
+  "full_precommit": {
+    "command": [
+      "uvx",
+      "--offline",
+      "pre-commit",
+      "run",
+      "--show-diff-on-failure",
+      "--color=never",
+      "--all-files",
+      "--hook-stage",
+      "manual"
+    ],
+    "exit_code": 0,
+    "SKIP_environment_unset": true,
+    "skipped_hooks": [],
+    "passed_hook_lines": 40,
+    "log_sha256": "d066e2690b3ab82cf119481adaecad9b07cd609917e74c1fc94d3f813814cefc",
+    "log_is_byte_identical_to_local_raw": true,
+    "nonfailing_advisories": "Existing stale test-tether/dead-code allowlist notes are preserved in the raw log."
+  },
+  "review_only_diff": {
+    "file": "review-only.diff",
+    "sha256": "1f5e8f2b43a3ab29a4a6c2d879e521132a6833d3a26b3d834daefda927a74f3d",
+    "files": [
+      "docs/features/quantization/kernels.md",
+      "tests/kernels/core/test_w8a8_blockscale_skinny.py",
+      "tests/kernels/quantization/test_scaled_mm_kernel_selection.py",
+      "tests/quantization/test_fp8.py"
+    ],
+    "stat": "docs/features/quantization/kernels.md              |  11 +\n tests/kernels/core/test_w8a8_blockscale_skinny.py  | 140 +++++++++-\n .../test_scaled_mm_kernel_selection.py             | 297 ---------------------\n tests/quantization/test_fp8.py                     | 104 --------\n 4 files changed, 150 insertions(+), 402 deletions(-)",
+    "two_removed_mock_additions_restored_exact_base_files": [
+      "tests/kernels/quantization/test_scaled_mm_kernel_selection.py",
+      "tests/quantization/test_fp8.py"
+    ]
+  },
+  "reviewer_coverage": [
+    {
+      "concern": "Dedicated generic provider and original prepared storage",
+      "review_comments": [
+        "4405841789",
+        "4588236651"
+      ],
+      "evidence": "Real factory/backend objects, quantizer identity, original preparation, stored tensor pointers and numerical output; production source unchanged."
+    },
+    {
+      "concern": "Dimensions, matching provider ABI and fallback",
+      "review_comments": [
+        "4405911700",
+        "4405920369"
+      ],
+      "evidence": "Natural AITER and untuned generic-Triton selections, FP32 and original E8M0 storage, independently selected original provider by disabling only the new class."
+    },
+    {
+      "concern": "Resource policy / wide shape catalogue",
+      "review_comments": [
+        "4405831257",
+        "4588291636"
+      ],
+      "evidence": "Separate retained kernel/resource/graph cohorts; these six cases do not replace their raw evidence."
+    },
+    {
+      "concern": "Full matched serving and low-concurrency GPQA",
+      "review_comments": [
+        "5689379617",
+        "5923258221"
+      ],
+      "evidence": "Pending final serving/accuracy gates; this integration bundle does not close them."
+    }
+  ],
+  "publication_status": "Prepared locally for review; not published."
+}

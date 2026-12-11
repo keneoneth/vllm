@@ -1,0 +1,310 @@
+"""Bounded14 direct-AUTO checks. Default is CPU preparation; --go needs review."""
+
+import argparse
+import ast
+from datetime import datetime, timezone
+import hashlib
+import importlib.metadata
+import importlib.util
+import json
+import math
+import os
+from pathlib import Path
+import statistics
+import sys
+import time
+import traceback
+
+HERE = Path(__file__).resolve().parent
+INTEGRATION = HERE.parent
+SOURCE = "307d60c33adfd2626e2dc7f5aa02061e0b352d74"
+NATIVE = "891ad67085e0f448d48230cf13bdb946df936fa2fc69b3d0fda00188499ae17f"
+BENCHMARK = "cadbbac4b50101f52df63f61ef54380a735867f25814310323e252d97d780ca0"
+TIMER = "f87bfc0a0dedb3d0cba1b43369eb581c90288f150935e64f6d0575a5042397a0"
+PROTOTYPE = "33150c73a0ba377ddb8e531561ffd89dae391c528fb84cfd3c1f785c71242a0e"
+PACKAGE_MANIFEST = "6e452a80364fe31f94c7d5e90aebdc6aaa5a183ecc3dd7c53c34543950ceccc6"
+NK = [(1536, 4096), (2048, 4096), (4096, 1024), (4096, 4096), (8192, 1024), (16384, 1024)]
+CASES = [(7, n, k) for n, k in NK] + [(m, n, 2048) for m in (6, 8) for n in (512, 2176, 6144, 12288)]
+GRAPH_CASES = {(7, 1536, 4096), (6, 512, 2048), (8, 512, 2048)}
+BOUNDARIES = [(m, 1536, k) for m in (6, 7, 8) for k in (6144, 8192, 12288)]
+GRAPH_CALLS, REPLAYS = 64, 8
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def save(path, value):
+    Path(path).write_text(json.dumps(value, indent=2, default=str, allow_nan=False) + "\n")
+
+
+def function_text(path, name):
+    text = Path(path).read_text()
+    return ast.get_source_segment(text, next(item for item in ast.parse(text).body if isinstance(item, ast.FunctionDef) and item.name == name))
+
+
+def pure_policy(path):
+    if sha(path) != PROTOTYPE:
+        raise ValueError("Prototype bytes differ; root must review the new policy")
+    tree = ast.parse(Path(path).read_text())
+    names = {"_MAX_M", "_DIAGNOSTIC_NATIVE_ABI_MAX_M", "_VALIDATED_N_VALUES", "_VALIDATED_K_VALUES"}
+    nodes = [node for node in tree.body if (isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id in names for t in node.targets))
+             or (isinstance(node, ast.FunctionDef) and node.name == "_diagnostic_bf16_m_limit")]
+    namespace = {"__builtins__": {"min": min, "max": max, "int": int, "frozenset": frozenset}}
+    exec(compile(ast.Module(body=nodes, type_ignores=[]), str(path), "exec"), namespace)
+    return namespace
+
+
+def cpu_plan(prototype):
+    policy = pure_policy(prototype)
+    limit = policy["_diagnostic_bf16_m_limit"]
+    assert len(CASES) == len(set(CASES)) == 14
+    assert len(GRAPH_CASES) == 3 and {m for m, _, _ in GRAPH_CASES} == {6, 7, 8}
+    rows = []
+    for m, n, k in CASES:
+        assert n in policy["_VALIDATED_N_VALUES"] and k in policy["_VALIDATED_K_VALUES"]
+        assert 6 <= m <= limit(k, 65536) and 2*m*k <= 65536
+        rows.append({"m": m, "n": n, "k": k, "expected_staging": "preconverted-bf16", "expected_staging_code": 2,
+                     "BF16_activation_bytes": 2*m*k, "predicted_native_m_limit": limit(k, 65536),
+                     "changed_input_graph_check": (m, n, k) in GRAPH_CASES})
+    excluded = []
+    for m, n, k in BOUNDARIES:
+        assert m > limit(k, 65536) and 2*m*k > 65536
+        assert limit(k, 65536) == 5  # Existing M1-5 survives even on packed/direct routes.
+        excluded.append({"m": m, "n": n, "k": k, "expected_added_region_eligible": False,
+                         "predicted_native_m_limit": limit(k, 65536), "BF16_activation_bytes": 2*m*k})
+    for k in policy["_VALIDATED_K_VALUES"]:
+        assert limit(k, 65536) >= 5
+    assert all(m > limit(4096, 65536) for m in (9, 16))
+    return {"state": "PREPARED_CPU_ONLY_NOT_GPU_VALIDATED", "source_revision": SOURCE, "native_sha256": NATIVE,
+            "prototype_source_sha256": sha(prototype), "cases": rows, "case_count": 14,
+            "excluded_metadata_cases": excluded, "out_of_domain_metadata_M": [9, 16],
+            "correctness": "before timing, original AUTO/native AUTO/dequantized FP32 reference at rtol.05,atol.1; raw errors and BF16 mismatch",
+            "padded_weight_columns": 256, "graph_calls": GRAPH_CALLS, "replays": REPLAYS,
+            "rounds": 3, "timing_order": [["original", "native"], ["native", "original"], ["original", "native"]],
+            "wall_timer_function_sha256": "1433107657490f0d8a4dbeaaeb6df66b04d0685d0720360487bd9896358a06a5",
+            "no_forced_config": True, "production_policy_activated": False,
+            "scope": "14 direct-native domain checks plus3 changing-input graph checks; metadata-only excluded boundaries; synthetic inputs, no model/global accuracy/E2E claim"}
+
+
+def errors(actual, expected):
+    actual, expected = actual.float(), expected.float()
+    diff = (actual - expected).abs()
+    relative = diff / expected.abs().clamp_min(1e-6)
+    finite = torch.isfinite(actual) & torch.isfinite(expected) & torch.isfinite(diff) & torch.isfinite(relative)
+    absolute, rel = diff[finite], relative[finite]
+    def safe(value):
+        value = value.item()
+        return value if math.isfinite(value) else None
+    return {"max_abs": safe(absolute.max()) if absolute.numel() else None,
+            "mean_abs": safe(absolute.mean()) if absolute.numel() else None,
+            "rms_abs": safe(absolute.double().square().mean().sqrt()) if absolute.numel() else None,
+            "p50_p95_p99_abs": torch.quantile(absolute.flatten(), torch.tensor([.5, .95, .99], device="cuda")).tolist() if absolute.numel() else None,
+            "max_relative_denom_floor_1e6": safe(rel.max()) if rel.numel() else None,
+            "rms_relative_denom_floor_1e6": safe(rel.double().square().mean().sqrt()) if rel.numel() else None,
+            "reference_below_relative_floor": int((expected.abs() < 1e-6).sum()),
+            "nonfinite_actual": int((~actual.isfinite()).sum()), "nonfinite_reference": int((~expected.isfinite()).sum()),
+            "finite_error_pairs": int(finite.sum()), "nonfinite_error_pairs": int((~finite).sum()),
+            "BF16_rounded_mismatches": int((actual.to(torch.bfloat16).view(torch.int16) != expected.to(torch.bfloat16).view(torch.int16)).sum()),
+            "outside_existing_tolerance": int(((~finite) | (diff > (.1 + .05 * expected.abs()))).sum())}
+
+
+def reference(case):
+    a, w, sa, sw = case
+    return (a.float() * sa.repeat_interleave(128, 1)) @ (w.float() * sw.repeat_interleave(128, 0).repeat_interleave(128, 1)).T
+
+
+def graph_changed_inputs(case, baseline_fn, native_fn, output_path):
+    # Reuse the retained benchmark's capture_calls, retaining the graph output
+    # in a closure. All functions were already eagerly warmed by correctness.
+    outputs, graphs = {}, {}
+    for name, fn in (("original", baseline_fn), ("native", native_fn)):
+        held = []
+        def capture(fn=fn, held=held):
+            held.append(fn())
+        graphs[name] = module.capture_calls([capture])
+        outputs[name] = held[0]
+        graphs[name].replay()
+    torch.cuda.synchronize()
+    first = {name: value.clone() for name, value in outputs.items()}
+    a, _, sa, _ = case
+    original_a, original_sa = a.clone(), sa.clone()
+    pointers = (a.data_ptr(), sa.data_ptr())
+    # Existing focused test pattern: change live A/As buffers in place while
+    # retaining the exact same padded B/Bs and graph input pointers.
+    a.copy_(-a.float())
+    sa.mul_(1.5)
+    for graph in graphs.values():
+        graph.replay()
+    torch.cuda.synchronize()
+    expected = reference(case)
+    eager = {"original": baseline_fn(), "native": native_fn()}
+    stats = {}
+    for name, out in outputs.items():
+        stats[name] = {"changed_output": not torch.equal(first[name], out), "graph_vs_eager": errors(out, eager[name]), "graph_vs_FP32_reference": errors(out, expected)}
+    raw = {"first_original": first["original"].cpu(), "first_native": first["native"].cpu(),
+           "changed_original_graph": outputs["original"].cpu(), "changed_native_graph": outputs["native"].cpu(),
+           "changed_FP32_reference": expected.cpu()}
+    torch.save(raw, output_path)
+    save(output_path.with_suffix(".json"), {"raw_outputs_sha256": sha(output_path), "errors": stats})
+    for name, out in outputs.items():
+        assert stats[name]["changed_output"], "Graph returned stale output after changed input"
+        torch.testing.assert_close(out, eager[name], rtol=.05, atol=.1)
+        torch.testing.assert_close(out.float(), expected, rtol=.05, atol=.1, check_dtype=False)
+    torch.testing.assert_close(outputs["native"], outputs["original"], rtol=.05, atol=.1)
+    assert pointers == (a.data_ptr(), sa.data_ptr())
+    a.copy_(original_a); sa.copy_(original_sa)
+    torch.cuda.synchronize()
+    return {"state": "PASS_CHANGED_INPUT_BEFORE_TIMING", "same_input_pointers": True, "change": "A sign flip, As*1.5; padded B/Bs unchanged",
+            "graph_vs_eager_tolerance": [.05, .1], "reference_tolerance": [.05, .1],
+            "raw_outputs_sha256": sha(output_path), "errors": stats}
+
+
+def run_gpu(args, plan):
+    global torch, module, bench_graph_calls_wall
+    assert args.output and args.package_root and args.package_manifest and args.benchmark and args.timer_reference
+    assert not args.output.exists(), "Use a fresh output directory"
+    assert sha(args.benchmark) == BENCHMARK and sha(args.timer_reference) == TIMER
+    assert sha(args.package_manifest) == PACKAGE_MANIFEST
+    lines = args.package_manifest.read_text().splitlines()
+    assert len(lines) == 3971
+    for line in lines:
+        digest, name = line.split("  ", 1)
+        assert not Path(name).is_absolute() and ".." not in Path(name).parts
+        assert sha(Path(args.package_root) / name) == digest, "Package mismatch: " + name
+    assert not os.environ.get("HSA_TOOLS_LIB"), "No profiler environment"
+    args.output.mkdir(parents=True)
+    manifest = {**plan, "started_utc": datetime.now(timezone.utc).isoformat(), "script_sha256": sha(__file__),
+                "benchmark_sha256": sha(args.benchmark), "timer_reference_sha256": sha(args.timer_reference),
+                "package_manifest_sha256": sha(args.package_manifest), "package_root": args.package_root, "results": []}
+    save(args.output / "manifest.json", manifest)
+    try:
+        import amdsmi
+        amdsmi.amdsmi_init()
+        import torch
+        import vllm
+        import vllm._rocm_C
+        assert Path(vllm.__file__).resolve().is_relative_to(Path(args.package_root) / "vllm")
+        assert sha(vllm._rocm_C.__file__) == NATIVE
+        spec = importlib.util.spec_from_file_location("additional14_frozen_benchmark", args.benchmark)
+        module = importlib.util.module_from_spec(spec); sys.modules[spec.name] = module; spec.loader.exec_module(module)
+        # Execute only the existing exact wall-timer definition; no benchmark main.
+        timer_source = function_text(args.timer_reference, "bench_graph_calls_wall")
+        assert hashlib.sha256(timer_source.encode()).hexdigest() == plan["wall_timer_function_sha256"]
+        exec(compile(timer_source, str(args.timer_reference), "exec"), globals())
+        props = torch.cuda.get_device_properties(0)
+        cu, lds = props.multi_processor_count, props.shared_memory_per_block
+        assert props.gcnArchName.startswith("gfx1151") and cu == 20 and lds == 65536
+        assert module._MAX_M == 5, "Standalone check uses unchanged production provider bytes"
+        manifest.update(device=props.name, arch=props.gcnArchName, CU=cu, LDS=lds,
+                        dependencies={name: importlib.metadata.version(name) for name in ("torch", "triton", "amd-aiter", "ray", "transformers")})
+        assert manifest["dependencies"]["torch"] == "2.13.0+rocm10.0.0"
+        assert manifest["dependencies"]["triton"] == "3.8.0+git4cff872c.rocm10.0.0"
+        assert manifest["dependencies"]["amd-aiter"] == "0.1.31+rocm10.0.0.torch2.13.93e1cb6.d20261208"
+        policy = pure_policy(args.prototype_source)["_diagnostic_bf16_m_limit"]
+        getter = torch.ops._rocm_C.wvSplitKQBlockScaleConfig
+        exclusions = []
+        for m, n, k in BOUNDARIES:
+            values = list(getter(m, n, k, cu, lds))
+            assert values[4] != 2 and m > policy(k, lds), "Excluded added region unexpectedly admits BF16"
+            exclusions.append({"m": m, "n": n, "k": k, "native_AUTO": values, "added_region_eligible": False})
+        for m in (9, 16):
+            try:
+                getter(m, 1536, 4096, cu, lds)
+            except RuntimeError as exc:
+                assert "M must be in [1,8]" in str(exc)
+                exclusions.append({"m": m, "expected_metadata_rejection": str(exc)})
+            else:
+                raise AssertionError("Native metadata admitted M>8")
+        save(args.output / "excluded-metadata.json", exclusions)
+        from aiter.ops.triton.utils.gemm_config_utils import get_gemm_config
+        for m, n, k in CASES:
+            row = {"m": m, "n": n, "k": k, "status": "STARTED", "seed": 20261211 + m * 100000 + n + k,
+                   "class": "M7_actual_C1_NK" if m == 7 else "held_out_N_K2048", "production_provider_activated": False}
+            path = args.output / f"M{m}_N{n}_K{k}.json"
+            try:
+                torch.manual_seed(row["seed"])
+                case = module.make_case(m, n, 256, k)
+                assert case[1].stride() == (k + 256, 1)
+                row["prepared_same_tensors"] = [{"shape": list(t.shape), "stride": list(t.stride()), "dtype": str(t.dtype),
+                    "storage_offset": t.storage_offset(), "alignment_mod16": t.data_ptr() % 16} for t in case]
+                baseline = module._make_provider_dispatch_spec("PROVIDER_UPSTREAM_AUTO", case)
+                assert baseline.selected_kernel != "RocmGfx1151SkinnyFp8BlockScaledMMKernel"
+                config, tuned = get_gemm_config("GEMM-A8W8_BLOCKSCALE", m, n, k)
+                row["original_AUTO"] = {"selected_kernel": baseline.selected_kernel, "dispatch_path": baseline.dispatch_path,
+                    "actual_M_AITER_config": config, "actual_M_AITER_tuned": tuned,
+                    "AITer_shape_predicate": module.rocm_aiter_ops.is_triton_gemm_w8a8_tuned(n, k)}
+                values = list(getter(m, n, k, cu, lds))
+                waves, y_tile, k_waves, grid, staging, pipeline = values
+                assert staging == 2 and 6 <= m <= policy(k, lds)
+                lds_bytes = module.total_lds_bytes("preconverted-bf16", waves=waves, k_waves=k_waves, m=m, k=k, y_tile=y_tile)
+                assert lds_bytes <= lds
+                row["native_AUTO"] = {"raw": values, "staging": "preconverted-bf16", "lds_bytes": lds_bytes,
+                                      "prototype_native_M_limit": policy(k, lds), "configured_override": None}
+                baseline_fn = baseline.call_factory(case)
+                native_fn = module._make_direct_dispatch_spec("NATIVE_DEFAULT", cu, candidate=None).call_factory(case)
+                original_out, native_out, ref = baseline_fn(), native_fn(), reference(case)
+                torch.cuda.synchronize()
+                row["errors"] = {"native_vs_original": errors(native_out, original_out),
+                    "native_vs_FP32_reference": errors(native_out, ref), "original_vs_FP32_reference": errors(original_out, ref)}
+                raw_path = args.output / f"M{m}_N{n}_K{k}-outputs.pt"
+                torch.save({"original": original_out.cpu(), "native_AUTO": native_out.cpu(), "FP32_reference": ref.cpu()}, raw_path)
+                row["raw_outputs_sha256"] = sha(raw_path)
+                save(path, row)
+                for actual, expected in ((native_out, original_out), (native_out.float(), ref), (original_out.float(), ref)):
+                    torch.testing.assert_close(actual, expected, rtol=.05, atol=.1, check_dtype=False)
+                row["correctness"] = "PASS_BEFORE_TIMING"
+                if (m, n, k) in GRAPH_CASES:
+                    row["changing_input_graph"] = graph_changed_inputs(case, baseline_fn, native_fn,
+                        args.output / f"M{m}_N{n}_K{k}-graph-outputs.pt")
+                samples = {"original": [], "native": []}
+                for order in (("original", "native"), ("native", "original"), ("original", "native")):
+                    for name in order:
+                        fn = baseline_fn if name == "original" else native_fn
+                        samples[name].append(bench_graph_calls_wall([fn] * GRAPH_CALLS, replays=REPLAYS))
+                original_us, native_us = statistics.mean(samples["original"]), statistics.mean(samples["native"])
+                row.update(status="PASS", original_us=original_us, native_us=native_us, speedup=original_us/native_us,
+                           native_latency_change_pct=(native_us/original_us-1)*100, samples_us=samples)
+                save(path, row); manifest["results"].append(row)
+                print("CASE_RESULT " + json.dumps(row, default=str), flush=True)
+            except BaseException as exc:
+                row.update(status="STOPPED_FIRST_CONCRETE_ERROR", error=repr(exc), traceback=traceback.format_exc())
+                save(path, row); manifest["results"].append(row)
+                raise
+        manifest["state"] = "PASS_ALL14_CORRECTNESS_GRAPH_AND_TIMING"
+    except BaseException as exc:
+        manifest.update(state="STOPPED_FIRST_CONCRETE_ERROR", error=repr(exc), traceback=traceback.format_exc())
+    manifest.update(finished_utc=datetime.now(timezone.utc).isoformat(), completed_cases=sum(r["status"] == "PASS" for r in manifest["results"]))
+    save(args.output / "manifest.json", manifest)
+    save(args.output / "results.json", manifest["results"])
+    return 0 if manifest["state"] == "PASS_ALL14_CORRECTNESS_GRAPH_AND_TIMING" else 1
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--go", action="store_true")
+    parser.add_argument("--prototype-source", type=Path, default=INTEGRATION / "phase8_c1_bf16_eligibility_20261211/diagnostic_rocm_gfx1151.py")
+    parser.add_argument("--benchmark", type=Path)
+    parser.add_argument("--timer-reference", type=Path)
+    parser.add_argument("--package-root", choices=("${PACKAGE_ROOT}", "${ALTERNATE_PACKAGE_ROOT}"))
+    parser.add_argument("--package-manifest", type=Path)
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    plan = cpu_plan(args.prototype_source)
+    if args.benchmark:
+        assert sha(args.benchmark) == BENCHMARK
+    if args.timer_reference:
+        assert sha(args.timer_reference) == TIMER
+        assert hashlib.sha256(function_text(args.timer_reference, "bench_graph_calls_wall").encode()).hexdigest() == plan["wall_timer_function_sha256"]
+    if args.go:
+        return run_gpu(args, plan)
+    if args.output:
+        assert not args.output.exists(), "Use a fresh prepared-plan path"
+        save(args.output, plan)
+    print(json.dumps({"remote_actions": 0, "GPU_actions": 0, "case_count": plan["case_count"],
+          "excluded_metadata_count": len(plan["excluded_metadata_cases"]), "graph_checks": len(GRAPH_CASES), "prototype_source_sha256": PROTOTYPE}))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

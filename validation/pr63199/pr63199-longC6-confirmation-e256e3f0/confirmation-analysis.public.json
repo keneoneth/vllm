@@ -1,0 +1,370 @@
+{
+  "status": "CPU_ONLY_ADDITIONAL_BASELINE_OBSERVATION",
+  "analysis_script_sha256": "a0939de51dda1233e33f76cdc732a25cfa7f10195524a3e182f463f3e7632476",
+  "comparisons": {
+    "retained_A_to_retained_B": {
+      "throughput_change_pct": 23.04821358138924,
+      "TPOT_reduction_pct": 7.429614091713876,
+      "TTFT_reduction_pct": -0.19414990000155008,
+      "wall_reduction_s": 137.28668555300828,
+      "solo_tail_reduction_s": 133.50507696500426,
+      "same_output_slot_text_equal": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "output_text_multiset_intersection_count": 2,
+      "acceptance_change_percentage_points": 35.59572242098511
+    },
+    "retained_A_to_additional_A": {
+      "throughput_change_pct": 23.01094155599923,
+      "TPOT_reduction_pct": 7.112516075236474,
+      "TTFT_reduction_pct": 0.20033022691527957,
+      "wall_reduction_s": 137.10620500500227,
+      "solo_tail_reduction_s": 133.5388434790002,
+      "same_output_slot_text_equal": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "output_text_multiset_intersection_count": 3,
+      "acceptance_change_percentage_points": 35.77631493253149
+    },
+    "additional_A_to_retained_B": {
+      "throughput_change_pct": 0.03029976432871173,
+      "TPOT_reduction_pct": 0.3413786261389551,
+      "TTFT_reduction_pct": -0.39527197616360255,
+      "wall_reduction_s": 0.18048054800601676,
+      "solo_tail_reduction_s": -0.03376651399594266,
+      "same_output_slot_text_equal": [
+        false,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      "output_text_multiset_intersection_count": 4,
+      "acceptance_change_percentage_points": -0.18059251154637934
+    }
+  },
+  "new_A_is_additional_observation": true,
+  "retained_B_is_not_a_fresh_matched_measurement": true,
+  "accepted_originals_replaced_or_modified": false,
+  "conclusions": [
+    "The new baseline is effectively level with the retained B observation.",
+    "The original 23% throughput comparison did not reproduce as a stable baseline-relative gain.",
+    "The old baseline's low acceptance and long solitary tail are absent from this baseline confirmation.",
+    "Text equality counts use stored output slots or text multisets, not token-level prompt matching.",
+    "These observations do not establish a kernel cause or an arithmetic correctness defect.",
+    "The earlier Torch import setup failure remains preserved with its transient cause unresolved."
+  ],
+  "same_physical_pair": "Same TP2 serving pair;both links1000Mb/s,MTU1500",
+  "rows": {
+    "retained_A": {
+      "result_sha256": "ebe351032f7c798ade80d008c41982b5baf74af9ba0bb94daf4fce5f66b9d92e",
+      "command_sha256": "f428d1ab7075965e01e1c8065fd5475ec0a2e01f786c24666b80c4cec87b78c1",
+      "validation_sha256": "b2bbd87a88bedb5e8102b08c130ec4b947cd5ba6f3be88c840263b39c3cfa31a",
+      "protocol_sha256": "c50ebbaff3bc9300adb19ad38ffc3c5726244d913c7d39b1e03843d9349b6282",
+      "runtime_sha256_at_measurement": "4f6a7c520deb9e6e06280fba64989342465997aa8cd392c2c4c425ad737df550",
+      "metrics": {
+        "duration": 732.9366914339989,
+        "output_throughput": 8.382715822261803,
+        "mean_ttft_ms": 269811.6928355005,
+        "mean_tpot_ms": 342.01346352688086,
+        "mean_itl_ms": 1368.4997647509747,
+        "mean_e2el_ms": 619691.4660234997,
+        "spec_decode_acceptance_rate": 60.20860495436766,
+        "spec_decode_acceptance_length": 4.010430247718384,
+        "spec_decode_num_drafts": 1534,
+        "spec_decode_draft_tokens": 7670,
+        "spec_decode_accepted_tokens": 4618,
+        "spec_decode_verified_tokens": 7670,
+        "spec_decode_per_position_acceptance_rates": [
+          0.7522816166883963,
+          0.5710560625814863,
+          0.5632333767926988,
+          0.5625814863102999,
+          0.5612777053455019
+        ]
+      },
+      "output_text_sha256": [
+        "47c2308abcd0ba8773cecaef1fb383ffedb9b21e0a2a8840cb822f36a53d4838",
+        "2316c15756829285b23be81a12bc0b212fc4da09a5696e34544dd9564e38e7f6",
+        "e42cdb131ef93e88942cf4696a7dbbbf5fbe424d107a4a192d35f3d1919b3973",
+        "82310453f81ec5b423499c0ab5e1a6e95ea668db44f2793bb77266c0da310284",
+        "5b03814a5fef18286541ee2f7f27da25b3c7b91036a161b4eda03cf18a2ee106",
+        "8e7811592a5011f6f6b5af46864baed299c287619894a7564a956699997264c5"
+      ],
+      "per_output_slot": [
+        {
+          "slot": 0,
+          "ttft_s": 84.0668176500003,
+          "latency_s": 595.1503181279986,
+          "finished_after_first_start_s": 595.1503181279986,
+          "stream_event_intervals": 176,
+          "sum_stream_event_intervals_s": 511.0835004779983,
+          "text_sha256": "47c2308abcd0ba8773cecaef1fb383ffedb9b21e0a2a8840cb822f36a53d4838"
+        },
+        {
+          "slot": 1,
+          "ttft_s": 232.1626409290002,
+          "latency_s": 597.0930302140005,
+          "finished_after_first_start_s": 597.093342139,
+          "stream_event_intervals": 177,
+          "sum_stream_event_intervals_s": 364.9303892850003,
+          "text_sha256": "2316c15756829285b23be81a12bc0b212fc4da09a5696e34544dd9564e38e7f6"
+        },
+        {
+          "slot": 2,
+          "ttft_s": 157.42473674000212,
+          "latency_s": 732.9356052870025,
+          "finished_after_first_start_s": 732.9364669030001,
+          "stream_event_intervals": 652,
+          "sum_stream_event_intervals_s": 575.5108685470004,
+          "text_sha256": "e42cdb131ef93e88942cf4696a7dbbbf5fbe424d107a4a192d35f3d1919b3973"
+        },
+        {
+          "slot": 3,
+          "ttft_s": 306.92610534100095,
+          "latency_s": 597.0923322249982,
+          "finished_after_first_start_s": 597.0934619029977,
+          "stream_event_intervals": 176,
+          "sum_stream_event_intervals_s": 290.1662268839973,
+          "text_sha256": "82310453f81ec5b423499c0ab5e1a6e95ea668db44f2793bb77266c0da310284"
+        },
+        {
+          "slot": 4,
+          "ttft_s": 381.7384538059996,
+          "latency_s": 597.0918786139991,
+          "finished_after_first_start_s": 597.0934208459985,
+          "stream_event_intervals": 175,
+          "sum_stream_event_intervals_s": 215.35342480799955,
+          "text_sha256": "5b03814a5fef18286541ee2f7f27da25b3c7b91036a161b4eda03cf18a2ee106"
+        },
+        {
+          "slot": 5,
+          "ttft_s": 456.5514025470002,
+          "latency_s": 598.7856316729994,
+          "finished_after_first_start_s": 598.7873564869988,
+          "stream_event_intervals": 178,
+          "sum_stream_event_intervals_s": 142.23422912599926,
+          "text_sha256": "8e7811592a5011f6f6b5af46864baed299c287619894a7564a956699997264c5"
+        }
+      ],
+      "last_output_slot": 2,
+      "second_last_completion_s": 598.7873564869988,
+      "last_completion_s": 732.9364669030001,
+      "solo_last_request_tail_s": 134.14911041600135,
+      "mean_generation_interval_s": 349.8797731879992,
+      "mean_e2e_reconciliation_error_ms": 1.1641532182693481e-10,
+      "public_result": "retained_A/result.json"
+    },
+    "retained_B": {
+      "result_sha256": "0aae4be6ed40e4a9de0dab4c15d27b03264c7f2ffbbc91f3783e77061a15fa40",
+      "command_sha256": "8a9986afc1fe925935faa33e4c0b27c0897c5930d8fde953b8d7c53b0a13206a",
+      "validation_sha256": "52dcb1005bafe72880beb7660bd2912dbf3623f3b704f282784d6c3284427a20",
+      "protocol_sha256": "c50ebbaff3bc9300adb19ad38ffc3c5726244d913c7d39b1e03843d9349b6282",
+      "runtime_sha256_at_measurement": "5a2e2e5bf9e9c789f4110a39873e9edfb0377268cd45b9cc9a1741f7b351a743",
+      "metrics": {
+        "duration": 595.6500058809906,
+        "output_throughput": 10.314782068897612,
+        "mean_ttft_ms": 270335.5319673331,
+        "mean_tpot_ms": 316.603183045129,
+        "mean_itl_ms": 1828.137664657575,
+        "mean_e2el_ms": 594220.5882225002,
+        "spec_decode_acceptance_rate": 95.80432737535277,
+        "spec_decode_acceptance_length": 5.790216368767639,
+        "spec_decode_num_drafts": 1063,
+        "spec_decode_draft_tokens": 5315,
+        "spec_decode_accepted_tokens": 5092,
+        "spec_decode_verified_tokens": 5315,
+        "spec_decode_per_position_acceptance_rates": [
+          0.9651928504233303,
+          0.9586077140169332,
+          0.9586077140169332,
+          0.9576669802445907,
+          0.9501411100658513
+        ]
+      },
+      "output_text_sha256": [
+        "7e0d21d77e64233b040e93347710dfdec4d90a915764f5fbbd51dc47e0a84cbc",
+        "82310453f81ec5b423499c0ab5e1a6e95ea668db44f2793bb77266c0da310284",
+        "4d1551287d48cf03b7c618c3c2fce8b32e950e4daa2c37f3ce7cc8f5ed6b50c7",
+        "0aabbb278019e7105ee144eeed3fbdfae2e017553be0097b2a298f7e5d961107",
+        "39854e7690bde7865db48adfaae7a064ed6a298f97e1ae58501bfa6b8b7a2216",
+        "5b03814a5fef18286541ee2f7f27da25b3c7b91036a161b4eda03cf18a2ee106"
+      ],
+      "per_output_slot": [
+        {
+          "slot": 0,
+          "ttft_s": 83.7834024830081,
+          "latency_s": 592.8310607020103,
+          "finished_after_first_start_s": 592.8310607020103,
+          "stream_event_intervals": 177,
+          "sum_stream_event_intervals_s": 509.0476582190022,
+          "text_sha256": "7e0d21d77e64233b040e93347710dfdec4d90a915764f5fbbd51dc47e0a84cbc"
+        },
+        {
+          "slot": 1,
+          "ttft_s": 157.669405084991,
+          "latency_s": 592.8309741189878,
+          "finished_after_first_start_s": 592.8311679530016,
+          "stream_event_intervals": 176,
+          "sum_stream_event_intervals_s": 435.1615690339968,
+          "text_sha256": "82310453f81ec5b423499c0ab5e1a6e95ea668db44f2793bb77266c0da310284"
+        },
+        {
+          "slot": 2,
+          "ttft_s": 307.5923418099992,
+          "latency_s": 595.0051406499988,
+          "finished_after_first_start_s": 595.0058098350128,
+          "stream_event_intervals": 178,
+          "sum_stream_event_intervals_s": 287.4127988399996,
+          "text_sha256": "4d1551287d48cf03b7c618c3c2fce8b32e950e4daa2c37f3ce7cc8f5ed6b50c7"
+        },
+        {
+          "slot": 3,
+          "ttft_s": 232.65986378600064,
+          "latency_s": 594.0036140750017,
+          "finished_after_first_start_s": 594.0045614510018,
+          "stream_event_intervals": 177,
+          "sum_stream_event_intervals_s": 361.34375028900104,
+          "text_sha256": "0aabbb278019e7105ee144eeed3fbdfae2e017553be0097b2a298f7e5d961107"
+        },
+        {
+          "slot": 4,
+          "ttft_s": 457.6639116949955,
+          "latency_s": 595.6486495080026,
+          "finished_after_first_start_s": 595.6498432860099,
+          "stream_event_intervals": 178,
+          "sum_stream_event_intervals_s": 137.9847378130071,
+          "text_sha256": "39854e7690bde7865db48adfaae7a064ed6a298f97e1ae58501bfa6b8b7a2216"
+        },
+        {
+          "slot": 5,
+          "ttft_s": 382.64426694500435,
+          "latency_s": 595.0040902809997,
+          "finished_after_first_start_s": 595.0057637680002,
+          "stream_event_intervals": 177,
+          "sum_stream_event_intervals_s": 212.35982333599532,
+          "text_sha256": "5b03814a5fef18286541ee2f7f27da25b3c7b91036a161b4eda03cf18a2ee106"
+        }
+      ],
+      "last_output_slot": 4,
+      "second_last_completion_s": 595.0058098350128,
+      "last_completion_s": 595.6498432860099,
+      "solo_last_request_tail_s": 0.6440334509970853,
+      "mean_generation_interval_s": 323.885056255167,
+      "mean_e2e_reconciliation_error_ms": 0.0,
+      "request_accounting_sha256": "e402d34eb0c52a528159061824fb406694f2de5065a1ded79902011fb2b6176f",
+      "public_result": "retained_B/result.json"
+    },
+    "additional_A": {
+      "result_sha256": "81ae0d49d1b880955800e6c7e0e90acff522ea4f1987c37cb6dd430186c5eac5",
+      "command_sha256": "8d9f978b3a13eff4ba2b75253cb67755ac848a3d4b29ffc671945281c522c669",
+      "validation_sha256": "1ab5c54eb84131fc1779e408d69fc92dd4cab344545a5e51360cd22caef6817d",
+      "protocol_sha256": "c50ebbaff3bc9300adb19ad38ffc3c5726244d913c7d39b1e03843d9349b6282",
+      "runtime_sha256_at_measurement": "4f7c66c39cd00c14b01d5df77a6895e0b5a1746094834c3ab89a9540b6fe5a3c",
+      "metrics": {
+        "duration": 595.8304864289967,
+        "output_throughput": 10.311657660927967,
+        "mean_ttft_ms": 269271.1784589992,
+        "mean_tpot_ms": 317.6877009540584,
+        "mean_itl_ms": 1837.8577836531674,
+        "mean_e2el_ms": 594265.6965350009,
+        "spec_decode_acceptance_rate": 95.98491988689915,
+        "spec_decode_acceptance_length": 5.7992459943449575,
+        "spec_decode_num_drafts": 1061,
+        "spec_decode_draft_tokens": 5305,
+        "spec_decode_accepted_tokens": 5092,
+        "spec_decode_verified_tokens": 5305,
+        "spec_decode_per_position_acceptance_rates": [
+          0.9670122525918945,
+          0.9604147031102733,
+          0.9585296889726673,
+          0.9585296889726673,
+          0.9547596606974552
+        ]
+      },
+      "output_text_sha256": [
+        "47c2308abcd0ba8773cecaef1fb383ffedb9b21e0a2a8840cb822f36a53d4838",
+        "82310453f81ec5b423499c0ab5e1a6e95ea668db44f2793bb77266c0da310284",
+        "6812e3ac3b69426c9811f1235caf607a0845b6ab73290022e5b89ee5a62ba54d",
+        "0aabbb278019e7105ee144eeed3fbdfae2e017553be0097b2a298f7e5d961107",
+        "39854e7690bde7865db48adfaae7a064ed6a298f97e1ae58501bfa6b8b7a2216",
+        "5b03814a5fef18286541ee2f7f27da25b3c7b91036a161b4eda03cf18a2ee106"
+      ],
+      "per_output_slot": [
+        {
+          "slot": 0,
+          "ttft_s": 156.97621015000914,
+          "latency_s": 593.0056711299985,
+          "finished_after_first_start_s": 593.0056711299985,
+          "stream_event_intervals": 176,
+          "sum_stream_event_intervals_s": 436.0294609799894,
+          "text_sha256": "47c2308abcd0ba8773cecaef1fb383ffedb9b21e0a2a8840cb822f36a53d4838"
+        },
+        {
+          "slot": 1,
+          "ttft_s": 231.80707971699303,
+          "latency_s": 593.7821293549932,
+          "finished_after_first_start_s": 593.7823260639998,
+          "stream_event_intervals": 176,
+          "sum_stream_event_intervals_s": 361.9750496380002,
+          "text_sha256": "82310453f81ec5b423499c0ab5e1a6e95ea668db44f2793bb77266c0da310284"
+        },
+        {
+          "slot": 2,
+          "ttft_s": 456.8953669140028,
+          "latency_s": 595.8297562710068,
+          "finished_after_first_start_s": 595.8303098080069,
+          "stream_event_intervals": 178,
+          "sum_stream_event_intervals_s": 138.93438935700397,
+          "text_sha256": "6812e3ac3b69426c9811f1235caf607a0845b6ab73290022e5b89ee5a62ba54d"
+        },
+        {
+          "slot": 3,
+          "ttft_s": 81.40407320899249,
+          "latency_s": 593.0047530400043,
+          "finished_after_first_start_s": 593.0054829980072,
+          "stream_event_intervals": 177,
+          "sum_stream_event_intervals_s": 511.6006798310118,
+          "text_sha256": "0aabbb278019e7105ee144eeed3fbdfae2e017553be0097b2a298f7e5d961107"
+        },
+        {
+          "slot": 4,
+          "ttft_s": 306.6634888469998,
+          "latency_s": 595.2191609380097,
+          "finished_after_first_start_s": 595.2200428710057,
+          "stream_event_intervals": 178,
+          "sum_stream_event_intervals_s": 288.5556720910099,
+          "text_sha256": "39854e7690bde7865db48adfaae7a064ed6a298f97e1ae58501bfa6b8b7a2216"
+        },
+        {
+          "slot": 5,
+          "ttft_s": 381.8808519169979,
+          "latency_s": 594.7527084759931,
+          "finished_after_first_start_s": 594.7538898299972,
+          "stream_event_intervals": 176,
+          "sum_stream_event_intervals_s": 212.8718565589952,
+          "text_sha256": "5b03814a5fef18286541ee2f7f27da25b3c7b91036a161b4eda03cf18a2ee106"
+        }
+      ],
+      "last_output_slot": 2,
+      "second_last_completion_s": 595.2200428710057,
+      "last_completion_s": 595.8303098080069,
+      "solo_last_request_tail_s": 0.6102669370011427,
+      "mean_generation_interval_s": 324.9945180760017,
+      "mean_e2e_reconciliation_error_ms": -1.1641532182693481e-10,
+      "request_accounting_sha256": "e402d34eb0c52a528159061824fb406694f2de5065a1ded79902011fb2b6176f",
+      "public_result": "additional_A/result.json"
+    }
+  }
+}

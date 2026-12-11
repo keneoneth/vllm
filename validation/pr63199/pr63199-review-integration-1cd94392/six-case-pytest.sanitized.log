@@ -1,0 +1,27 @@
+Optional module torchcodec.decoders is installed but failed to import: No module named 'torchcodec'
+FINAL_RUNTIME_IDENTITY={"vllm": "0.27.1.dev0+s2.g757b462c.r2", "torch": "2.13.0+rocm10.0.0", "native": "<runtime-source>/vllm/_rocm_C.abi3.so", "native_sha256": "5cff75e55842b70b945f24f82c06573fca38c4949a47e3ec03729a93e10abf8d", "provider_sha256": "2c139199102362d672763321c1b034814d6bc69fad7faec262cc215d0cd3f3d4", "metadata_example": [16, 2, 2, 20, 2, 0], "torch_maps": ["<runtime-venv>/lib/python3.12/site-packages/torch/lib/libc10.so", "<runtime-venv>/lib/python3.12/site-packages/torch/lib/libc10_hip.so", "<runtime-venv>/lib/python3.12/site-packages/torch/lib/libtorch.so", "<runtime-venv>/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so", "<runtime-venv>/lib/python3.12/site-packages/torch/lib/libtorch_global_deps.so", "<runtime-venv>/lib/python3.12/site-packages/torch/lib/libtorch_hip.so", "<runtime-venv>/lib/python3.12/site-packages/torch/lib/libtorch_python.so", "<runtime-venv>/lib/python3.12/site-packages/torch/lib/libtorch_rocshmem.so"]}
+ENV_OVERRIDE_IDENTITY={"path": "<runtime-source>/vllm/env_override.py", "sha256": "bb36f762ebb9ac0df23a630d2d1ff49c9087ea8a6ad734088fe0874cccb99ca6", "sys_path": ["<test-stage>", "<runtime-source>", "<runtime-source>", "<runtime-preinit>", "<runtime-source>", "<python-runtime>/lib/python312.zip", "<python-runtime>/lib/python3.12", "<python-runtime>/lib/python3.12/lib-dynload", "<runtime-venv>/lib/python3.12/site-packages", "<runtime-venv>/lib/python3.12/site-packages/setuptools/_vendor"]}
+============================= test session starts ==============================
+platform linux -- Python 3.12.13, pytest-9.1.0, pluggy-1.6.0 -- <runtime-venv>/bin/python
+cachedir: .pytest_cache
+rootdir: <test-stage>
+plugins: anyio-4.14.0, asyncio-1.4.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 6 items
+
+tests/kernels/core/test_w8a8_blockscale_skinny.py::test_gfx1151_factory_backends_prepare_and_compute_real_blockscale[auto-RocmGfx1151SkinnyFp8BlockScaledMMKernel] [aiter] import [module_aiter_core] under <runtime-venv>/lib/python3.12/site-packages/aiter/jit/module_aiter_core.so
+PASSED
+tests/kernels/core/test_w8a8_blockscale_skinny.py::test_gfx1151_factory_backends_prepare_and_compute_real_blockscale[aiter-AiterFp8BlockLinearKernel] PASSED
+tests/kernels/core/test_w8a8_blockscale_skinny.py::test_gfx1151_factory_backends_prepare_and_compute_real_blockscale[triton-TritonFp8BlockLinearKernel] PASSED
+tests/kernels/core/test_w8a8_blockscale_skinny.py::test_gfx1151_factory_preserves_original_preparation_and_fallback[6-4096-12288-False-AiterFp8BlockLinearKernel] PASSED
+tests/kernels/core/test_w8a8_blockscale_skinny.py::test_gfx1151_factory_preserves_original_preparation_and_fallback[8-1536-8192-False-TritonFp8BlockLinearKernel] PASSED
+tests/kernels/core/test_w8a8_blockscale_skinny.py::test_gfx1151_factory_preserves_original_preparation_and_fallback[6-1536-8192-True-TritonFp8BlockLinearKernel] PASSED
+
+=============================== warnings summary ===============================
+..<runtime-venv>/lib/python3.12/site-packages/_pytest/config/__init__.py:1345
+  <runtime-venv>/lib/python3.12/site-packages/_pytest/config/__init__.py:1345: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; anyio
+    self._mark_plugins_for_rewrite(hook, disable_autoload)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 6 passed, 1 warning in 19.10s =========================
+TASK_MEMORY_PROOF={"max_rss_kib": 2018232, "child_max_rss_kib": 1599468, "cgroup": {"memory.max": "4294967296", "memory.peak": "3572686848", "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"}}

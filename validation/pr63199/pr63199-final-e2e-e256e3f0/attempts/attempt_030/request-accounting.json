@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "expected_total_delta": 4,
+  "observed_total_delta": 4,
+  "observed_length_delta": 4,
+  "delta_by_engine_finish_reason": {
+    "0:stop": 0,
+    "0:length": 4,
+    "0:abort": 0,
+    "0:error": 0,
+    "0:repetition": 0
+  },
+  "fixed_warmup_requests": 1,
+  "timed_requests": 3,
+  "extra_inference_or_missing_request_rejected": false,
+  "automatic_retry_or_acceptance": false
+}

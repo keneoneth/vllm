@@ -1,0 +1,153 @@
+"""Final added-M231 provider cohort; original385 is preserved and reused."""
+import argparse
+import ast
+import copy
+import csv
+from datetime import datetime,timezone
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import statistics
+import sys
+import traceback
+from unittest.mock import patch
+
+INITIAL='967caec0cd5005436bf1c4321a3ee7b21a99dfb4e00359842c3a3b4dc6f2e268'
+POLICY='2c139199102362d672763321c1b034814d6bc69fad7faec262cc215d0cd3f3d4'
+COMMIT='51c75d6d2e2001dbba01cb03b9e10f50907e5dad'
+N_VALUES=[512,1024,1536,2048,2176,3072,4096,6144,8192,12288,16384]
+K_VALUES=[1024,2048,4096,6144,8192,12288,16384]
+GRAPH={(6,512,1024),(7,2176,8192),(8,1536,8192),(6,4096,12288)}
+
+
+def seed_module():
+    p=Path(__file__).with_name('configured_study.py');assert hashlib.sha256(p.read_bytes()).hexdigest()==INITIAL
+    spec=importlib.util.spec_from_file_location('final231_frozen_study',p);s=importlib.util.module_from_spec(spec);spec.loader.exec_module(s);return s
+
+
+def plan(sealed):
+    reference=Path(__file__).with_name('provider-r2-385-bounded.csv')
+    assert hashlib.sha256(reference.read_bytes()).hexdigest()=='fc5b750a60a2a0c24a9c4b0ebde0d36ce685be113d87aaece14bd2612e26bbfa'
+    originals={}
+    for row in csv.DictReader(reference.open()):originals.setdefault((int(row['n']),int(row['k'])),set()).add(row['baseline_selected_kernel'])
+    assert len(originals)==77 and all(len(x)==1 for x in originals.values())
+    cases=[{'m':m,'n':n,'k':k,'AUTO':sealed.predict(m,n,k),'expected_route':'fallback' if (n,k)==(4096,12288) else 'native','changing_inputs':(m,n,k) in GRAPH} for m in (6,7,8) for n in N_VALUES for k in K_VALUES]
+    for row in cases:row['expected_original_from_unchanged385']=next(iter(originals[row['n'],row['k']]))
+    loads={'head':0,'worker':0}
+    for x in sorted(cases,key=lambda r:r['m']*r['n']*r['k'],reverse=True):
+        role=min(loads,key=loads.get);x['role']=role;loads[role]+=x['m']*x['n']*x['k']
+    assert len(cases)==len({(x['m'],x['n'],x['k']) for x in cases})==231
+    assert sum(x['expected_route']=='native' for x in cases)==228
+    return {'state':'PREPARED_NO_GPU','candidate_commit':COMMIT,'candidate_provider_sha256':POLICY,'native_sha256':'891ad67085e0f448d48230cf13bdb946df936fa2fc69b3d0fda00188499ae17f',
+        'cases':cases,'predicted_counts':{'native':228,'fallback':3,'BF16_native':99,'Packed_native':55,'Direct_native':74,'original_AITER':24,'original_Triton':207},
+        'timing':{'broad_calls':16,'replays':8,'rounds':1,'order':'alternating original/policy order by global row index','wall_timer_sha256':'1433107657490f0d8a4dbeaaeb6df66b04d0685d0720360487bd9896358a06a5','matches_retained385':True},
+        'long_recheck':{'native_speedup_at_most':1.05,'calls':64,'replays':8,'rounds':3,'preserve_broad_result':True,'intentional_same_backend_fallbacks_not_promoted_as_native_wins':True},
+        'correctness':{'rtol':.05,'atol':.1,'pad_columns':256,'raw_outputs_and_error_stats':True},
+        'overlay_scope':'Existing class method plus its newTriton type import only, in this isolated process; no installed-source/native/package mutation','old385_rerun':False}
+
+
+def overlay(provider,policy_path):
+    assert hashlib.sha256(policy_path.read_bytes()).hexdigest()==POLICY
+    old=ast.parse(Path(provider.__file__).read_text());new=ast.parse(policy_path.read_text())
+    oldclass=next(x for x in old.body if isinstance(x,ast.ClassDef) and x.name=='RocmGfx1151SkinnyFp8BlockScaledMMKernel')
+    newclass=next(x for x in new.body if isinstance(x,ast.ClassDef) and x.name==oldclass.name)
+    previous=next(x for x in oldclass.body if isinstance(x,ast.FunctionDef) and x.name=='_initialize_launch_budget')
+    method=next(x for x in newclass.body if isinstance(x,ast.FunctionDef) and x.name==previous.name)
+    normalized=copy.deepcopy(new);normalized.body=[x for x in normalized.body if not (isinstance(x,ast.ImportFrom) and x.module=='triton' and [a.name for a in x.names]==['TritonFp8BlockLinearKernel'])]
+    cls=next(x for x in normalized.body if isinstance(x,ast.ClassDef) and x.name==oldclass.name)
+    cls.body=[copy.deepcopy(previous) if isinstance(x,ast.FunctionDef) and x.name==previous.name else x for x in cls.body]
+    assert ast.dump(old,include_attributes=False)==ast.dump(normalized,include_attributes=False),'Policy has an unreviewed semantic delta'
+    from vllm.model_executor.kernels.linear.fp8.triton import TritonFp8BlockLinearKernel
+    provider.TritonFp8BlockLinearKernel=TritonFp8BlockLinearKernel
+    exec(compile(ast.Module(body=[method],type_ignores=[]),str(policy_path),'exec'),provider.__dict__)
+    target=provider.RocmGfx1151SkinnyFp8BlockScaledMMKernel;target._initialize_launch_budget=provider.__dict__.pop('_initialize_launch_budget')
+    return {'policy_sha256':POLICY,'installed_provider_sha256':hashlib.sha256(Path(provider.__file__).read_bytes()).hexdigest(),
+        'method_AST_sha256':hashlib.sha256(ast.dump(method,include_attributes=False).encode()).hexdigest(),'only_method_and_type_import_semantics_changed':True,'class_object_preserved':True}
+
+
+def run(args,s,p):
+    assert not args.output.exists();args.output.mkdir(parents=True)
+    manifest={**p,'state':'STARTING','role':args.role,'results':[],'pid':os.getpid(),'start_ticks':(Path('/proc')/str(os.getpid())/'stat').read_text().rsplit(')',1)[1].split()[19],'script_sha256':s.sha(__file__),'began_utc':datetime.now(timezone.utc).isoformat()};s.save(args.output/'manifest.json',manifest)
+    try:
+        assert s.sha(args.package_manifest)==s.PACKAGE
+        lines=args.package_manifest.read_text().splitlines();assert len(lines)==3971
+        for line in lines:
+            h,n=line.split('  ',1);assert s.sha(Path(args.package_root)/n)==h,n
+        assert not os.environ.get('HSA_TOOLS_LIB')
+        assert not os.environ.get('VLLM_DISABLED_KERNELS'),'Final provider must be enabled in this isolated process'
+        base=s.load('final231_sealed14',args.base14,s.BASE14)
+        import amdsmi
+        amdsmi.amdsmi_init()
+        import torch,vllm,vllm._rocm_C
+        assert Path(vllm.__file__).resolve().is_relative_to(Path(args.package_root)/'vllm') and s.sha(vllm._rocm_C.__file__)==s.NATIVE
+        assert Path(torch.__file__).resolve().is_relative_to('${PYTHON_ENV}')
+        import vllm.model_executor.kernels.linear.fp8.rocm_gfx1151 as provider
+        assert s.sha(provider.__file__)==s.PROVIDER
+        manifest['exact_policy_overlay']=overlay(provider,args.policy_source)
+        bench=s.load('final231_sealed_benchmark',args.benchmark,s.BENCHMARK);base.torch,base.module=torch,bench
+        assert bench.RocmGfx1151SkinnyFp8BlockScaledMMKernel is provider.RocmGfx1151SkinnyFp8BlockScaledMMKernel and bench.ops is provider.ops
+        assert s.sha(args.timer_reference)==s.TIMER
+        timer=base.function_text(args.timer_reference,'bench_graph_calls_wall');assert hashlib.sha256(timer.encode()).hexdigest()==p['timing']['wall_timer_sha256']
+        exec(compile(timer,str(args.timer_reference),'exec'),base.__dict__)
+        props=torch.cuda.get_device_properties(0);assert props.gcnArchName.startswith('gfx1151') and props.multi_processor_count==20 and props.shared_memory_per_block==65536
+        manifest.update(state='RUNNING',actual_vllm_origin=vllm.__file__,actual_native_origin=vllm._rocm_C.__file__,installed_package_manifest=s.PACKAGE)
+        from aiter.ops.triton.utils.gemm_config_utils import get_gemm_config
+        for index,item in enumerate(p['cases']):
+            if item['role']!=args.role:continue
+            m,n,k=item['m'],item['n'],item['k'];row={**item,'global_index':index,'state':'STARTED','seed':20261211+m*100000+n+k};manifest['results'].append(row);path=args.output/f'M{m}_N{n}_K{k}.json';s.save(path,row)
+            torch.manual_seed(row['seed']);case=bench.make_case(m,n,256,k);assert case[1].stride()==(k+256,1)
+            original=bench._make_provider_dispatch_spec('PROVIDER_UPSTREAM_AUTO',case);policy=bench._make_provider_dispatch_spec('PROVIDER_AUTO',case)
+            assert original.selected_kernel!='RocmGfx1151SkinnyFp8BlockScaledMMKernel' and policy.selected_kernel=='RocmGfx1151SkinnyFp8BlockScaledMMKernel'
+            assert original.selected_kernel==item['expected_original_from_unchanged385'],'Actual original backend differs; do not force it'
+            functions={'original':original.call_factory(case),'policy':policy.call_factory(case)}
+            kernel=policy.call_factory.__defaults__[0];fallback=kernel._fallback
+            assert type(fallback) is type(original.call_factory.__defaults__[0]),'Original/fallback classes differ'
+            actual=list(torch.ops._rocm_C.wvSplitKQBlockScaleConfig(m,n,k,20,65536));assert actual==item['AUTO']
+            cfg,tuned=get_gemm_config('GEMM-A8W8_BLOCKSCALE',m,n,k)
+            row.update(original_selected_kernel=original.selected_kernel,policy_selected_kernel=policy.selected_kernel,fallback_class=type(fallback).__name__,actual_AUTO=actual,original_AITER_config=cfg,original_AITER_tuned=tuned,original_shape_tuned_predicate=bench.rocm_aiter_ops.is_triton_gemm_w8a8_tuned(n,k),
+                prepared_tensors=[{'shape':list(x.shape),'stride':list(x.stride()),'dtype':str(x.dtype),'storage_offset':x.storage_offset()} for x in case])
+            outputs={'original':functions['original'](),'FP32_reference':base.reference(case)};counts={'native_custom_op':0,'fallback_method':0}
+            raw=args.output/f'M{m}_N{n}_K{k}-outputs.pt';torch.save({name:x.cpu() for name,x in outputs.items()},raw)
+            native=provider.ops.wvSplitKQBlockScale;fallback_call=fallback.apply_block_scaled_mm
+            def counted_native(*a,**kw):counts['native_custom_op']+=1;return native(*a,**kw)
+            def counted_fallback(*a,**kw):counts['fallback_method']+=1;return fallback_call(*a,**kw)
+            with patch.object(provider.ops,'wvSplitKQBlockScale',counted_native),patch.object(fallback,'apply_block_scaled_mm',counted_fallback):outputs['policy']=functions['policy']()
+            torch.cuda.synchronize();assert sum(counts.values())==1
+            route='native' if counts['native_custom_op'] else 'fallback';row.update(actual_route=route,eager_route_probe=counts,route_probe_scope='One actual eager provider call before timing; wrappers restored, not GPU kernel invocation fractions')
+            row['actual_native_m_values']=sorted(kernel._native_m_values)
+            assert set(range(1,6)).issubset(kernel._native_m_values)
+            torch.save({name:x.cpu() for name,x in outputs.items()},raw)
+            row.update(raw_outputs_sha256=s.sha(raw),errors={'policy_vs_original':base.errors(outputs['policy'],outputs['original']),'policy_vs_FP32_reference':base.errors(outputs['policy'],outputs['FP32_reference']),'original_vs_FP32_reference':base.errors(outputs['original'],outputs['FP32_reference'])});s.save(path,row)
+            assert route==item['expected_route'],'Unexpected actual routing; do not silently fall back'
+            for a,b in [('policy','original'),('policy','FP32_reference'),('original','FP32_reference')]:torch.testing.assert_close(outputs[a],outputs[b],rtol=.05,atol=.1,check_dtype=False)
+            if item['changing_inputs']:row['changed_input_graph']=base.graph_changed_inputs(case,functions['original'],functions['policy'],args.output/f'M{m}_N{n}_K{k}-graph.pt')
+            order=['original','policy'] if index%2==0 else ['policy','original'];samples={name:[] for name in functions}
+            for name in order:samples[name].append(base.bench_graph_calls_wall([functions[name]]*16,replays=8))
+            means={name:statistics.mean(values) for name,values in samples.items()};speedup=means['original']/means['policy']
+            row['broad']={'calls':16,'replays':8,'rounds':1,'order':order,'samples_us':samples,'mean_us':means,'speedup':speedup}
+            if route=='native' and speedup<=1.05:
+                dense={name:[] for name in functions}
+                for labels in (['original','policy'],['policy','original'],['original','policy']):
+                    for name in labels:dense[name].append(base.bench_graph_calls_wall([functions[name]]*64,replays=8))
+                densemeans={name:statistics.mean(values) for name,values in dense.items()}
+                row['long_recheck']={'reason':'Native broad result losing/within5percent of tie','calls':64,'replays':8,'rounds':3,'samples_us':dense,'mean_us':densemeans,'speedup':densemeans['original']/densemeans['policy'],'broad_result_preserved':True}
+            row.update(state='PASS',correctness='PASS_BEFORE_TIMING');s.save(path,row);s.save(args.output/'manifest.json',manifest);print('FINAL231_ROW '+json.dumps(row),flush=True)
+        manifest['state']='PASS_FINAL231_ROLE'
+    except BaseException as error:manifest.update(state='STOPPED_FIRST_CONCRETE_ERROR',error=repr(error),traceback=traceback.format_exc())
+    manifest.update(finished_utc=datetime.now(timezone.utc).isoformat(),completed_cases=sum(x['state']=='PASS' for x in manifest['results']));s.save(args.output/'manifest.json',manifest);s.save(args.output/'results.json',manifest['results']);print(json.dumps({'state':manifest['state'],'completed':manifest['completed_cases']}),flush=True)
+    return 0 if manifest['state']=='PASS_FINAL231_ROLE' else 1
+
+
+def main():
+    parser=argparse.ArgumentParser();parser.add_argument('--go',action='store_true')
+    for name in ('staged19','base14','benchmark','timer-reference','package-manifest','policy-source','output'):parser.add_argument('--'+name,type=Path)
+    parser.add_argument('--package-root');parser.add_argument('--role',choices=('head','worker'));parser.add_argument('--group')
+    args=parser.parse_args();s=seed_module();sealed=s.load('final231_sealed19',args.staged19,s.SEALED19);p=plan(sealed)
+    if args.go:return run(args,s,p)
+    if args.output:assert not args.output.exists();s.save(args.output,p)
+    print(json.dumps({'GPU_actions':0,'rows':231,'roles':{role:sum(x['role']==role for x in p['cases']) for role in ('head','worker')}}));return 0
+
+
+if __name__=='__main__':raise SystemExit(main())

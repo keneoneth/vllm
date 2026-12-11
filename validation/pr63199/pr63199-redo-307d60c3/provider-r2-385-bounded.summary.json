@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "count": 385,
+  "skips": 0,
+  "cohort": "coherent r2 originalAUTO vs candidateAUTO, synchronized wall,16calls8replays1round",
+  "overall": {
+    "rows": 385,
+    "speedup_gmean": 12.706963564998048,
+    "min_speedup": 1.3881,
+    "max_speedup": 91.1319,
+    "candidate_slower": 0,
+    "slower_over_5pct": 0
+  },
+  "by_original_backend": {
+    "AiterFp8BlockLinearKernel": {
+      "rows": 40,
+      "speedup_gmean": 2.4023367586036186,
+      "min_speedup": 1.3881,
+      "max_speedup": 4.1153,
+      "candidate_slower": 0,
+      "slower_over_5pct": 0
+    },
+    "TritonFp8BlockLinearKernel": {
+      "rows": 345,
+      "speedup_gmean": 15.41399323876343,
+      "min_speedup": 2.0808,
+      "max_speedup": 91.1319,
+      "candidate_slower": 0,
+      "slower_over_5pct": 0
+    }
+  },
+  "near_parity": []
+}

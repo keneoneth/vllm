@@ -1,0 +1,56 @@
+[
+  {
+    "kind": "skinny_dspark_on_vs_off",
+    "workload_id": "S1-none-skinny-short-C6",
+    "on_id": "S1-dspark-skinny-short-C6",
+    "off_id": "S1-none-skinny-short-C6",
+    "status": "OBSERVATION_CONFIGURATION_ABLATION",
+    "off_throughput_change_pct": -40.024846814607976,
+    "off_tpot_reduction_pct": -90.55245532840132
+  },
+  {
+    "kind": "skinny_dspark_on_vs_off",
+    "workload_id": "S1-none-skinny-long-C6",
+    "on_id": "S1-dspark-skinny-long-C6",
+    "off_id": "S1-none-skinny-long-C6",
+    "status": "OBSERVATION_CONFIGURATION_ABLATION",
+    "off_throughput_change_pct": -17.775419549502757,
+    "off_tpot_reduction_pct": -29.245666778321432
+  },
+  {
+    "kind": "skinny_dspark_on_vs_off",
+    "workload_id": "S1-none-skinny-short-C7",
+    "on_id": "S1-dspark-skinny-short-C7",
+    "off_id": "S1-none-skinny-short-C7",
+    "status": "OBSERVATION_CONFIGURATION_ABLATION",
+    "off_throughput_change_pct": -11.668214757710082,
+    "off_tpot_reduction_pct": -61.217715786342055
+  },
+  {
+    "kind": "skinny_dspark_on_vs_off",
+    "workload_id": "S1-none-skinny-long-C7",
+    "on_id": "S1-dspark-skinny-long-C7",
+    "off_id": "S1-none-skinny-long-C7",
+    "status": "OBSERVATION_CONFIGURATION_ABLATION",
+    "off_throughput_change_pct": -11.676267227716542,
+    "off_tpot_reduction_pct": -18.768285053198277
+  },
+  {
+    "kind": "skinny_dspark_on_vs_off",
+    "workload_id": "S1-none-skinny-short-C8",
+    "on_id": "S1-dspark-skinny-short-C8",
+    "off_id": "S1-none-skinny-short-C8",
+    "status": "OBSERVATION_CONFIGURATION_ABLATION",
+    "off_throughput_change_pct": -26.96245909381907,
+    "off_tpot_reduction_pct": -63.454422112501206
+  },
+  {
+    "kind": "skinny_dspark_on_vs_off",
+    "workload_id": "S1-none-skinny-long-C8",
+    "on_id": "S1-dspark-skinny-long-C8",
+    "off_id": "S1-none-skinny-long-C8",
+    "status": "OBSERVATION_CONFIGURATION_ABLATION",
+    "off_throughput_change_pct": -8.761575262153476,
+    "off_tpot_reduction_pct": -14.817993666670493
+  }
+]

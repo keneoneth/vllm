@@ -1,0 +1,4984 @@
+{
+  "status": "PASS",
+  "coverage": 385,
+  "unique_shapes": 385,
+  "skips": 0,
+  "percentile_method": "linear interpolation at q*(n-1)",
+  "speedup_definition": "frozen baseline_us / candidate_us",
+  "tie_band": "speedup in [0.99,1.01]",
+  "timing_scope": "prepared FP8 block GEMM under graph replay; excludes quantization/preparation",
+  "candidate_selector_counts": {
+    "RocmGfx1151SkinnyFp8BlockScaledMMKernel": 385
+  },
+  "original_selector_counts": {
+    "TritonFp8BlockLinearKernel": 345,
+    "AiterFp8BlockLinearKernel": 40
+  },
+  "native_routing": "385 source-eligible native callbacks under recorded prepared tensor contract; per-kernel trace counts not recorded in this CSV",
+  "losing_rows": [],
+  "facets": {
+    "overall": {
+      "all": {
+        "rows": 385,
+        "speedup": {
+          "count": 385,
+          "minimum": 1.388147424753379,
+          "p05": 2.2875524883488483,
+          "median": 12.108411106133746,
+          "p95": 51.15892135464997,
+          "maximum": 91.13198610077876,
+          "arithmetic_mean": 18.580191313643763,
+          "geometric_mean": 12.706966693959245
+        },
+        "baseline_us": {
+          "count": 385,
+          "minimum": 93.5221,
+          "p05": 202.67742,
+          "median": 3871.5148,
+          "p95": 18489.284419999996,
+          "maximum": 39054.4849,
+          "arithmetic_mean": 5503.3271324675325,
+          "geometric_mean": 2800.4512556345317
+        },
+        "candidate_us": {
+          "count": 385,
+          "minimum": 8.9968,
+          "p05": 22.74306,
+          "median": 185.3828,
+          "p95": 2780.8879599999996,
+          "maximum": 10151.8115,
+          "arithmetic_mean": 652.5228249350649,
+          "geometric_mean": 220.38707766235308
+        },
+        "saved_us": {
+          "count": 385,
+          "minimum": 42.6691,
+          "p05": 111.97588000000003,
+          "median": 3408.3298000000004,
+          "p95": 16351.088959999977,
+          "maximum": 34050.129199999996,
+          "arithmetic_mean": 4850.804307532468,
+          "geometric_mean": 2428.88296516641
+        },
+        "win_tie_loss_1pct": {
+          "wins": 385,
+          "ties": 0,
+          "losses": 0
+        }
+      }
+    },
+    "original_backend": {
+      "AiterFp8BlockLinearKernel": {
+        "rows": 40,
+        "speedup": {
+          "count": 40,
+          "minimum": 1.388147424753379,
+          "p05": 1.528282345672151,
+          "median": 2.311327975209757,
+          "p95": 3.956060012946663,
+          "maximum": 4.115257175796565,
+          "arithmetic_mean": 2.5092481343526494,
+          "geometric_mean": 2.402339896698496
+        },
+        "baseline_us": {
+          "count": 40,
+          "minimum": 93.5221,
+          "p05": 93.70425,
+          "median": 203.50065,
+          "p95": 1828.6003399999997,
+          "maximum": 2001.3502,
+          "arithmetic_mean": 433.611875,
+          "geometric_mean": 254.3470748036459
+        },
+        "candidate_us": {
+          "count": 40,
+          "minimum": 22.7257,
+          "p05": 26.70801,
+          "median": 86.8646,
+          "p95": 1115.5289999999998,
+          "maximum": 1313.9693,
+          "arithmetic_mean": 202.553425,
+          "geometric_mean": 105.87472453552132
+        },
+        "saved_us": {
+          "count": 40,
+          "minimum": 42.6691,
+          "p05": 47.792655,
+          "median": 113.67790000000001,
+          "p95": 777.6565299999993,
+          "maximum": 1323.4527,
+          "arithmetic_mean": 231.05845,
+          "geometric_mean": 139.86062734139477
+        },
+        "win_tie_loss_1pct": {
+          "wins": 40,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "TritonFp8BlockLinearKernel": {
+        "rows": 345,
+        "speedup": {
+          "count": 345,
+          "minimum": 2.080839503605953,
+          "p05": 5.037182617391318,
+          "median": 13.71265493579763,
+          "p95": 55.32411209973557,
+          "maximum": 91.13198610077876,
+          "arithmetic_mean": 20.443489073561572,
+          "geometric_mean": 15.413995139897292
+        },
+        "baseline_us": {
+          "count": 345,
+          "minimum": 481.4339,
+          "p05": 535.40018,
+          "median": 4035.386,
+          "p95": 19291.616560000002,
+          "maximum": 39054.4849,
+          "arithmetic_mean": 6091.120205797101,
+          "geometric_mean": 3698.4229117080254
+        },
+        "candidate_us": {
+          "count": 345,
+          "minimum": 8.9968,
+          "p05": 20.83226,
+          "median": 227.6625,
+          "p95": 2931.1435600000013,
+          "maximum": 10151.8115,
+          "arithmetic_mean": 704.6931901449275,
+          "geometric_mean": 239.93928103266995
+        },
+        "saved_us": {
+          "count": 345,
+          "minimum": 471.11,
+          "p05": 507.14094000000006,
+          "median": 3846.46,
+          "p95": 17056.641680000004,
+          "maximum": 34050.129199999996,
+          "arithmetic_mean": 5386.427015652174,
+          "geometric_mean": 3381.7477617655823
+        },
+        "win_tie_loss_1pct": {
+          "wins": 345,
+          "ties": 0,
+          "losses": 0
+        }
+      }
+    },
+    "m": {
+      "1": {
+        "rows": 77,
+        "speedup": {
+          "count": 77,
+          "minimum": 2.104842718432302,
+          "p05": 2.4498075423225676,
+          "median": 14.6055136076211,
+          "p95": 79.28991037423361,
+          "maximum": 91.13198610077876,
+          "arithmetic_mean": 22.856599259753008,
+          "geometric_mean": 15.271550616685618
+        },
+        "baseline_us": {
+          "count": 77,
+          "minimum": 93.5221,
+          "p05": 183.83248000000003,
+          "median": 3323.6098,
+          "p95": 13945.527440000002,
+          "maximum": 26295.3198,
+          "arithmetic_mean": 4627.683780519481,
+          "geometric_mean": 2517.0314586563136
+        },
+        "candidate_us": {
+          "count": 77,
+          "minimum": 10.8711,
+          "p05": 21.70102,
+          "median": 153.9952,
+          "p95": 1477.1030400000004,
+          "maximum": 2835.0018,
+          "arithmetic_mean": 391.2148922077922,
+          "geometric_mean": 164.81832931269062
+        },
+        "saved_us": {
+          "count": 77,
+          "minimum": 56.23649999999999,
+          "p05": 105.91786000000002,
+          "median": 3044.3821000000003,
+          "p95": 12372.864980000002,
+          "maximum": 23460.318,
+          "arithmetic_mean": 4236.468888311689,
+          "geometric_mean": 2242.6420080919743
+        },
+        "win_tie_loss_1pct": {
+          "wins": 77,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "2": {
+        "rows": 77,
+        "speedup": {
+          "count": 77,
+          "minimum": 1.9323554896453177,
+          "p05": 2.3516207295059073,
+          "median": 14.64506490437925,
+          "p95": 72.80389684668431,
+          "maximum": 83.8069595410628,
+          "arithmetic_mean": 22.14355273701188,
+          "geometric_mean": 15.889986068038574
+        },
+        "baseline_us": {
+          "count": 77,
+          "minimum": 94.2826,
+          "p05": 193.88698000000002,
+          "median": 3890.4649,
+          "p95": 18835.235180000007,
+          "maximum": 37005.3082,
+          "arithmetic_mean": 5733.9407363636365,
+          "geometric_mean": 2869.2705184935817
+        },
+        "candidate_us": {
+          "count": 77,
+          "minimum": 9.8849,
+          "p05": 23.1077,
+          "median": 165.29,
+          "p95": 1707.9425200000007,
+          "maximum": 2955.179,
+          "arithmetic_mean": 433.19425064935064,
+          "geometric_mean": 180.57099019519526
+        },
+        "saved_us": {
+          "count": 77,
+          "minimum": 52.6938,
+          "p05": 109.73076,
+          "median": 3839.5931,
+          "p95": 17127.292660000006,
+          "maximum": 34050.129199999996,
+          "arithmetic_mean": 5300.746485714286,
+          "geometric_mean": 2572.062309430043
+        },
+        "win_tie_loss_1pct": {
+          "wins": 77,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "3": {
+        "rows": 77,
+        "speedup": {
+          "count": 77,
+          "minimum": 1.4190778184970756,
+          "p05": 2.1065141557685596,
+          "median": 12.216002645242039,
+          "p95": 51.92569305342105,
+          "maximum": 76.1227421118431,
+          "arithmetic_mean": 17.835641738699326,
+          "geometric_mean": 12.288290445173466
+        },
+        "baseline_us": {
+          "count": 77,
+          "minimum": 94.521,
+          "p05": 265.91416000000004,
+          "median": 3884.711,
+          "p95": 18676.442440000003,
+          "maximum": 37447.7347,
+          "arithmetic_mean": 5676.82275974026,
+          "geometric_mean": 2856.00101951535
+        },
+        "candidate_us": {
+          "count": 77,
+          "minimum": 8.9968,
+          "p05": 25.30994,
+          "median": 185.3828,
+          "p95": 3135.5789000000004,
+          "maximum": 6648.7463,
+          "arithmetic_mean": 707.0392844155845,
+          "geometric_mean": 232.41646445922964
+        },
+        "saved_us": {
+          "count": 77,
+          "minimum": 43.4465,
+          "p05": 140.99582,
+          "median": 3822.6677,
+          "p95": 15621.117280000004,
+          "maximum": 30798.988400000002,
+          "arithmetic_mean": 4969.783475324675,
+          "geometric_mean": 2456.686613636238
+        },
+        "win_tie_loss_1pct": {
+          "wins": 77,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "4": {
+        "rows": 77,
+        "speedup": {
+          "count": 77,
+          "minimum": 1.6186475359453187,
+          "p05": 2.2817485459760425,
+          "median": 11.56397474530371,
+          "p95": 40.43541639588601,
+          "maximum": 70.58684678472927,
+          "arithmetic_mean": 16.366877136637864,
+          "geometric_mean": 11.493412506069488
+        },
+        "baseline_us": {
+          "count": 77,
+          "minimum": 93.7091,
+          "p05": 310.53942,
+          "median": 3890.1823,
+          "p95": 19119.11198,
+          "maximum": 34518.9049,
+          "arithmetic_mean": 5679.228254545455,
+          "geometric_mean": 2889.3132923369826
+        },
+        "candidate_us": {
+          "count": 77,
+          "minimum": 9.619,
+          "p05": 26.57546,
+          "median": 203.6363,
+          "p95": 3507.148780000002,
+          "maximum": 8134.9519,
+          "arithmetic_mean": 777.1698298701299,
+          "geometric_mean": 251.38863595221878
+        },
+        "saved_us": {
+          "count": 77,
+          "minimum": 48.0214,
+          "p05": 171.91350000000003,
+          "median": 3754.4608000000003,
+          "p95": 16585.53742,
+          "maximum": 26383.953,
+          "arithmetic_mean": 4902.058424675324,
+          "geometric_mean": 2482.2975389225594
+        },
+        "win_tie_loss_1pct": {
+          "wins": 77,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "5": {
+        "rows": 77,
+        "speedup": {
+          "count": 77,
+          "minimum": 1.388147424753379,
+          "p05": 2.044733415217918,
+          "median": 9.950108681881302,
+          "p95": 34.537317178615744,
+          "maximum": 65.2161220043573,
+          "arithmetic_mean": 13.698285696116724,
+          "geometric_mean": 9.666346165268394
+        },
+        "baseline_us": {
+          "count": 77,
+          "minimum": 93.6121,
+          "p05": 212.24182000000002,
+          "median": 3889.755,
+          "p95": 18113.88978000001,
+          "maximum": 39054.4849,
+          "arithmetic_mean": 5798.960131168831,
+          "geometric_mean": 2890.193737602216
+        },
+        "candidate_us": {
+          "count": 77,
+          "minimum": 10.1173,
+          "p05": 28.777800000000003,
+          "median": 297.1095,
+          "p95": 4298.870320000001,
+          "maximum": 10151.8115,
+          "arithmetic_mean": 953.9958675324675,
+          "geometric_mean": 298.99547235198435
+        },
+        "saved_us": {
+          "count": 77,
+          "minimum": 42.6691,
+          "p05": 115.64066000000001,
+          "median": 3408.3298000000004,
+          "p95": 14529.11164000001,
+          "maximum": 28902.673400000003,
+          "arithmetic_mean": 4844.964263636363,
+          "geometric_mean": 2403.1889067361067
+        },
+        "win_tie_loss_1pct": {
+          "wins": 77,
+          "ties": 0,
+          "losses": 0
+        }
+      }
+    },
+    "n": {
+      "512": {
+        "rows": 35,
+        "speedup": {
+          "count": 35,
+          "minimum": 3.012282474386037,
+          "p05": 3.463184804703341,
+          "median": 55.66579391268296,
+          "p95": 89.90745207532123,
+          "maximum": 91.13198610077876,
+          "arithmetic_mean": 54.46865301104353,
+          "geometric_mean": 39.95331819116969
+        },
+        "baseline_us": {
+          "count": 35,
+          "minimum": 93.5221,
+          "p05": 93.68,
+          "median": 2948.5187,
+          "p95": 7684.5678100000005,
+          "maximum": 7685.3792,
+          "arithmetic_mean": 3118.876885714286,
+          "geometric_mean": 1560.4023210988908
+        },
+        "candidate_us": {
+          "count": 35,
+          "minimum": 8.9968,
+          "p05": 9.80513,
+          "median": 39.5614,
+          "p95": 186.02184999999994,
+          "maximum": 269.1645,
+          "arithmetic_mean": 61.70612857142857,
+          "geometric_mean": 39.05563772282033
+        },
+        "saved_us": {
+          "count": 35,
+          "minimum": 62.5353,
+          "p05": 67.03929,
+          "median": 2905.2732,
+          "p95": 7539.21336,
+          "maximum": 7591.455800000001,
+          "arithmetic_mean": 3057.1707571428574,
+          "geometric_mean": 1465.2229892971222
+        },
+        "win_tie_loss_1pct": {
+          "wins": 35,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "1024": {
+        "rows": 35,
+        "speedup": {
+          "count": 35,
+          "minimum": 14.00194654347876,
+          "p05": 18.171484317711165,
+          "median": 38.013388906334754,
+          "p95": 47.41192706420643,
+          "maximum": 48.031705878217494,
+          "arithmetic_mean": 35.93976044107227,
+          "geometric_mean": 34.36273292494524
+        },
+        "baseline_us": {
+          "count": 35,
+          "minimum": 494.7505,
+          "p05": 495.80460999999997,
+          "median": 2981.7384,
+          "p95": 7914.93927,
+          "maximum": 7918.0253,
+          "arithmetic_mean": 3475.2742628571427,
+          "geometric_mean": 2476.479734524996
+        },
+        "candidate_us": {
+          "count": 35,
+          "minimum": 12.8007,
+          "p05": 14.5837,
+          "median": 77.3521,
+          "p95": 392.72666999999956,
+          "maximum": 565.207,
+          "arithmetic_mean": 121.83582857142856,
+          "geometric_mean": 72.06876530845493
+        },
+        "saved_us": {
+          "count": 35,
+          "minimum": 478.0739,
+          "p05": 480.7706,
+          "median": 2900.5893,
+          "p95": 7607.65348,
+          "maximum": 7738.6569,
+          "arithmetic_mean": 3353.4384342857143,
+          "geometric_mean": 2399.8396341395633
+        },
+        "win_tie_loss_1pct": {
+          "wins": 35,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "1536": {
+        "rows": 35,
+        "speedup": {
+          "count": 35,
+          "minimum": 1.534029952365576,
+          "p05": 1.6335804180645497,
+          "median": 26.364312868244653,
+          "p95": 35.53765814908207,
+          "maximum": 37.55039128752938,
+          "arithmetic_mean": 22.34346570089387,
+          "geometric_mean": 16.651451486815816
+        },
+        "baseline_us": {
+          "count": 35,
+          "minimum": 114.3279,
+          "p05": 115.59663,
+          "median": 2999.4478,
+          "p95": 8039.6843499999995,
+          "maximum": 8387.8061,
+          "arithmetic_mean": 3260.6237514285713,
+          "geometric_mean": 1672.9555262451179
+        },
+        "candidate_us": {
+          "count": 35,
+          "minimum": 17.6023,
+          "p05": 20.10178,
+          "median": 99.3077,
+          "p95": 655.69248,
+          "maximum": 805.102,
+          "arithmetic_mean": 175.61354285714285,
+          "geometric_mean": 100.46905085539966
+        },
+        "saved_us": {
+          "count": 35,
+          "minimum": 42.6691,
+          "p05": 46.64893,
+          "median": 2894.9438999999998,
+          "p95": 7504.4457699999975,
+          "maximum": 8101.822999999999,
+          "arithmetic_mean": 3085.0102085714284,
+          "geometric_mean": 1420.7279122598286
+        },
+        "win_tie_loss_1pct": {
+          "wins": 35,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "2048": {
+        "rows": 35,
+        "speedup": {
+          "count": 35,
+          "minimum": 1.9003090616657794,
+          "p05": 2.390237011515972,
+          "median": 20.142690720027566,
+          "p95": 26.31645636900651,
+          "maximum": 27.31674863819518,
+          "arithmetic_mean": 17.167393387462045,
+          "geometric_mean": 13.955139512862244
+        },
+        "baseline_us": {
+          "count": 35,
+          "minimum": 189.8556,
+          "p05": 204.04947,
+          "median": 3005.6838,
+          "p95": 8490.87235,
+          "maximum": 8678.6612,
+          "arithmetic_mean": 3375.24838,
+          "geometric_mean": 1897.1089870562264
+        },
+        "candidate_us": {
+          "count": 35,
+          "minimum": 23.189,
+          "p05": 26.178610000000003,
+          "median": 137.955,
+          "p95": 969.3874499999997,
+          "maximum": 1089.2585,
+          "arithmetic_mean": 241.68444571428572,
+          "geometric_mean": 135.94339098564305
+        },
+        "saved_us": {
+          "count": 35,
+          "minimum": 97.06250000000001,
+          "p05": 114.81258000000001,
+          "median": 2869.8842,
+          "p95": 7708.692999999998,
+          "maximum": 8284.8861,
+          "arithmetic_mean": 3133.5639342857144,
+          "geometric_mean": 1673.3271243712047
+        },
+        "win_tie_loss_1pct": {
+          "wins": 35,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "2176": {
+        "rows": 35,
+        "speedup": {
+          "count": 35,
+          "minimum": 8.383184277252573,
+          "p05": 8.788911806607455,
+          "median": 21.231339167506096,
+          "p95": 26.563365520342835,
+          "maximum": 29.172179954849785,
+          "arithmetic_mean": 19.92277333100355,
+          "geometric_mean": 18.94631431637375
+        },
+        "baseline_us": {
+          "count": 35,
+          "minimum": 519.6124,
+          "p05": 544.9034800000001,
+          "median": 3010.0323,
+          "p95": 8572.89314,
+          "maximum": 8624.2134,
+          "arithmetic_mean": 3663.3065314285714,
+          "geometric_mean": 2592.227050419282
+        },
+        "candidate_us": {
+          "count": 35,
+          "minimum": 23.3472,
+          "p05": 26.51475,
+          "median": 139.0557,
+          "p95": 848.5030399999995,
+          "maximum": 1028.7515,
+          "arithmetic_mean": 238.8765742857143,
+          "geometric_mean": 136.81959494248616
+        },
+        "saved_us": {
+          "count": 35,
+          "minimum": 496.2652,
+          "p05": 516.4505300000001,
+          "median": 2870.0571,
+          "p95": 7882.142109999999,
+          "maximum": 8148.9373,
+          "arithmetic_mean": 3424.4299571428573,
+          "geometric_mean": 2445.2681454274193
+        },
+        "win_tie_loss_1pct": {
+          "wins": 35,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "3072": {
+        "rows": 35,
+        "speedup": {
+          "count": 35,
+          "minimum": 4.318500129976664,
+          "p05": 6.008108323142161,
+          "median": 15.833968578864999,
+          "p95": 18.91612522169988,
+          "maximum": 19.71960810274063,
+          "arithmetic_mean": 14.452638850598412,
+          "geometric_mean": 13.637484721540686
+        },
+        "baseline_us": {
+          "count": 35,
+          "minimum": 521.1278,
+          "p05": 550.57758,
+          "median": 3048.8053,
+          "p95": 8524.28221,
+          "maximum": 8538.8753,
+          "arithmetic_mean": 3697.4450428571427,
+          "geometric_mean": 2612.65991564831
+        },
+        "candidate_us": {
+          "count": 35,
+          "minimum": 28.5729,
+          "p05": 32.48923,
+          "median": 192.414,
+          "p95": 1416.44085,
+          "maximum": 1977.278,
+          "arithmetic_mean": 365.63851142857146,
+          "geometric_mean": 191.57931018771822
+        },
+        "saved_us": {
+          "count": 35,
+          "minimum": 490.3563,
+          "p05": 516.73874,
+          "median": 2857.8351,
+          "p95": 7327.357959999998,
+          "maximum": 7955.922700000001,
+          "arithmetic_mean": 3331.8065314285714,
+          "geometric_mean": 2401.623026445274
+        },
+        "win_tie_loss_1pct": {
+          "wins": 35,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "4096": {
+        "rows": 35,
+        "speedup": {
+          "count": 35,
+          "minimum": 1.388147424753379,
+          "p05": 1.5587766207108458,
+          "median": 4.102171744409081,
+          "p95": 13.755245308829211,
+          "maximum": 14.6055136076211,
+          "arithmetic_mean": 7.162496961988168,
+          "geometric_mean": 5.439082248426656
+        },
+        "baseline_us": {
+          "count": 35,
+          "minimum": 94.2826,
+          "p05": 94.79365,
+          "median": 1823.9831,
+          "p95": 8619.69609,
+          "maximum": 8647.0433,
+          "arithmetic_mean": 2823.6307285714283,
+          "geometric_mean": 1454.8606165154845
+        },
+        "candidate_us": {
+          "count": 35,
+          "minimum": 38.5463,
+          "p05": 43.68936,
+          "median": 258.9078,
+          "p95": 2109.11579,
+          "maximum": 2350.9308,
+          "arithmetic_mean": 516.4202971428572,
+          "geometric_mean": 267.4827388271849
+        },
+        "saved_us": {
+          "count": 35,
+          "minimum": 49.7982,
+          "p05": 51.94827,
+          "median": 979.7955,
+          "p95": 6889.097489999996,
+          "maximum": 7736.149,
+          "arithmetic_mean": 2307.210431428571,
+          "geometric_mean": 1049.2528896762278
+        },
+        "win_tie_loss_1pct": {
+          "wins": 35,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "6144": {
+        "rows": 35,
+        "speedup": {
+          "count": 35,
+          "minimum": 2.080839503605953,
+          "p05": 3.180105847541211,
+          "median": 7.813160984437231,
+          "p95": 10.469104247357066,
+          "maximum": 11.888668481132616,
+          "arithmetic_mean": 7.586007336641616,
+          "geometric_mean": 7.095664087910143
+        },
+        "baseline_us": {
+          "count": 35,
+          "minimum": 581.7799,
+          "p05": 640.37578,
+          "median": 3619.0758,
+          "p95": 9007.738669999999,
+          "maximum": 9053.019,
+          "arithmetic_mean": 4084.8442457142855,
+          "geometric_mean": 2927.985027044423
+        },
+        "candidate_us": {
+          "count": 35,
+          "minimum": 53.4814,
+          "p05": 60.717650000000006,
+          "median": 486.3691,
+          "p95": 2831.4206699999995,
+          "maximum": 4336.3292,
+          "arithmetic_mean": 800.0310285714286,
+          "geometric_mean": 412.64425581155
+        },
+        "saved_us": {
+          "count": 35,
+          "minimum": 528.2985,
+          "p05": 571.7728999999999,
+          "median": 3108.9556000000002,
+          "p95": 6882.746519999997,
+          "maximum": 7894.3306,
+          "arithmetic_mean": 3284.813217142857,
+          "geometric_mean": 2459.8479737253374
+        },
+        "win_tie_loss_1pct": {
+          "wins": 35,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "8192": {
+        "rows": 35,
+        "speedup": {
+          "count": 35,
+          "minimum": 2.028498080276316,
+          "p05": 2.1373686351310908,
+          "median": 8.492032760860152,
+          "p95": 12.614581833393407,
+          "maximum": 13.311215589672356,
+          "arithmetic_mean": 7.8865472362070586,
+          "geometric_mean": 6.894999305183479
+        },
+        "baseline_us": {
+          "count": 35,
+          "minimum": 159.74,
+          "p05": 167.25095,
+          "median": 6888.8534,
+          "p95": 17157.7879,
+          "maximum": 17965.2091,
+          "arithmetic_mean": 6912.250028571429,
+          "geometric_mean": 3787.0569786151455
+        },
+        "candidate_us": {
+          "count": 35,
+          "minimum": 73.5155,
+          "p05": 82.14920000000001,
+          "median": 721.7013,
+          "p95": 3358.0141299999977,
+          "maximum": 4289.5056,
+          "arithmetic_mean": 1004.6110771428572,
+          "geometric_mean": 549.2468977869415
+        },
+        "saved_us": {
+          "count": 35,
+          "minimum": 82.5954,
+          "p05": 86.20992000000001,
+          "median": 5851.8028,
+          "p95": 13624.816949999995,
+          "maximum": 15558.437899999999,
+          "arithmetic_mean": 5907.638951428571,
+          "geometric_mean": 3080.2655069258344
+        },
+        "win_tie_loss_1pct": {
+          "wins": 35,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "12288": {
+        "rows": 35,
+        "speedup": {
+          "count": 35,
+          "minimum": 3.8775119194050127,
+          "p05": 4.986225837144521,
+          "median": 9.404182897353586,
+          "p95": 12.730626770703234,
+          "maximum": 13.54176085708625,
+          "arithmetic_mean": 9.2172990633533,
+          "geometric_mean": 8.81371631356782
+        },
+        "baseline_us": {
+          "count": 35,
+          "minimum": 925.0771,
+          "p05": 1395.45629,
+          "median": 10076.1182,
+          "p95": 26498.775499999996,
+          "maximum": 30022.7768,
+          "arithmetic_mean": 11023.004285714285,
+          "geometric_mean": 7515.153481467437
+        },
+        "candidate_us": {
+          "count": 35,
+          "minimum": 107.371,
+          "p05": 121.38463,
+          "median": 1027.8342,
+          "p95": 4951.593689999997,
+          "maximum": 7742.7942,
+          "arithmetic_mean": 1564.6284257142856,
+          "geometric_mean": 852.6656876734985
+        },
+        "saved_us": {
+          "count": 35,
+          "minimum": 817.7061,
+          "p05": 1271.9693,
+          "median": 9048.284000000001,
+          "p95": 20971.425209999994,
+          "maximum": 24972.503999999997,
+          "arithmetic_mean": 9458.37586,
+          "geometric_mean": 6606.78386539483
+        },
+        "win_tie_loss_1pct": {
+          "wins": 35,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "16384": {
+        "rows": 35,
+        "speedup": {
+          "count": 35,
+          "minimum": 1.8828082888401327,
+          "p05": 1.9924564839106416,
+          "median": 9.59866978804791,
+          "p95": 12.220594798373298,
+          "maximum": 13.828567413756764,
+          "arithmetic_mean": 8.235069129817546,
+          "geometric_mean": 7.213781680764409
+        },
+        "baseline_us": {
+          "count": 35,
+          "minimum": 317.7951,
+          "p05": 340.12509,
+          "median": 13944.4811,
+          "p95": 37138.03615,
+          "maximum": 39054.4849,
+          "arithmetic_mean": 15102.094314285714,
+          "geometric_mean": 8250.386588368583
+        },
+        "candidate_us": {
+          "count": 35,
+          "minimum": 138.4867,
+          "p05": 161.55440000000002,
+          "median": 1378.6367,
+          "p95": 7094.607979999995,
+          "maximum": 10151.8115,
+          "arithmetic_mean": 2086.705214285714,
+          "geometric_mean": 1143.6978485734173
+        },
+        "saved_us": {
+          "count": 35,
+          "minimum": 154.7008,
+          "p05": 177.99167,
+          "median": 11839.268699999999,
+          "p95": 29471.5679,
+          "maximum": 34050.129199999996,
+          "arithmetic_mean": 13015.3891,
+          "geometric_mean": 6731.265906188211
+        },
+        "win_tie_loss_1pct": {
+          "wins": 35,
+          "ties": 0,
+          "losses": 0
+        }
+      }
+    },
+    "k": {
+      "1024": {
+        "rows": 55,
+        "speedup": {
+          "count": 55,
+          "minimum": 1.8828082888401327,
+          "p05": 2.0233325325079234,
+          "median": 16.85528240442553,
+          "p95": 47.98913850320363,
+          "maximum": 53.95738484794594,
+          "arithmetic_mean": 17.59253587077465,
+          "geometric_mean": 11.124663468738639
+        },
+        "baseline_us": {
+          "count": 55,
+          "minimum": 94.2826,
+          "p05": 96.28713,
+          "median": 512.2638,
+          "p95": 1388.1672099999998,
+          "maximum": 1599.0427,
+          "arithmetic_mean": 523.7821090909091,
+          "geometric_mean": 435.7979047946
+        },
+        "candidate_us": {
+          "count": 55,
+          "minimum": 8.9968,
+          "p05": 10.04758,
+          "median": 33.2254,
+          "p95": 159.50119999999998,
+          "maximum": 183.3489,
+          "arithmetic_mean": 55.7843,
+          "geometric_mean": 39.1740303892548
+        },
+        "saved_us": {
+          "count": 55,
+          "minimum": 49.7982,
+          "p05": 55.17368999999999,
+          "median": 490.3563,
+          "p95": 1253.7972999999997,
+          "maximum": 1465.8273,
+          "arithmetic_mean": 467.9978090909091,
+          "geometric_mean": 352.76889057389604
+        },
+        "win_tie_loss_1pct": {
+          "wins": 55,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "2048": {
+        "rows": 55,
+        "speedup": {
+          "count": 55,
+          "minimum": 8.492032760860152,
+          "p05": 9.269831992069333,
+          "median": 17.106343167422,
+          "p95": 64.2064058301382,
+          "maximum": 77.02242716909437,
+          "arithmetic_mean": 22.79591991369205,
+          "geometric_mean": 18.7173262303496
+        },
+        "baseline_us": {
+          "count": 55,
+          "minimum": 972.9473,
+          "p05": 979.7294400000001,
+          "median": 1045.9036,
+          "p95": 4151.97197,
+          "maximum": 4467.8594,
+          "arithmetic_mean": 1561.6722854545455,
+          "geometric_mean": 1362.3536571343625
+        },
+        "candidate_us": {
+          "count": 55,
+          "minimum": 12.632,
+          "p05": 15.2756,
+          "median": 61.0326,
+          "p95": 331.4065399999999,
+          "maximum": 402.4227,
+          "arithmetic_mean": 109.52349272727272,
+          "geometric_mean": 72.78569814770586
+        },
+        "saved_us": {
+          "count": 55,
+          "minimum": 959.6985,
+          "p05": 961.9266200000001,
+          "median": 999.3700000000001,
+          "p95": 3785.8653099999997,
+          "maximum": 4144.7703,
+          "arithmetic_mean": 1452.1487927272728,
+          "geometric_mean": 1277.3512301087908
+        },
+        "win_tie_loss_1pct": {
+          "wins": 55,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "4096": {
+        "rows": 55,
+        "speedup": {
+          "count": 55,
+          "minimum": 1.534029952365576,
+          "p05": 1.8248732308815083,
+          "median": 9.256297886004726,
+          "p95": 38.64057413451912,
+          "maximum": 46.5571679693926,
+          "arithmetic_mean": 11.698074105962291,
+          "geometric_mean": 7.806917939086082
+        },
+        "baseline_us": {
+          "count": 55,
+          "minimum": 93.5221,
+          "p05": 94.27743000000001,
+          "median": 2014.39,
+          "p95": 9246.59691,
+          "maximum": 9665.0395,
+          "arithmetic_mean": 2630.6531345454546,
+          "geometric_mean": 1187.775551011037
+        },
+        "candidate_us": {
+          "count": 55,
+          "minimum": 22.7257,
+          "p05": 27.76366,
+          "median": 133.2791,
+          "p95": 811.9914199999997,
+          "maximum": 1071.0034,
+          "arithmetic_mean": 258.99321636363635,
+          "geometric_mean": 152.14397797936684
+        },
+        "saved_us": {
+          "count": 55,
+          "minimum": 42.6691,
+          "p05": 53.04656,
+          "median": 1913.9646,
+          "p95": 8217.0069,
+          "maximum": 8775.842,
+          "arithmetic_mean": 2371.6599181818183,
+          "geometric_mean": 933.6637502364747
+        },
+        "win_tie_loss_1pct": {
+          "wins": 55,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "6144": {
+        "rows": 55,
+        "speedup": {
+          "count": 55,
+          "minimum": 6.556157777090594,
+          "p05": 7.6363833627219515,
+          "median": 15.845028428284845,
+          "p95": 71.51599358840322,
+          "maximum": 89.43834506460865,
+          "arithmetic_mean": 23.346928370743257,
+          "geometric_mean": 17.902058160204813
+        },
+        "baseline_us": {
+          "count": 55,
+          "minimum": 2925.0453,
+          "p05": 2950.6873,
+          "median": 3245.523,
+          "p95": 13419.122629999998,
+          "maximum": 15402.3279,
+          "arithmetic_mean": 4990.575312727273,
+          "geometric_mean": 4215.993807119181
+        },
+        "candidate_us": {
+          "count": 55,
+          "minimum": 32.7046,
+          "p05": 41.261,
+          "median": 192.414,
+          "p95": 1361.88122,
+          "maximum": 1604.6315,
+          "arithmetic_mean": 411.6627327272727,
+          "geometric_mean": 235.50330187682428
+        },
+        "saved_us": {
+          "count": 55,
+          "minimum": 2830.3426,
+          "p05": 2855.88322,
+          "median": 2959.3677,
+          "p95": 12010.622399999998,
+          "maximum": 13797.6964,
+          "arithmetic_mean": 4578.91258,
+          "geometric_mean": 3923.3308697320635
+        },
+        "win_tie_loss_1pct": {
+          "wins": 55,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "8192": {
+        "rows": 55,
+        "speedup": {
+          "count": 55,
+          "minimum": 3.6351961805723345,
+          "p05": 5.216287046776586,
+          "median": 12.621312128767311,
+          "p95": 72.2476153828634,
+          "maximum": 91.13198610077876,
+          "arithmetic_mean": 21.395854045163542,
+          "geometric_mean": 15.518826932499081
+        },
+        "baseline_us": {
+          "count": 55,
+          "minimum": 3871.0316,
+          "p05": 3888.61683,
+          "median": 4300.9733,
+          "p95": 15635.708459999989,
+          "maximum": 19379.9246,
+          "arithmetic_mean": 6451.048107272727,
+          "geometric_mean": 5509.901834600317
+        },
+        "candidate_us": {
+          "count": 55,
+          "minimum": 42.4772,
+          "p05": 53.88806,
+          "median": 316.9003,
+          "p95": 1896.1655299999993,
+          "maximum": 2782.9262,
+          "arithmetic_mean": 631.2822290909091,
+          "geometric_mean": 355.046284011431
+        },
+        "saved_us": {
+          "count": 55,
+          "minimum": 3408.3298000000004,
+          "p05": 3615.06633,
+          "median": 3882.0998,
+          "p95": 14231.194629999989,
+          "maximum": 17293.2512,
+          "arithmetic_mean": 5819.765878181818,
+          "geometric_mean": 5038.497965198192
+        },
+        "win_tie_loss_1pct": {
+          "wins": 55,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "12288": {
+        "rows": 55,
+        "speedup": {
+          "count": 55,
+          "minimum": 1.388147424753379,
+          "p05": 2.458364788023589,
+          "median": 10.65719039293654,
+          "p95": 48.07563189061326,
+          "maximum": 91.00203510031726,
+          "arithmetic_mean": 17.196132566697102,
+          "geometric_mean": 11.249284753898168
+        },
+        "baseline_us": {
+          "count": 55,
+          "minimum": 1573.9923,
+          "p05": 1888.62446,
+          "median": 6321.8657,
+          "p95": 27114.35949,
+          "maximum": 29676.0412,
+          "arithmetic_mean": 9433.653290909091,
+          "geometric_mean": 7461.801632062423
+        },
+        "candidate_us": {
+          "count": 55,
+          "minimum": 62.9453,
+          "p05": 122.09989,
+          "median": 592.8752,
+          "p95": 3805.272469999998,
+          "maximum": 4869.2743,
+          "arithmetic_mean": 1162.2975363636365,
+          "geometric_mean": 663.3134279472043
+        },
+        "saved_us": {
+          "count": 55,
+          "minimum": 464.82669999999985,
+          "p05": 943.2756200000001,
+          "median": 5774.331,
+          "p95": 23058.665039999996,
+          "maximum": 25043.660799999998,
+          "arithmetic_mean": 8271.355754545455,
+          "geometric_mean": 6284.968880707118
+        },
+        "win_tie_loss_1pct": {
+          "wins": 55,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "16384": {
+        "rows": 55,
+        "speedup": {
+          "count": 55,
+          "minimum": 2.080839503605953,
+          "p05": 3.539300273927847,
+          "median": 9.275239190324324,
+          "p95": 49.04752514618918,
+          "maximum": 88.35984319479043,
+          "arithmetic_mean": 16.035894322473432,
+          "geometric_mean": 10.529219297702427
+        },
+        "baseline_us": {
+          "count": 55,
+          "minimum": 7636.5613,
+          "p05": 7685.02969,
+          "median": 8570.7737,
+          "p95": 35264.82588999999,
+          "maximum": 39054.4849,
+          "arithmetic_mean": 12931.905687272727,
+          "geometric_mean": 11050.939923976635
+        },
+        "candidate_us": {
+          "count": 55,
+          "minimum": 86.4257,
+          "p05": 159.33755,
+          "median": 1042.4769,
+          "p95": 6976.960669999997,
+          "maximum": 10151.8115,
+          "arithmetic_mean": 1938.1162672727273,
+          "geometric_mean": 1049.5497920143089
+        },
+        "saved_us": {
+          "count": 55,
+          "minimum": 4686.875899999999,
+          "p05": 6253.967969999999,
+          "median": 7693.3759,
+          "p95": 27139.569119999996,
+          "maximum": 34050.129199999996,
+          "arithmetic_mean": 10993.78942,
+          "geometric_mean": 9541.043171807467
+        },
+        "win_tie_loss_1pct": {
+          "wins": 55,
+          "ties": 0,
+          "losses": 0
+        }
+      }
+    },
+    "n_k": {
+      "N512_K1024": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 44.33600095666492,
+          "p05": 45.00535696115493,
+          "median": 48.70397272607715,
+          "p95": 53.19061314917492,
+          "maximum": 53.95738484794594,
+          "arithmetic_mean": 48.96073317277877,
+          "geometric_mean": 48.860172779573546
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 481.4339,
+          "p05": 481.54334,
+          "median": 482.1382,
+          "p95": 484.83924,
+          "maximum": 485.4438,
+          "arithmetic_mean": 482.6836,
+          "geometric_mean": 482.68152516929285
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 8.9968,
+          "p05": 9.12124,
+          "median": 9.8849,
+          "p95": 10.72034,
+          "maximum": 10.8711,
+          "arithmetic_mean": 9.89782,
+          "geometric_mean": 9.878833776271103
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 471.11,
+          "p05": 471.19780000000003,
+          "median": 472.3037,
+          "p95": 475.66143999999997,
+          "maximum": 476.447,
+          "arithmetic_mean": 472.78578,
+          "geometric_mean": 472.7819756349309
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N512_K2048": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 55.66579391268296,
+          "p05": 57.09427629647438,
+          "median": 67.46887249330054,
+          "p95": 75.89049211545503,
+          "maximum": 77.02242716909437,
+          "arithmetic_mean": 66.86561026152313,
+          "geometric_mean": 66.45985774435734
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 972.9473,
+          "p05": 973.7619000000001,
+          "median": 979.3849,
+          "p95": 980.06598,
+          "maximum": 980.1132,
+          "arithmetic_mean": 977.86856,
+          "geometric_mean": 977.8648400114718
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 12.632,
+          "p05": 12.843779999999999,
+          "median": 14.5161,
+          "p95": 17.2059,
+          "maximum": 17.6071,
+          "arithmetic_mean": 14.80944,
+          "geometric_mean": 14.713616206837221
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 960.3153000000001,
+          "p05": 960.7534600000001,
+          "median": 963.3294000000001,
+          "p95": 964.75024,
+          "maximum": 964.8688,
+          "arithmetic_mean": 963.05912,
+          "geometric_mean": 963.0578041668484
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N512_K4096": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 3.012282474386037,
+          "p05": 3.075425564703696,
+          "median": 3.521122038444345,
+          "p95": 4.083255392024655,
+          "maximum": 4.115257175796565,
+          "arithmetic_mean": 3.586381574307659,
+          "geometric_mean": 3.563412586431
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 93.5221,
+          "p05": 93.5401,
+          "median": 93.7091,
+          "p95": 95.23796,
+          "maximum": 95.4172,
+          "arithmetic_mean": 94.1563,
+          "geometric_mean": 94.15352760011871
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 22.7257,
+          "p05": 23.005399999999998,
+          "median": 26.844,
+          "p95": 30.493,
+          "maximum": 31.0768,
+          "arithmetic_mean": 26.5857,
+          "geometric_mean": 26.422291922816573
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 62.5353,
+          "p05": 63.1385,
+          "median": 67.67699999999999,
+          "p95": 71.19367999999999,
+          "maximum": 71.29299999999999,
+          "arithmetic_mean": 67.5706,
+          "geometric_mean": 67.49026633813058
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N512_K6144": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 65.2161220043573,
+          "p05": 66.21102436881233,
+          "median": 74.60849969920174,
+          "p95": 87.43201846424293,
+          "maximum": 89.43834506460865,
+          "arithmetic_mean": 75.77206253151603,
+          "geometric_mean": 75.32873632206876
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 2925.0453,
+          "p05": 2929.48876,
+          "median": 2948.5187,
+          "p95": 2952.43798,
+          "maximum": 2952.6433,
+          "arithmetic_mean": 2945.01732,
+          "geometric_mean": 2944.9996792366123
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 32.7046,
+          "p05": 33.60044,
+          "median": 39.5614,
+          "p95": 44.567080000000004,
+          "maximum": 45.2115,
+          "arithmetic_mean": 39.33014,
+          "geometric_mean": 39.09530178025604
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 2892.3407,
+          "p05": 2894.534,
+          "median": 2905.2732,
+          "p95": 2914.7786600000004,
+          "maximum": 2915.4595000000004,
+          "arithmetic_mean": 2905.6871800000004,
+          "geometric_mean": 2905.67615704754
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N512_K8192": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 32.058825468673504,
+          "p05": 39.76442973188466,
+          "median": 76.1227421118431,
+          "p95": 89.66698078883556,
+          "maximum": 91.13198610077876,
+          "arithmetic_mean": 70.74147200141749,
+          "geometric_mean": 66.65417335568307
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 3871.0316,
+          "p05": 3873.76748,
+          "median": 3885.9611,
+          "p95": 3890.09684,
+          "maximum": 3890.1823,
+          "arithmetic_mean": 3884.3282,
+          "geometric_mean": 3884.3219267175773
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 42.4772,
+          "p05": 43.25536,
+          "median": 51.0322,
+          "p95": 108.08783999999999,
+          "maximum": 121.3318,
+          "arithmetic_mean": 63.26424,
+          "geometric_mean": 58.275749756731365
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 3768.4232,
+          "p05": 3780.4494400000003,
+          "median": 3833.6787999999997,
+          "p95": 3838.68854,
+          "maximum": 3839.5931,
+          "arithmetic_mean": 3821.06396,
+          "geometric_mean": 3820.971067981664
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N512_K12288": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 32.4325118449422,
+          "p05": 33.31222211852413,
+          "median": 50.0434072708866,
+          "p95": 88.51532340621995,
+          "maximum": 91.00203510031726,
+          "arithmetic_mean": 57.77549881176573,
+          "geometric_mean": 53.231441875972585
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 5728.1504,
+          "p05": 5737.57278,
+          "median": 5783.5416,
+          "p95": 5789.370800000001,
+          "maximum": 5789.6332,
+          "arithmetic_mean": 5772.98174,
+          "geometric_mean": 5772.935862471076
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 62.9453,
+          "p05": 65.05746,
+          "median": 115.5705,
+          "p95": 174.21710000000002,
+          "maximum": 178.4728,
+          "arithmetic_mean": 117.5378,
+          "geometric_mean": 108.4497368288805
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 5609.848400000001,
+          "p05": 5614.366500000001,
+          "median": 5665.2051,
+          "p95": 5694.999180000001,
+          "maximum": 5701.756200000001,
+          "arithmetic_mean": 5655.44394,
+          "geometric_mean": 5655.355425564167
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N512_K16384": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 28.552722220055024,
+          "p05": 30.38918329519753,
+          "median": 51.41777010478982,
+          "p95": 87.0536146567477,
+          "maximum": 88.35984319479043,
+          "arithmetic_mean": 57.57881272399592,
+          "geometric_mean": 52.5452187320234
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 7636.5613,
+          "p05": 7646.04392,
+          "median": 7684.2214,
+          "p95": 7685.3785800000005,
+          "maximum": 7685.3792,
+          "arithmetic_mean": 7675.1024800000005,
+          "geometric_mean": 7675.078205139458
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 86.4257,
+          "p05": 87.92462,
+          "median": 149.442,
+          "p95": 256.05886,
+          "maximum": 269.1645,
+          "arithmetic_mean": 160.51776,
+          "geometric_mean": 146.06615768947074
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 7416.2147,
+          "p05": 7429.08878,
+          "median": 7534.5324,
+          "p95": 7583.191760000001,
+          "maximum": 7591.455800000001,
+          "arithmetic_mean": 7514.584720000001,
+          "geometric_mean": 7514.3392321874135
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N1024_K1024": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 29.290237826130692,
+          "p05": 29.699898403486564,
+          "median": 33.298955718715185,
+          "p95": 38.38411141668474,
+          "maximum": 39.04652870546142,
+          "arithmetic_mean": 33.74174104495907,
+          "geometric_mean": 33.572241924314284
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 494.7505,
+          "p05": 494.79496,
+          "median": 496.1611,
+          "p95": 499.11688,
+          "maximum": 499.8229,
+          "arithmetic_mean": 496.40002,
+          "geometric_mean": 496.39669628969665
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 12.8007,
+          "p05": 13.0096,
+          "median": 14.9002,
+          "p95": 16.686420000000002,
+          "maximum": 16.8989,
+          "arithmetic_mean": 14.856300000000001,
+          "geometric_mean": 14.78592634381642
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 478.0739,
+          "p05": 478.55037999999996,
+          "median": 480.9053,
+          "p95": 485.86994,
+          "maximum": 487.0222,
+          "arithmetic_mean": 481.54372,
+          "geometric_mean": 481.53467458213083
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N1024_K2048": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 33.70299531806515,
+          "p05": 34.50013651859395,
+          "median": 39.2210322132657,
+          "p95": 44.81937050166168,
+          "maximum": 45.374426301369866,
+          "arithmetic_mean": 39.717260491247764,
+          "geometric_mean": 39.51137550640693
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 1022.9095,
+          "p05": 1025.34842,
+          "median": 1039.2946,
+          "p95": 1050.7543799999999,
+          "maximum": 1052.118,
+          "arithmetic_mean": 1038.94522,
+          "geometric_mean": 1038.8983445485956
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 22.8125,
+          "p05": 23.18962,
+          "median": 26.4984,
+          "p95": 29.827579999999998,
+          "maximum": 30.3507,
+          "arithmetic_mean": 26.41896,
+          "geometric_mean": 26.293651669508037
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 992.5588,
+          "p05": 996.50536,
+          "median": 1012.7962,
+          "p95": 1025.44888,
+          "maximum": 1027.4198999999999,
+          "arithmetic_mean": 1012.52626,
+          "geometric_mean": 1012.4621530925438
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N1024_K4096": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 35.25161735119399,
+          "p05": 35.803971662222146,
+          "median": 40.10400633361599,
+          "p95": 46.00074267486896,
+          "maximum": 46.5571679693926,
+          "arithmetic_mean": 40.74024441146235,
+          "geometric_mean": 40.541825823999304
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 1981.0913,
+          "p05": 1984.03784,
+          "median": 1997.3565,
+          "p95": 1999.19076,
+          "maximum": 1999.2285,
+          "arithmetic_mean": 1994.50802,
+          "geometric_mean": 1994.4963173638926
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 42.5518,
+          "p05": 43.17468,
+          "median": 49.7662,
+          "p95": 55.87918,
+          "maximum": 56.7131,
+          "arithmetic_mean": 49.44816,
+          "geometric_mean": 49.196016134606886
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 1938.5395,
+          "p05": 1939.3346800000002,
+          "median": 1944.813,
+          "p95": 1951.9104399999999,
+          "maximum": 1953.3736,
+          "arithmetic_mean": 1945.05986,
+          "geometric_mean": 1945.0537384132595
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N1024_K6144": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 34.35874213547118,
+          "p05": 34.835783528596764,
+          "median": 38.543989109539375,
+          "p95": 46.38837527482249,
+          "maximum": 47.831057849530474,
+          "arithmetic_mean": 39.619076634326134,
+          "geometric_mean": 39.36596431109561
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 2960.3407,
+          "p05": 2964.56426,
+          "median": 2981.7384,
+          "p95": 2986.25258,
+          "maximum": 2987.1834,
+          "arithmetic_mean": 2978.65006,
+          "geometric_mean": 2978.6352297958506
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 61.8916,
+          "p05": 64.19915999999999,
+          "median": 77.3521,
+          "p95": 85.78262000000001,
+          "maximum": 86.941,
+          "arithmetic_mean": 76.15264,
+          "geometric_mean": 75.66524234632558
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 2898.4491000000003,
+          "p05": 2898.80776,
+          "median": 2900.5893,
+          "p95": 2908.1012,
+          "maximum": 2909.0999,
+          "arithmetic_mean": 2902.49742,
+          "geometric_mean": 2902.4949652520727
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N1024_K8192": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 20.145884411889362,
+          "p05": 23.64882022720033,
+          "median": 39.9618231743454,
+          "p95": 45.659301225934264,
+          "maximum": 46.23584033849965,
+          "arithmetic_mean": 37.47145123777027,
+          "geometric_mean": 36.03657943525401
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 3942.5486,
+          "p05": 3947.9060600000003,
+          "median": 3971.6018,
+          "p95": 3973.39354,
+          "maximum": 3973.679,
+          "arithmetic_mean": 3965.8834,
+          "geometric_mean": 3965.865940030787
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 85.2704,
+          "p05": 86.52796,
+          "median": 99.3849,
+          "p95": 178.89118,
+          "maximum": 197.2452,
+          "arithmetic_mean": 115.78676,
+          "geometric_mean": 110.051120338881
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 3776.4338000000002,
+          "p05": 3792.6026800000004,
+          "median": 3866.7765999999997,
+          "p95": 3876.66554,
+          "maximum": 3877.7777,
+          "arithmetic_mean": 3850.09664,
+          "geometric_mean": 3849.9128725443684
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N1024_K12288": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 19.193337172412264,
+          "p05": 19.469113364033277,
+          "median": 25.33950720150344,
+          "p95": 46.64049539516078,
+          "maximum": 47.23229958478184,
+          "arithmetic_mean": 31.32212814517828,
+          "geometric_mean": 29.115356394677438
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 5899.2292,
+          "p05": 5909.24986,
+          "median": 5949.5472,
+          "p95": 5974.57954,
+          "maximum": 5975.8844,
+          "arithmetic_mean": 5948.67068,
+          "geometric_mean": 5948.609747481694
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 124.8982,
+          "p05": 126.79406,
+          "median": 235.8327,
+          "p95": 306.65027999999995,
+          "maximum": 311.0121,
+          "arithmetic_mean": 219.0647,
+          "geometric_mean": 204.31176135522634
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 5658.348,
+          "p05": 5658.74724,
+          "median": 5740.0517,
+          "p95": 5806.8302,
+          "maximum": 5814.955000000001,
+          "arithmetic_mean": 5729.60598,
+          "geometric_mean": 5729.269696628026
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N1024_K16384": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 14.00194654347876,
+          "p05": 14.358989432798062,
+          "median": 22.867366626634293,
+          "p95": 47.25414981745487,
+          "maximum": 48.031705878217494,
+          "arithmetic_mean": 28.966421122562043,
+          "geometric_mean": 25.469564199364786
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 7856.9544,
+          "p05": 7868.2033599999995,
+          "median": 7913.9982,
+          "p95": 7917.8472600000005,
+          "maximum": 7918.0253,
+          "arithmetic_mean": 7903.86244,
+          "geometric_mean": 7903.827328444327
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 163.5785,
+          "p05": 166.73648,
+          "median": 346.2198,
+          "p95": 552.41414,
+          "maximum": 565.207,
+          "arithmetic_mean": 351.12328,
+          "geometric_mean": 310.3244039268427
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 7348.7912,
+          "p05": 7361.42426,
+          "median": 7570.915300000001,
+          "p95": 7729.6007,
+          "maximum": 7738.6569,
+          "arithmetic_mean": 7552.73916,
+          "geometric_mean": 7551.19943282402
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N1536_K1024": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 22.298373969882647,
+          "p05": 22.55407190404911,
+          "median": 24.92028157092055,
+          "p95": 27.74126994651612,
+          "maximum": 27.99605733341666,
+          "arithmetic_mean": 25.102739382769755,
+          "geometric_mean": 25.018196106936557
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 492.795,
+          "p05": 496.00292,
+          "median": 512.2638,
+          "p95": 522.08282,
+          "maximum": 523.3027,
+          "arithmetic_mean": 510.87988,
+          "geometric_mean": 510.775633906576
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 17.6023,
+          "p05": 17.89018,
+          "median": 20.5561,
+          "p95": 23.16194,
+          "maximum": 23.4682,
+          "arithmetic_mean": 20.52104,
+          "geometric_mean": 20.416165566987374
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 475.1927,
+          "p05": 478.11274000000003,
+          "median": 491.70769999999993,
+          "p95": 498.92087999999995,
+          "maximum": 499.83449999999993,
+          "arithmetic_mean": 490.35884,
+          "geometric_mean": 490.2875552546113
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N1536_K2048": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 23.854184969343496,
+          "p05": 24.300393089458534,
+          "median": 27.460062452036308,
+          "p95": 30.844035235668493,
+          "maximum": 31.18035634295953,
+          "arithmetic_mean": 27.615716028152473,
+          "geometric_mean": 27.49597218628743
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 1023.2364,
+          "p05": 1026.0337,
+          "median": 1037.6883,
+          "p95": 1043.14778,
+          "maximum": 1044.4733,
+          "arithmetic_mean": 1036.09332,
+          "geometric_mean": 1036.0698269986874
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 32.8167,
+          "p05": 33.289899999999996,
+          "median": 37.789,
+          "p95": 42.7936,
+          "maximum": 43.4818,
+          "arithmetic_mean": 37.8622,
+          "geometric_mean": 37.68078538846455
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 990.4197,
+          "p05": 991.08398,
+          "median": 999.8993,
+          "p95": 1004.0786000000002,
+          "maximum": 1004.4325000000001,
+          "arithmetic_mean": 998.23112,
+          "geometric_mean": 998.2168727650495
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N1536_K4096": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 1.534029952365576,
+          "p05": 1.5468113041558853,
+          "median": 1.648856292384876,
+          "p95": 2.0703452726749054,
+          "maximum": 2.104842718432302,
+          "arithmetic_mean": 1.7636042328290387,
+          "geometric_mean": 1.7505582997603844
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 114.3279,
+          "p05": 114.34338,
+          "median": 116.1072,
+          "p95": 122.46158,
+          "maximum": 122.5693,
+          "arithmetic_mean": 117.88808,
+          "geometric_mean": 117.83157050623939
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 54.3166,
+          "p05": 55.2943,
+          "median": 72.6607,
+          "p95": 78.72202,
+          "maximum": 79.9002,
+          "arithmetic_mean": 68.01838000000001,
+          "geometric_mean": 67.31085192784958
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 42.6691,
+          "p05": 42.82458,
+          "median": 48.0214,
+          "p95": 59.04908,
+          "maximum": 60.0113,
+          "arithmetic_mean": 49.8697,
+          "geometric_mean": 49.423711555230135
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N1536_K6144": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 26.435141085391564,
+          "p05": 26.81113700798822,
+          "median": 30.20357736610555,
+          "p95": 34.988046384782784,
+          "maximum": 35.50684787704479,
+          "arithmetic_mean": 30.674705488530304,
+          "geometric_mean": 30.506134702302212
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 2976.5,
+          "p05": 2981.08314,
+          "median": 2999.4478,
+          "p95": 3001.82222,
+          "maximum": 3002.046,
+          "arithmetic_mean": 2995.66732,
+          "geometric_mean": 2995.6517795188724
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 83.8289,
+          "p05": 85.30552,
+          "median": 99.3077,
+          "p95": 111.96719999999999,
+          "maximum": 113.4632,
+          "arithmetic_mean": 98.759,
+          "geometric_mean": 98.19833973567283
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 2885.9525,
+          "p05": 2887.2962199999997,
+          "median": 2894.9438999999998,
+          "p95": 2908.69522,
+          "maximum": 2910.834,
+          "arithmetic_mean": 2896.90832,
+          "geometric_mean": 2896.8963794432975
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N1536_K8192": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 12.621312128767311,
+          "p05": 15.36991227666278,
+          "median": 31.288102713805884,
+          "p95": 35.1175241979429,
+          "maximum": 35.415078626190635,
+          "arithmetic_mean": 27.923222564392088,
+          "geometric_mean": 26.269242944062608
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 3967.5548,
+          "p05": 3973.66554,
+          "median": 3999.6976,
+          "p95": 3999.9896,
+          "maximum": 3999.9989,
+          "arithmetic_mean": 3993.06244,
+          "geometric_mean": 3993.041946567283
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 112.0301,
+          "p05": 113.2039,
+          "median": 127.8426,
+          "p95": 283.84993999999995,
+          "maximum": 316.9003,
+          "arithmetic_mean": 165.26412000000002,
+          "geometric_mean": 152.00445460381243
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 3682.7973,
+          "p05": 3715.52984,
+          "median": 3855.5247,
+          "p95": 3880.1018,
+          "maximum": 3882.0998,
+          "arithmetic_mean": 3827.79832,
+          "geometric_mean": 3827.0785598101497
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N1536_K12288": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 13.71265493579763,
+          "p05": 13.963567105717242,
+          "median": 16.286998652778756,
+          "p95": 37.018373568519216,
+          "maximum": 37.55039128752938,
+          "arithmetic_mean": 23.481512670796008,
+          "geometric_mean": 21.29533941367095
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 5983.9451,
+          "p05": 5985.20118,
+          "median": 6057.3888,
+          "p95": 6192.75526,
+          "maximum": 6203.7861,
+          "arithmetic_mean": 6076.79548,
+          "geometric_mean": 6076.175459033824
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 161.3136,
+          "p05": 163.35236,
+          "median": 377.5178,
+          "p95": 441.97518,
+          "maximum": 452.4132,
+          "arithmetic_mean": 312.59502,
+          "geometric_mean": 285.3288853960744
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 5590.002399999999,
+          "p05": 5622.2765,
+          "median": 5771.114100000001,
+          "p95": 5879.347699999999,
+          "maximum": 5896.075199999999,
+          "arithmetic_mean": 5764.20046,
+          "geometric_mean": 5763.322223356924
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N1536_K16384": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 9.950108681881302,
+          "p05": 10.381769166731791,
+          "median": 12.216002645242039,
+          "p95": 34.35358432243743,
+          "maximum": 35.60954878383572,
+          "arithmetic_mean": 19.842759538787412,
+          "geometric_mean": 17.272043247568654
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 7965.7253,
+          "p05": 7972.29144,
+          "median": 8010.8524,
+          "p95": 8331.63666,
+          "maximum": 8387.8061,
+          "arithmetic_mean": 8093.97974,
+          "geometric_mean": 8092.531522803953
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 227.6625,
+          "p05": 239.32662,
+          "median": 654.7605,
+          "p95": 775.6550199999999,
+          "maximum": 805.102,
+          "arithmetic_mean": 526.27504,
+          "geometric_mean": 468.533537509704
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 7205.7504,
+          "p05": 7226.17196,
+          "median": 7343.795499999999,
+          "p95": 8057.317679999999,
+          "maximum": 8101.822999999999,
+          "arithmetic_mean": 7567.704699999999,
+          "geometric_mean": 7559.481664250597
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N2048_K1024": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 18.168389514103875,
+          "p05": 18.492276771157,
+          "median": 20.142690720027566,
+          "p95": 23.992689938711237,
+          "maximum": 24.464224416749317,
+          "arithmetic_mean": 20.933936495361838,
+          "geometric_mean": 20.824610708946366
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 537.7333,
+          "p05": 539.57924,
+          "median": 552.0205,
+          "p95": 566.32422,
+          "maximum": 567.3009,
+          "arithmetic_mean": 553.2870399999999,
+          "geometric_mean": 553.185103914107
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 23.189,
+          "p05": 23.54538,
+          "median": 26.6962,
+          "p95": 29.768639999999998,
+          "maximum": 30.1052,
+          "arithmetic_mean": 26.67674,
+          "geometric_mean": 26.564006964915574
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 511.0371,
+          "p05": 512.20124,
+          "median": 527.0495999999999,
+          "p95": 542.08854,
+          "maximum": 544.1119,
+          "arithmetic_mean": 526.6102999999999,
+          "geometric_mean": 526.4778421491214
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N2048_K2048": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 18.560070051291373,
+          "p05": 18.860394459639895,
+          "median": 21.225018081372305,
+          "p95": 24.245653242703067,
+          "maximum": 24.58083651482046,
+          "arithmetic_mean": 21.466507378950325,
+          "geometric_mean": 21.363093250810774
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 1038.867,
+          "p05": 1039.24252,
+          "median": 1041.7506,
+          "p95": 1043.44606,
+          "maximum": 1043.862,
+          "arithmetic_mean": 1041.4013,
+          "geometric_mean": 1041.4000346687856
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 42.3806,
+          "p05": 42.992000000000004,
+          "median": 48.9454,
+          "p95": 55.31076,
+          "maximum": 56.1303,
+          "arithmetic_mean": 48.9853,
+          "geometric_mean": 48.74762387835677
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 985.652,
+          "p05": 986.5059200000001,
+          "median": 991.8294000000001,
+          "p95": 998.5574000000001,
+          "maximum": 999.3700000000001,
+          "arithmetic_mean": 992.416,
+          "geometric_mean": 992.4050155096667
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N2048_K4096": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 1.9003090616657794,
+          "p05": 1.9924331067858438,
+          "median": 2.4027974647659165,
+          "p95": 3.2955115525602525,
+          "maximum": 3.342725288778304,
+          "arithmetic_mean": 2.6226835420328296,
+          "geometric_mean": 2.569234022768302
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 189.8556,
+          "p05": 192.3102,
+          "median": 204.8727,
+          "p95": 327.31682,
+          "maximum": 336.6706,
+          "arithmetic_mean": 244.68584,
+          "geometric_mean": 238.2309843088096
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 79.0144,
+          "p05": 80.33431999999999,
+          "median": 93.3163,
+          "p95": 106.39164,
+          "maximum": 107.8102,
+          "arithmetic_mean": 93.29446,
+          "geometric_mean": 92.72451718980442
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 97.06250000000001,
+          "p05": 99.81824000000002,
+          "median": 116.5146,
+          "p95": 228.07963999999998,
+          "maximum": 235.95319999999998,
+          "arithmetic_mean": 151.39138,
+          "geometric_mean": 142.20079831950534
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N2048_K6144": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 19.464809090750133,
+          "p05": 19.624895384223603,
+          "median": 21.803045920771265,
+          "p95": 25.862420703055843,
+          "maximum": 26.286322515252245,
+          "arithmetic_mean": 22.39724630783227,
+          "geometric_mean": 22.258385542324408
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 2987.5825,
+          "p05": 2990.9946,
+          "median": 3005.6838,
+          "p95": 3007.7972,
+          "maximum": 3007.8392,
+          "arithmetic_mean": 3002.6755399999997,
+          "geometric_mean": 3002.6657945888114
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 113.6554,
+          "p05": 115.79018,
+          "median": 137.955,
+          "p95": 153.21568,
+          "maximum": 154.4163,
+          "arithmetic_mean": 135.75384,
+          "geometric_mean": 134.90043062104547
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 2851.2675,
+          "p05": 2852.8572,
+          "median": 2869.8842,
+          "p95": 2879.03638,
+          "maximum": 2880.3137,
+          "arithmetic_mean": 2866.9217,
+          "geometric_mean": 2866.902795136728
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N2048_K8192": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 10.782200699045198,
+          "p05": 12.688046921291447,
+          "median": 21.95464402513241,
+          "p95": 25.61795028266895,
+          "maximum": 26.386768694433123,
+          "arithmetic_mean": 20.395544372899888,
+          "geometric_mean": 19.555692891944624
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 3975.2142,
+          "p05": 3980.50134,
+          "median": 4005.0935,
+          "p95": 4242.8018600000005,
+          "maximum": 4288.9133,
+          "arithmetic_mean": 4065.8454,
+          "geometric_mean": 4064.2642825280795
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 150.6518,
+          "p05": 157.00660000000002,
+          "median": 190.2575,
+          "p95": 336.86913999999996,
+          "maximum": 371.1348,
+          "arithmetic_mean": 218.85528,
+          "geometric_mean": 207.83023669809396
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 3630.5151,
+          "p05": 3668.94562,
+          "median": 3824.5624,
+          "p95": 4050.6345600000004,
+          "maximum": 4098.6558,
+          "arithmetic_mean": 3846.99012,
+          "geometric_mean": 3844.1153959493186
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N2048_K12288": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 10.54833578921888,
+          "p05": 10.800379522060934,
+          "median": 13.13618762927409,
+          "p95": 26.991905552316208,
+          "maximum": 27.31674863819518,
+          "arithmetic_mean": 17.700471943783526,
+          "geometric_mean": 16.293605305474333
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 5949.566,
+          "p05": 5984.2539799999995,
+          "median": 6225.1894,
+          "p95": 6406.27722,
+          "maximum": 6436.9045,
+          "arithmetic_mean": 6203.68678,
+          "geometric_mean": 6201.545719292572
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 217.7992,
+          "p05": 224.34656,
+          "median": 473.8962,
+          "p95": 580.2740200000001,
+          "maximum": 595.7118,
+          "arithmetic_mean": 411.29322,
+          "geometric_mean": 380.6122465240385
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 5604.483,
+          "p05": 5621.19766,
+          "median": 5731.766799999999,
+          "p95": 6099.35344,
+          "maximum": 6186.3685,
+          "arithmetic_mean": 5792.3935599999995,
+          "geometric_mean": 5788.924025442338
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N2048_K16384": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 7.787694197474704,
+          "p05": 7.862743974571652,
+          "median": 9.035301771713938,
+          "p95": 25.408919817030753,
+          "maximum": 26.251239926811227,
+          "arithmetic_mean": 14.655363671373635,
+          "geometric_mean": 12.7148290387978
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 8428.945,
+          "p05": 8438.29318,
+          "median": 8482.8121,
+          "p95": 8644.864880000001,
+          "maximum": 8678.6612,
+          "arithmetic_mean": 8515.15676,
+          "geometric_mean": 8514.72787698692
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 321.0875,
+          "p05": 335.62502,
+          "median": 938.0634,
+          "p95": 1079.9021799999998,
+          "maximum": 1089.2585,
+          "arithmetic_mean": 756.93228,
+          "geometric_mean": 669.6690809609182
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 7393.553599999999,
+          "p05": 7408.28342,
+          "median": 7537.6225,
+          "p95": 8249.480379999999,
+          "maximum": 8284.8861,
+          "arithmetic_mean": 7758.22448,
+          "geometric_mean": 7749.749053834763
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N2176_K1024": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 18.0384237935727,
+          "p05": 18.164190343758683,
+          "median": 20.266952279738447,
+          "p95": 23.245747092502125,
+          "maximum": 23.493214738708797,
+          "arithmetic_mean": 20.5443447728396,
+          "geometric_mean": 20.440472732708585
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 519.6124,
+          "p05": 522.6533,
+          "median": 549.2263,
+          "p95": 582.9708400000001,
+          "maximum": 590.8567,
+          "arithmetic_mean": 549.18794,
+          "geometric_mean": 548.6827317251797
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 23.3472,
+          "p05": 23.70778,
+          "median": 27.0996,
+          "p95": 30.18568,
+          "maximum": 30.5696,
+          "arithmetic_mean": 26.9633,
+          "geometric_mean": 26.842957053883826
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 496.2652,
+          "p05": 498.24554,
+          "median": 520.8578,
+          "p95": 556.99062,
+          "maximum": 565.7066000000001,
+          "arithmetic_mean": 522.22464,
+          "geometric_mean": 521.6975254503737
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N2176_K2048": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 18.492757864195102,
+          "p05": 18.785695685664084,
+          "median": 21.24733362465204,
+          "p95": 23.946312848135758,
+          "maximum": 24.261265605869422,
+          "arithmetic_mean": 21.329061176691532,
+          "geometric_mean": 21.23334509728646
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 1036.3515,
+          "p05": 1037.44932,
+          "median": 1042.7197,
+          "p95": 1048.82418,
+          "maximum": 1050.2642,
+          "arithmetic_mean": 1042.8480200000001,
+          "geometric_mean": 1042.8386035283977
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 42.7163,
+          "p05": 43.3685,
+          "median": 49.4304,
+          "p95": 55.54886,
+          "maximum": 56.3853,
+          "arithmetic_mean": 49.34248,
+          "geometric_mean": 49.11325082083595
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 986.3344000000001,
+          "p05": 986.9950200000001,
+          "median": 993.6351999999999,
+          "p95": 1000.0844000000001,
+          "maximum": 1000.8338000000001,
+          "arithmetic_mean": 993.50554,
+          "geometric_mean": 993.4921604973097
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N2176_K4096": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 18.596881240265994,
+          "p05": 18.87018502399739,
+          "median": 21.452597869462004,
+          "p95": 24.665382264181925,
+          "maximum": 25.122869934871307,
+          "arithmetic_mean": 21.594236156989332,
+          "geometric_mean": 21.476652944700863
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 1999.3006,
+          "p05": 2002.3184800000001,
+          "median": 2014.894,
+          "p95": 2018.16934,
+          "maximum": 2018.4512,
+          "arithmetic_mean": 2012.81554,
+          "geometric_mean": 2012.8036259445469
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 79.5809,
+          "p05": 81.34296,
+          "median": 94.0232,
+          "p95": 106.84084,
+          "maximum": 108.3187,
+          "arithmetic_mean": 94.24868000000001,
+          "geometric_mean": 93.72054533484385
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 1906.0713,
+          "p05": 1907.64996,
+          "median": 1919.7197,
+          "p95": 1928.65174,
+          "maximum": 1930.06,
+          "arithmetic_mean": 1918.56686,
+          "geometric_mean": 1918.549622267529
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N2176_K6144": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 19.401496125929846,
+          "p05": 19.69110902182796,
+          "median": 21.63962210826309,
+          "p95": 28.54991583665909,
+          "maximum": 29.172179954849785,
+          "arithmetic_mean": 23.424743631671888,
+          "geometric_mean": 23.154098870368138
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 3009.1128,
+          "p05": 3009.2565799999998,
+          "median": 3010.0323,
+          "p95": 3307.99244,
+          "maximum": 3323.6098,
+          "arithmetic_mean": 3119.62192,
+          "geometric_mean": 3116.6591705393153
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 113.9308,
+          "p05": 116.0519,
+          "median": 139.0557,
+          "p95": 152.98102,
+          "maximum": 155.134,
+          "arithmetic_mean": 135.40518,
+          "geometric_mean": 134.60507307964875
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 2854.6977,
+          "p05": 2856.8908,
+          "median": 2870.0571,
+          "p95": 3191.94054,
+          "maximum": 3209.679,
+          "arithmetic_mean": 2984.21674,
+          "geometric_mean": 2980.4776227933744
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N2176_K8192": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 8.416999987773103,
+          "p05": 10.979867823719701,
+          "median": 22.166058231195315,
+          "p95": 25.041050158149194,
+          "maximum": 25.24009256942707,
+          "arithmetic_mean": 20.259874093787854,
+          "geometric_mean": 18.91937716864343
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 4007.4363,
+          "p05": 4013.0262399999997,
+          "median": 4061.5619,
+          "p95": 4183.08188,
+          "maximum": 4211.2064,
+          "arithmetic_mean": 4077.23488,
+          "geometric_mean": 4076.6328799011867
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 159.88,
+          "p05": 160.962,
+          "median": 183.6404,
+          "p95": 425.70388,
+          "maximum": 482.5427,
+          "arithmetic_mean": 237.94034,
+          "geometric_mean": 215.4739473484207
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 3579.0192,
+          "p05": 3631.64462,
+          "median": 3875.506,
+          "p95": 3987.6749200000004,
+          "maximum": 4012.8578,
+          "arithmetic_mean": 3839.29454,
+          "geometric_mean": 3836.5924278591015
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N2176_K12288": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 10.617530812470438,
+          "p05": 10.879180910030232,
+          "median": 12.526869393988024,
+          "p95": 27.295437561967926,
+          "maximum": 27.73587988538474,
+          "arithmetic_mean": 17.66794593208266,
+          "geometric_mean": 16.22189611985882
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 6112.6967,
+          "p05": 6131.3058,
+          "median": 6213.5659,
+          "p95": 6452.65286,
+          "maximum": 6467.2441,
+          "arithmetic_mean": 6278.70736,
+          "geometric_mean": 6277.341924872754
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 220.3895,
+          "p05": 226.9682,
+          "median": 495.3945,
+          "p95": 575.40878,
+          "maximum": 585.2176,
+          "arithmetic_mean": 418.09162,
+          "geometric_mean": 386.9672126175217
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 5628.3483,
+          "p05": 5644.74818,
+          "median": 5858.1144,
+          "p95": 6149.630319999999,
+          "maximum": 6213.9610999999995,
+          "arithmetic_mean": 5860.61574,
+          "geometric_mean": 5857.2135120038465
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N2176_K16384": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 8.383184277252573,
+          "p05": 8.496207939023638,
+          "median": 10.700132799904997,
+          "p95": 23.92199732052941,
+          "maximum": 24.81518950036751,
+          "arithmetic_mean": 14.639207552961997,
+          "geometric_mean": 13.230031484470068
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 8470.7369,
+          "p05": 8490.60708,
+          "median": 8570.7737,
+          "p95": 8614.93842,
+          "maximum": 8624.2134,
+          "arithmetic_mean": 8562.73006,
+          "geometric_mean": 8562.582528754807
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 341.3529,
+          "p05": 357.31242,
+          "median": 801.6572,
+          "p95": 1014.5632,
+          "maximum": 1028.7515,
+          "arithmetic_mean": 710.14442,
+          "geometric_mean": 647.2080235641083
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 7595.4619,
+          "p05": 7598.96226,
+          "median": 7776.1813,
+          "p95": 8145.02664,
+          "maximum": 8148.9373,
+          "arithmetic_mean": 7852.58564,
+          "geometric_mean": 7848.860099437721
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N3072_K1024": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 14.718881118881118,
+          "p05": 14.941898610877894,
+          "median": 16.85528240442553,
+          "p95": 18.676214312412824,
+          "maximum": 19.111416762036754,
+          "arithmetic_mean": 16.690990675625102,
+          "geometric_mean": 16.62868144036094
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 521.1278,
+          "p05": 526.11596,
+          "median": 552.51,
+          "p95": 559.10454,
+          "maximum": 560.0235,
+          "arithmetic_mean": 547.03172,
+          "geometric_mean": 546.8563147394094
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 28.5729,
+          "p05": 29.012620000000002,
+          "median": 33.2254,
+          "p95": 37.04566,
+          "maximum": 37.5375,
+          "arithmetic_mean": 33.03712,
+          "geometric_mean": 32.88633056690148
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 490.3563,
+          "p05": 495.27954,
+          "median": 517.4956999999999,
+          "p95": 525.50856,
+          "maximum": 526.7981,
+          "arithmetic_mean": 513.9946,
+          "geometric_mean": 513.8407313035248
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N3072_K2048": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 14.285597435733964,
+          "p05": 14.647603656875491,
+          "median": 17.106343167422,
+          "p95": 19.473480791194604,
+          "maximum": 19.71960810274063,
+          "arithmetic_mean": 17.13922975846974,
+          "geometric_mean": 17.033932128051237
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 1042.5954,
+          "p05": 1042.8852399999998,
+          "median": 1044.3625,
+          "p95": 1051.6984,
+          "maximum": 1053.1471,
+          "arithmetic_mean": 1046.01064,
+          "geometric_mean": 1046.00404460459
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 52.871,
+          "p05": 53.59394,
+          "median": 61.0326,
+          "p95": 71.97283999999999,
+          "maximum": 73.7209,
+          "arithmetic_mean": 61.81816,
+          "geometric_mean": 61.40708068702733
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 979.4261999999999,
+          "p05": 979.72556,
+          "median": 983.012,
+          "p95": 989.35488,
+          "maximum": 989.7244,
+          "arithmetic_mean": 984.1924799999999,
+          "geometric_mean": 984.184460534502
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N3072_K4096": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 13.498663925865047,
+          "p05": 13.636075531910524,
+          "median": 15.22312500609623,
+          "p95": 17.922135358792854,
+          "maximum": 18.16619508833025,
+          "arithmetic_mean": 15.603920483405446,
+          "geometric_mean": 15.509396993477713
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 2003.15,
+          "p05": 2007.5584800000001,
+          "median": 2026.4318,
+          "p95": 2028.7243,
+          "maximum": 2028.9244,
+          "arithmetic_mean": 2022.3245,
+          "geometric_mean": 2022.3012681582018
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 110.268,
+          "p05": 112.1485,
+          "median": 133.2791,
+          "p95": 148.5933,
+          "maximum": 150.0291,
+          "arithmetic_mean": 131.21936,
+          "geometric_mean": 130.3919984128755
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 1875.1633,
+          "p05": 1876.84698,
+          "median": 1892.882,
+          "p95": 1905.73178,
+          "maximum": 1908.2534,
+          "arithmetic_mean": 1891.1051400000001,
+          "geometric_mean": 1891.0719129030538
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N3072_K6144": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 14.049953695748712,
+          "p05": 14.080417994584042,
+          "median": 15.845028428284845,
+          "p95": 18.13403937582293,
+          "maximum": 18.312700478824787,
+          "arithmetic_mean": 15.96587055131984,
+          "geometric_mean": 15.876042744963298
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 2993.8262,
+          "p05": 3001.43846,
+          "median": 3048.8053,
+          "p95": 3270.92602,
+          "maximum": 3301.6441,
+          "arithmetic_mean": 3104.84336,
+          "geometric_mean": 3102.904072095537
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 163.4836,
+          "p05": 165.59736,
+          "median": 192.414,
+          "p95": 230.79062000000002,
+          "maximum": 232.4729,
+          "arithmetic_mean": 197.29688,
+          "geometric_mean": 195.4456864308922
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 2830.3426,
+          "p05": 2835.55234,
+          "median": 2857.8351,
+          "p95": 3040.1353999999997,
+          "maximum": 3069.1711999999998,
+          "arithmetic_mean": 2907.54648,
+          "geometric_mean": 2906.285264482664
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N3072_K8192": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 7.6415300637710155,
+          "p05": 9.323642053178963,
+          "median": 16.33126646141192,
+          "p95": 18.804442604520503,
+          "maximum": 18.832428847269792,
+          "arithmetic_mean": 15.509962603357367,
+          "geometric_mean": 14.779545857674217
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 4066.3449,
+          "p05": 4097.51186,
+          "median": 4300.9733,
+          "p95": 4331.6668,
+          "maximum": 4338.4558,
+          "arithmetic_mean": 4246.4929,
+          "geometric_mean": 4245.348333389577
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 224.1973,
+          "p05": 225.77706,
+          "median": 248.9914,
+          "p95": 503.90529999999995,
+          "maximum": 562.8419,
+          "arithmetic_mean": 307.25712,
+          "geometric_mean": 287.24484326324546
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 3738.1313999999998,
+          "p05": 3753.9758199999997,
+          "median": 3997.9824,
+          "p95": 4092.35814,
+          "maximum": 4106.3597,
+          "arithmetic_mean": 3939.23578,
+          "geometric_mean": 3936.776560867545
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N3072_K12288": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 7.849451170124042,
+          "p05": 7.891250127106181,
+          "median": 9.008893371739035,
+          "p95": 15.962345637220928,
+          "maximum": 16.291665820431348,
+          "arithmetic_mean": 11.170704244341682,
+          "geometric_mean": 10.63368438617167
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 6321.8657,
+          "p05": 6324.9115,
+          "median": 6440.0884,
+          "p95": 6517.1385,
+          "maximum": 6531.7952,
+          "arithmetic_mean": 6417.87114,
+          "geometric_mean": 6417.39040023705
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 388.9777,
+          "p05": 399.38268,
+          "median": 701.7361,
+          "p95": 825.5417,
+          "maximum": 832.134,
+          "arithmetic_mean": 632.6045799999999,
+          "geometric_mean": 603.4964145242453
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 5620.1296,
+          "p05": 5624.28686,
+          "median": 5699.6612,
+          "p95": 6003.63068,
+          "maximum": 6017.5091,
+          "arithmetic_mean": 5785.26656,
+          "geometric_mean": 5782.934201966308
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N3072_K16384": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 4.318500129976664,
+          "p05": 4.640669840931383,
+          "median": 6.041862453881548,
+          "p95": 14.796562885238364,
+          "maximum": 14.944519168817257,
+          "arithmetic_mean": 9.087793637669705,
+          "geometric_mean": 8.003596500043356
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 8421.2319,
+          "p05": 8432.5429,
+          "median": 8523.3472,
+          "p95": 8536.39302,
+          "maximum": 8538.8753,
+          "arithmetic_mean": 8497.54104,
+          "geometric_mean": 8497.429817181528
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 570.5412,
+          "p05": 575.0023,
+          "median": 1410.7152,
+          "p95": 1867.78254,
+          "maximum": 1977.278,
+          "arithmetic_mean": 1196.23636,
+          "geometric_mean": 1061.7014259946125
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 6561.597299999999,
+          "p05": 6658.87508,
+          "median": 7112.632,
+          "p95": 7930.415200000001,
+          "maximum": 7955.922700000001,
+          "arithmetic_mean": 7301.30468,
+          "geometric_mean": 7282.7187768684225
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N4096_K1024": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 2.056680883569928,
+          "p05": 2.0705483417842663,
+          "median": 2.2670190051167625,
+          "p95": 2.4288009317411485,
+          "maximum": 2.45893380168784,
+          "arithmetic_mean": 2.243384263394107,
+          "geometric_mean": 2.2389504237428355
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 94.2826,
+          "p05": 94.38264,
+          "median": 94.7983,
+          "p95": 112.34496,
+          "maximum": 116.1999,
+          "arithmetic_mean": 99.39776,
+          "geometric_mean": 99.06513114302804
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 38.5463,
+          "p05": 39.1548,
+          "median": 44.5896,
+          "p95": 49.697959999999995,
+          "maximum": 50.3407,
+          "arithmetic_mean": 44.43848,
+          "geometric_mean": 44.24623702807213
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 49.7982,
+          "p05": 49.8803,
+          "median": 52.6938,
+          "p95": 63.934659999999994,
+          "maximum": 65.8592,
+          "arithmetic_mean": 54.95928,
+          "geometric_mean": 54.660975126673975
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N4096_K2048": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 10.768947887883968,
+          "p05": 10.945060553475392,
+          "median": 12.097152831705758,
+          "p95": 13.401557714977667,
+          "maximum": 13.511928068180485,
+          "arithmetic_mean": 12.197523261155537,
+          "geometric_mean": 12.15899852924091
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 1037.3472,
+          "p05": 1041.11292,
+          "median": 1056.4795,
+          "p95": 1070.85888,
+          "maximum": 1071.7993,
+          "arithmetic_mean": 1057.7798,
+          "geometric_mean": 1057.7128365320345
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 76.7727,
+          "p05": 77.72176,
+          "median": 87.3078,
+          "p95": 97.67291999999999,
+          "maximum": 99.0902,
+          "arithmetic_mean": 87.3385,
+          "geometric_mean": 86.99012784551002
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 960.5745,
+          "p05": 962.0609999999999,
+          "median": 968.8679999999999,
+          "p95": 978.8286999999999,
+          "maximum": 979.7955,
+          "arithmetic_mean": 970.4413,
+          "geometric_mean": 970.4192747877656
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N4096_K4096": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 2.8548657274676192,
+          "p05": 2.9386909775102508,
+          "median": 3.417614038582823,
+          "p95": 3.9469325119629683,
+          "maximum": 3.9714833771299345,
+          "arithmetic_mean": 3.473336834431252,
+          "geometric_mean": 3.4493024747425753
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 592.6858,
+          "p05": 595.5369999999999,
+          "median": 607.2549,
+          "p95": 610.63288,
+          "maximum": 610.7143,
+          "arithmetic_mean": 605.5808,
+          "geometric_mean": 605.5441825419756
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 152.9038,
+          "p05": 153.12207999999998,
+          "median": 178.6961,
+          "p95": 208.09887999999998,
+          "maximum": 213.7779,
+          "arithmetic_mean": 176.95116,
+          "geometric_mean": 175.55554694784126
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 396.5293,
+          "p05": 401.53524,
+          "median": 432.0182,
+          "p95": 451.219,
+          "maximum": 454.35110000000003,
+          "arithmetic_mean": 428.62964,
+          "geometric_mean": 428.1905919711543
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N4096_K6144": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 10.629188649903211,
+          "p05": 10.769454623758797,
+          "median": 12.704862503176805,
+          "p95": 14.439897199497455,
+          "maximum": 14.6055136076211,
+          "arithmetic_mean": 12.609502969377026,
+          "geometric_mean": 12.522210300024932
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 3289.388,
+          "p05": 3290.07218,
+          "median": 3293.2458,
+          "p95": 3303.04974,
+          "maximum": 3303.6664,
+          "arithmetic_mean": 3295.93844,
+          "geometric_mean": 3295.934155927475
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 226.1931,
+          "p05": 228.75451999999999,
+          "median": 258.9078,
+          "p95": 306.5471,
+          "maximum": 310.5207,
+          "arithmetic_mean": 265.0549,
+          "geometric_mean": 263.2070598527573
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 2990.0624,
+          "p05": 2992.5685399999998,
+          "median": 3030.4802,
+          "p95": 3072.74038,
+          "maximum": 3077.4733,
+          "arithmetic_mean": 3030.88354,
+          "geometric_mean": 3030.713345217769
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N4096_K8192": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 5.603043558638297,
+          "p05": 6.677698999464191,
+          "median": 11.630112294602009,
+          "p95": 13.498890936523724,
+          "maximum": 13.74573691246907,
+          "arithmetic_mean": 10.893344112243897,
+          "geometric_mean": 10.422897568182083
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 4326.1726,
+          "p05": 4327.84504,
+          "median": 4337.8365,
+          "p95": 4346.53676,
+          "maximum": 4348.1326,
+          "arithmetic_mean": 4337.3659800000005,
+          "geometric_mean": 4337.3600491420775
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 316.3259,
+          "p05": 322.21582,
+          "median": 372.9832,
+          "p95": 698.6648599999999,
+          "maximum": 774.6064,
+          "arithmetic_mean": 440.91794,
+          "geometric_mean": 416.13764510002557
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 3565.547,
+          "p05": 3640.3648200000002,
+          "median": 3964.8533,
+          "p95": 4021.52478,
+          "maximum": 4031.8067,
+          "arithmetic_mean": 3896.44804,
+          "geometric_mean": 3892.665625734203
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N4096_K12288": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 1.388147424753379,
+          "p05": 1.3943335035021183,
+          "median": 1.6186475359453187,
+          "p95": 3.149458214521619,
+          "maximum": 3.232261865566312,
+          "arithmetic_mean": 2.0952756510209865,
+          "geometric_mean": 1.9616242994853057
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 1573.9923,
+          "p05": 1575.3017399999999,
+          "median": 1823.9831,
+          "p95": 1984.34574,
+          "maximum": 2001.3502,
+          "arithmetic_mean": 1779.2386,
+          "geometric_mean": 1770.6158020383562
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 560.8243,
+          "p05": 567.23448,
+          "median": 1109.1656,
+          "p95": 1298.46216,
+          "maximum": 1313.9693,
+          "arithmetic_mean": 962.6536,
+          "geometric_mean": 902.6273800252853
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 464.82669999999985,
+          "p05": 473.86411999999984,
+          "median": 764.9166,
+          "p95": 1262.7052,
+          "maximum": 1323.4527,
+          "arithmetic_mean": 816.585,
+          "geometric_mean": 754.6314126613008
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N4096_K16384": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 3.664874823197688,
+          "p05": 3.7490399474549436,
+          "median": 4.102171744409081,
+          "p95": 11.193883095028896,
+          "maximum": 11.56553475858778,
+          "arithmetic_mean": 6.6251116422943745,
+          "geometric_mean": 5.857610963442155
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 8468.3551,
+          "p05": 8492.81862,
+          "median": 8615.8671,
+          "p95": 8643.360719999999,
+          "maximum": 8647.0433,
+          "arithmetic_mean": 8590.11372,
+          "geometric_mean": 8589.876999640333
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 732.2061,
+          "p05": 762.75938,
+          "median": 2107.9184,
+          "p95": 2303.12658,
+          "maximum": 2350.9308,
+          "arithmetic_mean": 1637.5875,
+          "geometric_mean": 1466.447166472899
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 6264.936299999999,
+          "p05": 6315.29318,
+          "median": 6539.124899999999,
+          "p95": 7730.0592400000005,
+          "maximum": 7736.149,
+          "arithmetic_mean": 6952.52622,
+          "geometric_mean": 6924.05432848916
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N6144_K1024": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 8.756216777329435,
+          "p05": 8.87736038791087,
+          "median": 10.238593073104328,
+          "p95": 11.686569304570874,
+          "maximum": 11.888668481132616,
+          "arithmetic_mean": 10.224717152025377,
+          "geometric_mean": 10.16534944586597
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 581.7799,
+          "p05": 592.38616,
+          "median": 642.7606,
+          "p95": 696.8551600000001,
+          "maximum": 699.5116,
+          "arithmetic_mean": 649.01854,
+          "geometric_mean": 647.6544537132762
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 53.4814,
+          "p05": 54.32938,
+          "median": 62.0018,
+          "p95": 74.4562,
+          "maximum": 74.7187,
+          "arithmetic_mean": 64.26588,
+          "geometric_mean": 63.7119714538356
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 528.2985,
+          "p05": 536.50968,
+          "median": 572.8094,
+          "p95": 627.7650600000001,
+          "maximum": 628.5081,
+          "arithmetic_mean": 584.75266,
+          "geometric_mean": 583.5308645004359
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N6144_K2048": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 8.625169546457354,
+          "p05": 8.770449540058376,
+          "median": 9.5978682746193,
+          "p95": 10.251555025422812,
+          "maximum": 10.293789239799851,
+          "arithmetic_mean": 9.590202948650724,
+          "geometric_mean": 9.57183282763154
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 1065.3617,
+          "p05": 1084.93708,
+          "median": 1169.3374,
+          "p95": 1193.38264,
+          "maximum": 1193.5846,
+          "arithmetic_mean": 1156.81942,
+          "geometric_mean": 1155.8165585702272
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 105.6632,
+          "p05": 107.24984,
+          "median": 121.1976,
+          "p95": 136.21246000000002,
+          "maximum": 138.3839,
+          "arithmetic_mean": 121.27356,
+          "geometric_mean": 120.7518538386574
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 959.6985,
+          "p05": 976.1669999999999,
+          "median": 1055.2006999999999,
+          "p95": 1063.18668,
+          "maximum": 1065.0481,
+          "arithmetic_mean": 1035.54586,
+          "geometric_mean": 1034.7996202868355
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N6144_K4096": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 7.641618855420532,
+          "p05": 7.66265577458699,
+          "median": 9.07219800711626,
+          "p95": 9.795154851494507,
+          "maximum": 9.929869092866953,
+          "arithmetic_mean": 8.729357458532258,
+          "geometric_mean": 8.683209016363897
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 2176.2599,
+          "p05": 2178.00774,
+          "median": 2194.3176,
+          "p95": 2302.44394,
+          "maximum": 2302.6427,
+          "arithmetic_mean": 2231.97364,
+          "geometric_mean": 2231.235585005218
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 219.163,
+          "p05": 222.54148,
+          "median": 253.8131,
+          "p95": 295.11830000000003,
+          "maximum": 297.1095,
+          "arithmetic_mean": 258.6589,
+          "geometric_mean": 256.9597922611738
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 1907.1641,
+          "p05": 1915.52002,
+          "median": 1957.0969,
+          "p95": 2039.97156,
+          "maximum": 2048.8296,
+          "arithmetic_mean": 1973.31474,
+          "geometric_mean": 1972.7135357985871
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N6144_K6144": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 6.556157777090594,
+          "p05": 6.723360891967114,
+          "median": 7.741044796114276,
+          "p95": 8.919723047949567,
+          "maximum": 9.117034913368053,
+          "arithmetic_mean": 7.787377284864348,
+          "geometric_mean": 7.741732081666542
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 3374.3986,
+          "p05": 3418.58382,
+          "median": 3619.0758,
+          "p95": 3886.67488,
+          "maximum": 3890.4649,
+          "arithmetic_mean": 3670.15576,
+          "geometric_mean": 3665.075462555911
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 415.0309,
+          "p05": 417.36967999999996,
+          "median": 486.3691,
+          "p95": 541.635,
+          "maximum": 552.0117,
+          "arithmetic_mean": 476.05294,
+          "geometric_mean": 473.4180185898324
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 2959.3677,
+          "p05": 2980.9069799999997,
+          "median": 3108.9556000000002,
+          "p95": 3445.2694,
+          "maximum": 3463.7401,
+          "arithmetic_mean": 3194.10282,
+          "geometric_mean": 3188.438401466555
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N6144_K8192": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 3.6351961805723345,
+          "p05": 4.240442931728369,
+          "median": 6.748808582101334,
+          "p95": 7.983135182187201,
+          "maximum": 8.257623132809943,
+          "arithmetic_mean": 6.43764824230647,
+          "geometric_mean": 6.217540167495467
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 4368.9193,
+          "p05": 4429.5306199999995,
+          "median": 4681.2996,
+          "p95": 4699.4882,
+          "maximum": 4701.7173,
+          "arithmetic_mean": 4622.89678,
+          "geometric_mean": 4621.092595679126
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 529.0771,
+          "p05": 559.5128599999999,
+          "median": 693.6483,
+          "p95": 1174.97946,
+          "maximum": 1293.3875,
+          "arithmetic_mean": 779.74322,
+          "geometric_mean": 743.2348599591894
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 3408.3298000000004,
+          "p05": 3494.6322800000003,
+          "median": 3970.6286000000005,
+          "p95": 4004.9829799999998,
+          "maximum": 4009.3158999999996,
+          "arithmetic_mean": 3843.15356,
+          "geometric_mean": 3836.1920521582465
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N6144_K12288": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 4.066539194932554,
+          "p05": 4.0723924205128625,
+          "median": 5.003134969069248,
+          "p95": 7.289054912275798,
+          "maximum": 7.322612118496721,
+          "arithmetic_mean": 5.528583538544945,
+          "geometric_mean": 5.345819857415376
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 6476.9771,
+          "p05": 6581.34928,
+          "median": 7046.8281,
+          "p95": 8195.598899999999,
+          "maximum": 8276.0808,
+          "arithmetic_mean": 7334.47906,
+          "geometric_mean": 7305.985341809873
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 884.5173,
+          "p05": 903.25348,
+          "median": 1654.179,
+          "p95": 1884.4757,
+          "maximum": 1922.3744,
+          "arithmetic_mean": 1434.42996,
+          "geometric_mean": 1366.672565981715
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 5313.9472,
+          "p05": 5369.649719999999,
+          "median": 5951.2969,
+          "p95": 6501.649399999999,
+          "maximum": 6621.9018,
+          "arithmetic_mean": 5900.0491,
+          "geometric_mean": 5883.712195093725
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N6144_K16384": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 2.080839503605953,
+          "p05": 2.2698054381730683,
+          "median": 3.2462929922982178,
+          "p95": 7.846520997729862,
+          "maximum": 7.85486100105302,
+          "arithmetic_mean": 4.80416473156719,
+          "geometric_mean": 4.165648328618304
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 8584.2414,
+          "p05": 8663.6445,
+          "median": 9001.1102,
+          "p95": 9047.05622,
+          "maximum": 9053.019,
+          "arithmetic_mean": 8928.56652,
+          "geometric_mean": 8926.842577718544
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 1092.8572,
+          "p05": 1106.02344,
+          "median": 2772.735,
+          "p95": 4062.7341399999996,
+          "maximum": 4336.3292,
+          "arithmetic_mean": 2465.79274,
+          "geometric_mean": 2142.9659619585505
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 4686.875899999999,
+          "p05": 4952.081319999999,
+          "median": 6228.375199999999,
+          "p95": 7813.74132,
+          "maximum": 7894.3306,
+          "arithmetic_mean": 6462.7737799999995,
+          "geometric_mean": 6356.879219281834
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N8192_K1024": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 2.028498080276316,
+          "p05": 2.033702503922247,
+          "median": 2.172875107970428,
+          "p95": 2.32688701875155,
+          "maximum": 2.3380154615775712,
+          "arithmetic_mean": 2.17525641915555,
+          "geometric_mean": 2.171854693075524
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 159.74,
+          "p05": 159.9761,
+          "median": 169.964,
+          "p95": 212.47022,
+          "maximum": 214.0841,
+          "arithmetic_mean": 182.14466000000002,
+          "geometric_mean": 180.70614620196278
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 73.5155,
+          "p05": 74.47742000000001,
+          "median": 83.7881,
+          "p95": 92.66216,
+          "maximum": 93.7989,
+          "arithmetic_mean": 83.50856,
+          "geometric_mean": 83.20360785558263
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 82.5954,
+          "p05": 83.3115,
+          "median": 86.2245,
+          "p95": 119.80806,
+          "maximum": 120.2852,
+          "arithmetic_mean": 98.6361,
+          "geometric_mean": 97.26112893366769
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N8192_K2048": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 8.492032760860152,
+          "p05": 9.165870887838517,
+          "median": 12.063164004744158,
+          "p95": 13.132225383894271,
+          "maximum": 13.311215589672356,
+          "arithmetic_mean": 11.628780062362114,
+          "geometric_mean": 11.496409126648013
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 1176.8259,
+          "p05": 1327.23108,
+          "median": 1962.6216,
+          "p95": 2083.9182,
+          "maximum": 2111.4928,
+          "arithmetic_mean": 1830.68238,
+          "geometric_mean": 1793.6601118823726
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 138.58,
+          "p05": 140.35224000000002,
+          "median": 155.3488,
+          "p95": 173.30764,
+          "maximum": 175.0364,
+          "arithmetic_mean": 156.5598,
+          "geometric_mean": 156.0191614723219
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 1038.2459000000001,
+          "p05": 1185.2973200000001,
+          "median": 1807.2272,
+          "p95": 1912.2012,
+          "maximum": 1936.4564,
+          "arithmetic_mean": 1674.12258,
+          "geometric_mean": 1635.364193700103
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N8192_K4096": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 6.895774874673614,
+          "p05": 7.560001363762501,
+          "median": 11.111300977227694,
+          "p95": 12.920467067848769,
+          "maximum": 13.077322136153526,
+          "arithmetic_mean": 10.718870420560524,
+          "geometric_mean": 10.470541908170668
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 2278.3454,
+          "p05": 2713.09614,
+          "median": 4618.0178,
+          "p95": 4730.447279999999,
+          "maximum": 4755.7382,
+          "arithmetic_mean": 4146.69682,
+          "geometric_mean": 4005.6623941046173
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 330.3973,
+          "p05": 337.05044,
+          "median": 376.5774,
+          "p95": 431.72929999999997,
+          "maximum": 435.758,
+          "arithmetic_mean": 384.40204,
+          "geometric_mean": 382.5649550171613
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 1947.9481,
+          "p05": 2361.6267000000003,
+          "median": 4202.4033,
+          "p95": 4364.201399999999,
+          "maximum": 4392.075199999999,
+          "arithmetic_mean": 3762.2947799999997,
+          "geometric_mean": 3611.1719598998156
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N8192_K6144": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 6.68109029653846,
+          "p05": 7.153596229076474,
+          "median": 9.272218241633842,
+          "p95": 10.11706647786711,
+          "maximum": 10.260008796684852,
+          "arithmetic_mean": 8.960446899336365,
+          "geometric_mean": 8.868743524280937
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 3580.262,
+          "p05": 4241.98028,
+          "median": 7083.8024,
+          "p95": 7362.978340000001,
+          "maximum": 7392.323,
+          "arithmetic_mean": 6438.1681,
+          "geometric_mean": 6226.39533828662
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 535.8799,
+          "p05": 572.80366,
+          "median": 721.7013,
+          "p95": 782.92046,
+          "maximum": 783.2928,
+          "arithmetic_mean": 708.56076,
+          "geometric_mean": 702.0605930524351
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 3044.3821000000003,
+          "p05": 3668.9361000000004,
+          "median": 6300.509599999999,
+          "p95": 6630.29316,
+          "maximum": 6671.8243,
+          "arithmetic_mean": 5729.6073400000005,
+          "geometric_mean": 5514.972543141029
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N8192_K8192": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 4.972418896448739,
+          "p05": 5.1456168126208475,
+          "median": 9.080130368149367,
+          "p95": 10.898415843600421,
+          "maximum": 11.186639928647649,
+          "arithmetic_mean": 8.16462343479331,
+          "geometric_mean": 7.792768675791571
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 4590.7762,
+          "p05": 5385.95312,
+          "median": 8580.9555,
+          "p95": 9053.60554,
+          "maximum": 9169.7637,
+          "arithmetic_mean": 7899.42582,
+          "geometric_mean": 7671.963780071679
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 786.3061,
+          "p05": 792.98622,
+          "median": 881.3253,
+          "p95": 1569.2586599999997,
+          "maximum": 1725.7105,
+          "arithmetic_mean": 1031.29998,
+          "geometric_mean": 984.4978208970599
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 3804.4701000000005,
+          "p05": 4414.625080000001,
+          "median": 7623.2095,
+          "p95": 8221.57512,
+          "maximum": 8350.056999999999,
+          "arithmetic_mean": 6868.12584,
+          "geometric_mean": 6628.469469363047
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N8192_K12288": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 5.596370839667445,
+          "p05": 5.635262830550241,
+          "median": 6.398142872956718,
+          "p95": 10.335148420572317,
+          "maximum": 11.157094520067092,
+          "arithmetic_mean": 7.197960609873179,
+          "geometric_mean": 6.957541769081575
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 6935.8428,
+          "p05": 8131.5983400000005,
+          "median": 13225.5741,
+          "p95": 14385.907079999999,
+          "maximum": 14399.0297,
+          "arithmetic_mean": 12361.69674,
+          "geometric_mean": 11957.920862063855
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 1084.04,
+          "p05": 1104.31118,
+          "median": 2043.1795,
+          "p95": 2494.99568,
+          "maximum": 2561.1985,
+          "arithmetic_mean": 1820.79966,
+          "geometric_mean": 1718.6991122645256
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 5851.8028,
+          "p05": 6818.329460000001,
+          "median": 11772.2181,
+          "p95": 12292.7158,
+          "maximum": 12355.850199999999,
+          "arithmetic_mean": 10540.89708,
+          "geometric_mean": 10183.123887515336
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N8192_K16384": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 4.051895071543909,
+          "p05": 4.06185089641472,
+          "median": 5.804400443591254,
+          "p95": 10.375751082563808,
+          "maximum": 11.345753695670112,
+          "arithmetic_mean": 6.359892807368366,
+          "geometric_mean": 5.893424834392271
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 8936.8536,
+          "p05": 10407.42358,
+          "median": 17062.2856,
+          "p95": 17848.2926,
+          "maximum": 17965.2091,
+          "arithmetic_mean": 15526.93568,
+          "geometric_mean": 15063.522733249485
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 1375.8021,
+          "p05": 1401.4112200000002,
+          "median": 3095.1016,
+          "p95": 4225.899820000001,
+          "maximum": 4289.5056,
+          "arithmetic_mean": 2847.14674,
+          "geometric_mean": 2555.987928333837
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 7561.0515000000005,
+          "p05": 8512.486560000001,
+          "median": 13091.121,
+          "p95": 15420.77182,
+          "maximum": 15558.437899999999,
+          "arithmetic_mean": 12679.78894,
+          "geometric_mean": 12304.882348457175
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N12288_K1024": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 8.615707220757933,
+          "p05": 8.832760862485246,
+          "median": 11.462192404201588,
+          "p95": 12.118792150195723,
+          "maximum": 12.14763086517384,
+          "arithmetic_mean": 10.785988641962224,
+          "geometric_mean": 10.691391897686733
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 925.0771,
+          "p05": 1016.60176,
+          "median": 1400.9231,
+          "p95": 1563.45458,
+          "maximum": 1599.0427,
+          "arithmetic_mean": 1345.76908,
+          "geometric_mean": 1324.2230145519907
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 107.371,
+          "p05": 108.96176,
+          "median": 123.9817,
+          "p95": 140.66876000000002,
+          "maximum": 142.5321,
+          "arithmetic_mean": 124.485,
+          "geometric_mean": 123.85880409439578
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 817.7061,
+          "p05": 902.19854,
+          "median": 1285.5982999999999,
+          "p95": 1432.08592,
+          "maximum": 1465.8273,
+          "arithmetic_mean": 1221.28408,
+          "geometric_mean": 1199.0830107955285
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N12288_K2048": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 9.079111106485367,
+          "p05": 9.496066206058408,
+          "median": 11.56397474530371,
+          "p95": 13.4877556997544,
+          "maximum": 13.54176085708625,
+          "arithmetic_mean": 11.72409367673058,
+          "geometric_mean": 11.606833249094178
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 1919.1189,
+          "p05": 2127.945,
+          "median": 3183.6185,
+          "p95": 3215.8519,
+          "maximum": 3220.094,
+          "arithmetic_mean": 2896.99286,
+          "geometric_mean": 2845.323273171547
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 211.3774,
+          "p05": 216.34664,
+          "median": 239.8796,
+          "p95": 275.85362,
+          "maximum": 278.4591,
+          "arithmetic_mean": 246.27428,
+          "geometric_mean": 245.1420824361032
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 1707.7414999999999,
+          "p05": 1905.7567399999998,
+          "median": 2941.6349,
+          "p95": 2958.8757,
+          "maximum": 2962.6599,
+          "arithmetic_mean": 2650.7185799999997,
+          "geometric_mean": 2597.2928354407454
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N12288_K4096": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 7.902295193477701,
+          "p05": 8.138604479365796,
+          "median": 9.404182897353586,
+          "p95": 11.756060174511513,
+          "maximum": 12.252907868199886,
+          "arithmetic_mean": 9.682379396341474,
+          "geometric_mean": 9.582607277876658
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 4484.3036,
+          "p05": 4946.20192,
+          "median": 6852.4375,
+          "p95": 7364.6852,
+          "maximum": 7436.9984,
+          "arithmetic_mean": 6528.59342,
+          "geometric_mean": 6429.254879938625
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 559.2499,
+          "p05": 560.89362,
+          "median": 722.4227,
+          "p95": 775.38474,
+          "maximum": 778.9031,
+          "arithmetic_mean": 677.8711,
+          "geometric_mean": 670.9296012559998
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 3916.8351000000002,
+          "p05": 4347.74258,
+          "median": 6293.1876,
+          "p95": 6599.8555400000005,
+          "maximum": 6675.6871,
+          "arithmetic_mean": 5850.72232,
+          "geometric_mean": 5750.929044926959
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N12288_K6144": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 8.511148081289123,
+          "p05": 8.569503807354051,
+          "median": 9.803252509013614,
+          "p95": 11.987159964877176,
+          "maximum": 12.498723213678767,
+          "arithmetic_mean": 9.911391497053215,
+          "geometric_mean": 9.818732231057398
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 6927.4728,
+          "p05": 7557.20188,
+          "median": 10511.3151,
+          "p95": 10865.91976,
+          "maximum": 10939.9262,
+          "arithmetic_mean": 9804.94526,
+          "geometric_mean": 9676.583141593808
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 813.9293,
+          "p05": 826.20014,
+          "median": 1027.8342,
+          "p95": 1167.91092,
+          "maximum": 1194.0705,
+          "arithmetic_mean": 994.87802,
+          "geometric_mean": 985.5226636068184
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 6113.5435,
+          "p05": 6700.4916,
+          "median": 9317.2446,
+          "p95": 9953.03844,
+          "maximum": 10064.6427,
+          "arithmetic_mean": 8810.06724,
+          "geometric_mean": 8681.489763045527
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N12288_K8192": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 5.232295590362601,
+          "p05": 5.772974763329571,
+          "median": 8.072581091516254,
+          "p95": 10.794954785415158,
+          "maximum": 11.130995711448774,
+          "arithmetic_mean": 8.364470985961155,
+          "geometric_mean": 8.118173483089201
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 9071.9521,
+          "p05": 9852.67912,
+          "median": 13465.1573,
+          "p95": 14321.82756,
+          "maximum": 14432.0973,
+          "arithmetic_mean": 12765.1085,
+          "geometric_mean": 12599.586934489002
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 1123.7982,
+          "p05": 1158.35224,
+          "median": 1424.7651,
+          "p95": 2449.33716,
+          "maximum": 2652.8984,
+          "arithmetic_mean": 1626.62446,
+          "geometric_mean": 1552.0223804942002
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 7948.1539,
+          "p05": 8604.09316,
+          "median": 11340.494999999999,
+          "p95": 12916.501559999999,
+          "maximum": 13135.5289,
+          "arithmetic_mean": 11138.48404,
+          "geometric_mean": 10986.43061802117
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N12288_K12288": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 5.610504523124738,
+          "p05": 5.658656136085112,
+          "median": 5.859116658151387,
+          "p95": 10.251607980694887,
+          "maximum": 10.65719039293654,
+          "arithmetic_mean": 7.32147049877351,
+          "geometric_mean": 7.071966103821105
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 13845.8117,
+          "p05": 14776.76374,
+          "median": 19842.0223,
+          "p95": 20917.48158,
+          "maximum": 21046.9425,
+          "arithmetic_mean": 18726.99726,
+          "geometric_mean": 18525.937573040992
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 1604.5156,
+          "p05": 1666.4458,
+          "median": 3297.4881,
+          "p95": 3551.94928,
+          "maximum": 3592.1699,
+          "arithmetic_mean": 2759.8814,
+          "geometric_mean": 2619.6304254104257
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 12241.2961,
+          "p05": 12833.653639999999,
+          "median": 16450.9555,
+          "p95": 18279.331560000002,
+          "maximum": 18485.4713,
+          "arithmetic_mean": 15967.11586,
+          "geometric_mean": 15810.259148503805
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N12288_K16384": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 3.8775119194050127,
+          "p05": 4.011919261969878,
+          "median": 5.1733732106796,
+          "p95": 11.083997829617381,
+          "maximum": 11.787976392382042,
+          "arithmetic_mean": 6.731298746650946,
+          "geometric_mean": 6.1635067469271005
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 18146.3723,
+          "p05": 19286.25864,
+          "median": 26160.815,
+          "p95": 29475.69144,
+          "maximum": 30022.7768,
+          "arithmetic_mean": 25092.62362,
+          "geometric_mean": 24743.039877800995
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 2194.7495,
+          "p05": 2218.7688,
+          "median": 4609.3338,
+          "p95": 7344.27538,
+          "maximum": 7742.7942,
+          "arithmetic_mean": 4522.38472,
+          "geometric_mean": 4014.4419230395038
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 15951.6228,
+          "p05": 16608.59228,
+          "median": 20410.6149,
+          "p95": 24433.999719999996,
+          "maximum": 24972.503999999997,
+          "arithmetic_mean": 20570.2389,
+          "geometric_mean": 20343.827120340266
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N16384_K1024": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 1.8828082888401327,
+          "p05": 1.8959538127455307,
+          "median": 2.011279587715007,
+          "p95": 2.393519303582208,
+          "maximum": 2.413302504861478,
+          "arithmetic_mean": 2.114062557649774,
+          "geometric_mean": 2.103811972914736
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 317.7951,
+          "p05": 321.07814,
+          "median": 342.66,
+          "p95": 368.12942,
+          "maximum": 368.7659,
+          "arithmetic_mean": 345.80296,
+          "geometric_mean": 345.26579514369325
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 138.4867,
+          "p05": 142.38162,
+          "median": 163.0943,
+          "p95": 183.07793999999998,
+          "maximum": 183.3489,
+          "arithmetic_mean": 164.97706,
+          "geometric_mean": 164.11437884600647
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 154.7008,
+          "p05": 155.89382,
+          "median": 185.417,
+          "p95": 205.24248,
+          "maximum": 207.62220000000002,
+          "arithmetic_mean": 180.82590000000002,
+          "geometric_mean": 179.67868517594928
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N16384_K2048": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 9.756419802216792,
+          "p05": 9.95421570232802,
+          "median": 11.074743057156281,
+          "p95": 13.462962022503495,
+          "maximum": 13.828567413756764,
+          "arithmetic_mean": 11.481134006678639,
+          "geometric_mean": 11.401577369611484
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 3135.6382,
+          "p05": 3333.93486,
+          "median": 4209.9564,
+          "p95": 4439.12604,
+          "maximum": 4467.8594,
+          "arithmetic_mean": 4052.9536200000002,
+          "geometric_mean": 4022.08334032799
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 321.3923,
+          "p05": 321.73166,
+          "median": 350.8139,
+          "p95": 396.4703,
+          "maximum": 402.4227,
+          "arithmetic_mean": 354.07574,
+          "geometric_mean": 352.7655174316505
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 2814.2459,
+          "p05": 3002.28888,
+          "median": 3859.1425,
+          "p95": 4100.17022,
+          "maximum": 4144.7703,
+          "arithmetic_mean": 3698.87788,
+          "geometric_mean": 3666.7103258246825
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N16384_K4096": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 8.641871818520837,
+          "p05": 8.810654467935686,
+          "median": 9.730610273409654,
+          "p95": 11.84695146124748,
+          "maximum": 12.091340396765913,
+          "arithmetic_mean": 10.163800654693047,
+          "geometric_mean": 10.09485779280281
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 7230.8508,
+          "p05": 7633.23912,
+          "median": 9255.4741,
+          "p95": 9591.16176,
+          "maximum": 9665.0395,
+          "arithmetic_mean": 8937.96152,
+          "geometric_mean": 8891.498111231102
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 762.2828,
+          "p05": 763.5834,
+          "median": 889.1975,
+          "p95": 1046.77626,
+          "maximum": 1071.0034,
+          "arithmetic_mean": 888.22744,
+          "geometric_mean": 880.7947861900884
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 6468.568,
+          "p05": 6811.7485400000005,
+          "median": 8292.9247,
+          "p95": 8726.0466,
+          "maximum": 8775.842,
+          "arithmetic_mean": 8049.73408,
+          "geometric_mean": 8004.181540898116
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N16384_K6144": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 9.037425787639313,
+          "p05": 9.149674587721032,
+          "median": 9.739400663010114,
+          "p95": 10.087502275979917,
+          "maximum": 10.11468873561831,
+          "arithmetic_mean": 9.693788282348399,
+          "geometric_mean": 9.686422198586328
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 11207.9187,
+          "p05": 11605.12876,
+          "median": 13944.4811,
+          "p95": 15112.76834,
+          "maximum": 15402.3279,
+          "arithmetic_mean": 13540.64536,
+          "geometric_mean": 13468.550971433542
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 1123.1779,
+          "p05": 1169.48238,
+          "median": 1378.6367,
+          "p95": 1592.52168,
+          "maximum": 1604.6315,
+          "arithmetic_mean": 1401.04576,
+          "geometric_mean": 1390.4567336946345
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 10084.7408,
+          "p05": 10435.64638,
+          "median": 12410.4477,
+          "p95": 13551.326000000001,
+          "maximum": 13797.6964,
+          "arithmetic_mean": 12139.5996,
+          "geometric_mean": 12076.888751311071
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N16384_K8192": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 5.178933778409216,
+          "p05": 6.000641789277807,
+          "median": 9.925197296329168,
+          "p95": 10.995557967569058,
+          "maximum": 11.135163501996665,
+          "arithmetic_mean": 9.19278084786917,
+          "geometric_mean": 8.888551819740528
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 14344.3904,
+          "p05": 14358.030420000001,
+          "median": 18444.1345,
+          "p95": 19291.61656,
+          "maximum": 19379.9246,
+          "arithmetic_mean": 17103.884879999998,
+          "geometric_mean": 16951.006365881898
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 1445.2499,
+          "p05": 1487.47722,
+          "median": 1814.5193,
+          "p95": 2643.67564,
+          "maximum": 2782.9262,
+          "arithmetic_mean": 1957.15106,
+          "geometric_mean": 1907.0605324295366
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 11629.6643,
+          "p05": 11883.55954,
+          "median": 16787.748,
+          "p95": 17259.37398,
+          "maximum": 17293.2512,
+          "arithmetic_mean": 15146.73382,
+          "geometric_mean": 14945.82071248623
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N16384_K12288": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 5.855481380459507,
+          "p05": 5.944620518480821,
+          "median": 6.406218539392835,
+          "p95": 10.702583817715489,
+          "maximum": 10.86542171381927,
+          "arithmetic_mean": 7.895906187507611,
+          "geometric_mean": 7.627292236984745
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 21923.9739,
+          "p05": 22961.35686,
+          "median": 27122.458,
+          "p95": 29443.22196,
+          "maximum": 29676.0412,
+          "arithmetic_mean": 26869.06136,
+          "geometric_mean": 26727.908578533013
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 2181.2225,
+          "p05": 2244.22154,
+          "median": 4302.5118,
+          "p95": 4821.89552,
+          "maximum": 4869.2743,
+          "arithmetic_mean": 3696.32134,
+          "geometric_mean": 3504.246034907297
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 19742.7514,
+          "p05": 20355.876500000002,
+          "median": 23642.6707,
+          "p95": 24960.176699999996,
+          "maximum": 25043.660799999998,
+          "arithmetic_mean": 23172.740019999997,
+          "geometric_mean": 23091.85934014583
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "N16384_K16384": {
+        "rows": 5,
+        "speedup": {
+          "count": 5,
+          "minimum": 3.847045908998606,
+          "p05": 3.9262933713764614,
+          "median": 5.632300137546232,
+          "p95": 11.872798559763956,
+          "maximum": 12.522188402123865,
+          "arithmetic_mean": 7.104011371976182,
+          "geometric_mean": 6.39299119212857
+        },
+        "baseline_us": {
+          "count": 5,
+          "minimum": 26295.3198,
+          "p05": 27940.03682,
+          "median": 37005.3082,
+          "p95": 38733.134860000006,
+          "maximum": 39054.4849,
+          "arithmetic_mean": 34864.3505,
+          "geometric_mean": 34534.97862234675
+        },
+        "candidate_us": {
+          "count": 5,
+          "minimum": 2835.0018,
+          "p05": 2859.03724,
+          "median": 6648.7463,
+          "p95": 9748.43958,
+          "maximum": 10151.8115,
+          "arithmetic_mean": 6145.1381,
+          "geometric_mean": 5402.006288522391
+        },
+        "saved_us": {
+          "count": 5,
+          "minimum": 23460.318,
+          "p05": 24045.045,
+          "median": 28902.673400000003,
+          "p95": 33399.90104,
+          "maximum": 34050.129199999996,
+          "arithmetic_mean": 28719.2124,
+          "geometric_mean": 28487.43834182209
+        },
+        "win_tie_loss_1pct": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      }
+    }
+  },
+  "dispatch_attribution": {
+    "selected_skinny_wrapper": 385,
+    "selected_other_kernel_class": 0,
+    "native_eligible_by_source_and_case_contract": 385,
+    "ineligible_fallback_rows": 0,
+    "independent_per_kernel_trace_recorded": false
+  }
+}

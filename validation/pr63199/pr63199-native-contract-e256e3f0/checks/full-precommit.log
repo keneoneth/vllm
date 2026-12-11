@@ -1,0 +1,63 @@
+ruff check..........................................................................................Passed
+ruff format.........................................................................................Passed
+typos...............................................................................................Passed
+clang-format........................................................................................Passed
+markdownlint-cli2...................................................................................Passed
+Lint GitHub Actions workflow files..................................................................Passed
+shellcheck..........................................................................................Passed
+ty..................................................................................................Passed
+pip-compile.........................................................................................Passed
+pip-compile-kv-connectors...........................................................................Passed
+pip-compile-quantization-deps.......................................................................Passed
+pip-compile-quantization-deps-rocm..................................................................Passed
+pip-compile-rocm....................................................................................Passed
+pip-compile-xpu.....................................................................................Passed
+pip-compile-cpu.....................................................................................Passed
+pip-compile-docs....................................................................................Passed
+check json..........................................................................................Passed
+Check GitHub Actions use immutable references.......................................................Passed
+reformat test/nightly-torch.txt to be in sync with test/cuda.in.....................................Passed
+Check auto-label rules still match real files.......................................................Passed
+Check issue model label examples....................................................................Passed
+Check agent instruction files and skills............................................................Passed
+- hook id: check-agent-files
+- duration: 0.08s
+Check every Buildkite step declares an explicit key.................................................Passed
+Check new tests are wired into Buildkite CI.........................................................Passed
+- hook id: check-test-tethering
+- duration: 4.71s
+
+note: tests/test_zen_cpu_platform_detection.py is now tethered - remove it from the allowlist
+note: tests/test_zen_cpu_platform_detection.py is now tethered - remove it from the allowlist
+
+Lint PNG exports from excalidraw....................................................................Passed
+Check SPDX headers..................................................................................Passed
+Check root lazy imports.............................................................................Passed
+Check for spaces in all filenames...................................................................Passed
+Update Dockerfile dependency graph..................................................................Passed
+Test non-root entrypoint wrapper....................................................................Passed
+Check for forbidden strings.........................................................................Passed
+Validate configuration has default values and that each field has a docstring.......................Passed
+Validate docker/versions.json matches Dockerfile....................................................Passed
+Check the CI KV connector lock matches requirements/kv_connectors.txt...............................Passed
+Check .dockerignore does not exclude tracked files..................................................Passed
+Check for boolean ops in with-statements............................................................Passed
+Check docstring Markdown style......................................................................Passed
+Check for hardcoded trust_remote_code=True..........................................................Passed
+Check for unused Python code (unref)................................................................Passed
+- hook id: check-dead-code
+- duration: 3.94s
+
+note: stale allowlist entry `vllm/entrypoints/speech_to_text/realtime/protocol.py:unused-class:SessionUpdate` - remove from tools/pre_commit/dead_code_allowlist.txt
+note: stale allowlist entry `vllm/v1/fault_tolerance/engine_core_sentinel.py:unused-method:EngineCoreSentinel.scale_down` - remove from tools/pre_commit/dead_code_allowlist.txt
+note: stale allowlist entry `vllm/v1/kv_offload/tiering/base.py:unused-attribute:SecondaryTierManager._offloading_spec` - remove from tools/pre_commit/dead_code_allowlist.txt
+note: stale allowlist entry `vllm/v1/utils.py:unused-attribute:APIServerProcessManager.sock` - remove from tools/pre_commit/dead_code_allowlist.txt
+note: stale allowlist entry `vllm/v1/worker/sentinel/gpu_worker_sentinel.py:unused-method:WorkerSentinel.scale_down` - remove from tools/pre_commit/dead_code_allowlist.txt
+note: run `uvx --from unref --with regex python tools/pre_commit/check_dead_code.py --prune-allowlist` to clean up stale entries.
+
+Suggestion..........................................................................................Passed
+- hook id: suggestion
+- duration: 0s
+
+To bypass all the pre-commit hooks, add --no-verify to git commit. To skip a specific hook, prefix the commit command with SKIP=<hook-id>.
+
