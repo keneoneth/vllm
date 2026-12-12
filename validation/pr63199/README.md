@@ -10,6 +10,7 @@ Measured production source:e256e3f01f458c7d56c486e0d69ed247913e511f. Reviewed so
 - [Requested additional longC6 baseline](pr63199-longC6-confirmation-e256e3f0/README.md): essentially level with retained candidate; earlier23%gain did not repeat.
 - [Six real-factory tests and complete pre-commit](pr63199-review-integration-1cd94392/README.md)
 - [GSM8K accuracy, all1319 questions per provider](pr63199-gsm8k-accuracy-e256e3f0/README.md): original1241/1319 (94.0864%), skinny1237/1319 (93.7832%), zero invalid for both.
+- [GPQA Diamond accuracy, all198 questions per provider](pr63199-gpqa-diamond198-e256e3f0/README.md): AITER115/198 (58.0808%), finalized skinny117/198 (59.0909%); all capped/invalid/wrong outcomes retained, zero error attempts.
 - [Separate runtime prerequisites](pr63199-runtime-appendix-307d60c3/README.md), outside the kernel PR.
 
 Each result retains its original protocol and revision. Existing serving artifacts are immutable; supplements do not rewrite original measurements. Task accuracy is reported separately and these fixed-length results do not claim task accuracy or uninterrupted model stability.

@@ -1,0 +1,16 @@
+{
+  "actual_authority_sha256": "06d47c79e3d5d75e9dab0515738a96c83432a784ef764a4697c77d7f7d824cc9",
+  "actual_prepared_inventory_sha256": "cf098d1118a8ca0a1c32fde12ae61c1d5a442ade95e9b4080646abec8e60a874",
+  "verified_prepared_files": 44,
+  "preserved_orchestration_history_by_alias": [
+    {
+      "input_1": "9d7b146395399bb776f0ad79c4d594d0191ff3f18d1845ddeb40209508e926bd",
+      "input_2": "b1b30d8721a734c3913c73abc279f77764b6699f10de9194f2ba69906d51379d",
+      "input_3": "d00a249b29c34b7ca25733b1866e576c1af73828c8827183780d2ce8090bd268",
+      "input_4": "1437a5d82c7be397f7ce61c807c4c41d3aba3aa865d42fff560c88490bba2083",
+      "input_5": "59041cae5885a1bca49abd9be3f38d5a3b0ef1dfd6bd4f866f8912887dcf1b63",
+      "input_6": "bcef2abe7e909946b5cff2535bfe1508b47b124f521ef8d4e30a04e9561034a5"
+    }
+  ],
+  "protocol_and_runtime_contract_unchanged": true
+}

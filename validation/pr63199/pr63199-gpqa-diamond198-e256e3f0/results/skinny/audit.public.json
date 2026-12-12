@@ -1,0 +1,97 @@
+{
+  "expected": 198,
+  "completed_nonerror_questions": 198,
+  "correct": 117,
+  "invalid": 73,
+  "truncated": 73,
+  "hit_token_cap": 73,
+  "error_attempts": 0,
+  "attempt_records": 198,
+  "recovered_records": 0,
+  "accuracy": 0.5909090909090909,
+  "prompt_tokens": 64263,
+  "completion_tokens": 464904,
+  "reasoning_tokens": 447027,
+  "all_attempt_prompt_tokens": 64263,
+  "all_attempt_completion_tokens": 464904,
+  "all_attempt_reasoning_tokens": 447027,
+  "provider_mode": "skinny",
+  "full198_accuracy_complete_verified": true,
+  "archives_pristine_cleanup_complete": true,
+  "all_attempts_accounted_for": true,
+  "runtime_contract": {
+    "engine": {
+      "max_model_len": 100000,
+      "gpu_memory_utilization": 0.79,
+      "max_num_batched_tokens": 9216,
+      "max_num_seqs": 8,
+      "actual_client_concurrency": 1,
+      "tensor_parallel_size": 2,
+      "pipeline_parallel_size": 1,
+      "distributed_executor_backend": "ray",
+      "kv_cache_dtype": "fp8",
+      "kv_cache_memory_bytes": null,
+      "enable_extensible_kv_cache": false,
+      "enable_prefix_caching": false,
+      "speculation_mode": "dspark",
+      "speculative_config": {
+        "method": "dspark",
+        "num_speculative_tokens": 5,
+        "draft_sample_method": "greedy"
+      },
+      "cudagraph_mode": "FULL_AND_PIECEWISE",
+      "legacy_cudagraph_capture_sizes": [
+        4,
+        8
+      ],
+      "breakable_cudagraph": 1,
+      "reasoning_parser": "deepseek_v4",
+      "thinking": "tokenizer defaults enabled/high; no override",
+      "sampling": {
+        "temperature": 0,
+        "seed": 0,
+        "max_tokens": 4096,
+        "stream": false
+      }
+    },
+    "source_revision": "e256e3f01f458c7d56c486e0d69ed247913e511f",
+    "source_base_revision": "700f104e3302b695ca874ec234de6ae1fc150bc8",
+    "candidate_patch_sha256": "c14a7b18292bd693964f57efc62fa1b87c3efb3ef9b206846a48c734923c1d1c",
+    "native_sha256": "5cff75e55842b70b945f24f82c06573fca38c4949a47e3ec03729a93e10abf8d",
+    "provider_sha256": "2c139199102362d672763321c1b034814d6bc69fad7faec262cc215d0cd3f3d4",
+    "package_manifest_sha256": "e9ac53da8c9508d3b5446c9b45c705b8cbf844b9fd37eff02efc1c3071f2eef0",
+    "package_files": 3971,
+    "matched_transport_mbps": 1000,
+    "native_kernel_invocation_counts": "NOT_MEASURED"
+  },
+  "session_collection_audits": [
+    {
+      "session_alias": "session_1",
+      "archives": {
+        "role_1": {
+          "bytes": 3381368,
+          "sha256": "b907f68221744a5414ca29b2b38fd5896eb2af71fb92ff5c5be94516385c7407",
+          "source_download_identical": true,
+          "readable_complete_archive": true
+        },
+        "role_2": {
+          "bytes": 3157859,
+          "sha256": "01024fe2d943b51cbb1f1bf0b7c975168e7f8154f9e9ee14a678d1a91b824b27",
+          "source_download_identical": true,
+          "readable_complete_archive": true
+        }
+      },
+      "pristine_files_per_role": 3971,
+      "api_stopped_and_ray_idle": true,
+      "worker_logs_complete": true,
+      "current_worker_fatal_markers_clear": true,
+      "runtime_stability_clean": true
+    }
+  ],
+  "runtime_stability_clean": true,
+  "clean_single_session_transport": true,
+  "measured_attempt_wall_seconds": 29745.956028116867,
+  "attempts_with_unknown_duration": 0,
+  "uncommitted_transport_outcomes": 0,
+  "nonquestion_sessions": []
+}

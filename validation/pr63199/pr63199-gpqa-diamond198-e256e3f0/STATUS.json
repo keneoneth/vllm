@@ -1,0 +1,7 @@
+{
+  "status": "FINAL_GPQA_RESULTS_AUDITED",
+  "both_full198_proofs_complete": true,
+  "missing_proofs": [],
+  "no_automatic_accuracy_threshold_or_acceptance": true,
+  "host_API_GPU_network_actions": 0
+}
