@@ -2,6 +2,26 @@
 
 #include <torch/all.h>
 
+#ifdef VLLM_ROCM_FP8_BLOCKSCALE
+// gfx1151-only FP8 blockscale skinny GEMM. Native AITER uses unshuffled
+// weights with per-128x128 weight scales and per-1x128 activation scales:
+// weight [N,K] may have padded row strides (e.g. [4352,1] for K=4096),
+// activation_scale [M,K/128], weight_scale [N/128,K/128].
+void wvSplitKQBlockScale(const at::Tensor& weight, const at::Tensor& activation,
+                         const at::Tensor& activation_scale,
+                         const at::Tensor& weight_scale, at::Tensor& out,
+                         const int64_t CuCount);
+std::vector<int64_t> wvSplitKQBlockScaleConfig(int64_t m, int64_t n, int64_t k,
+                                               int64_t launch_budget,
+                                               int64_t lds_capacity);
+void wvSplitKQBlockScaleConfigured(
+    const at::Tensor& weight, const at::Tensor& activation,
+    const at::Tensor& activation_scale, const at::Tensor& weight_scale,
+    at::Tensor& out, const int64_t CuCount, const int64_t waves,
+    const int64_t y_tile, const int64_t k_waves, const int64_t grid_size,
+    const int64_t staging_code, const bool pipeline);
+#endif
+
 torch::Tensor mxfp4_w4a8_gemv_rdna3(const at::Tensor& a, const at::Tensor& b_q,
                                     const at::Tensor& b_scale);
 

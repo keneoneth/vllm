@@ -15,6 +15,27 @@ TORCH_LIBRARY_EXPAND(TORCH_EXTENSION_NAME, rocm_ops) {
   // vLLM custom ops for rocm. The skinny GEMMs (LLMM1, wvSplitK*, swmmacGEMM)
   // are registered into this namespace by torch_bindings_stable.cpp.
 
+#ifdef VLLM_ROCM_FP8_BLOCKSCALE
+  rocm_ops.def(
+      "wvSplitKQBlockScale(Tensor weight, Tensor activation, "
+      "Tensor activation_scale, Tensor weight_scale, Tensor! out, "
+      "int CuCount) -> ()");
+  rocm_ops.impl("wvSplitKQBlockScale", torch::kCUDA, &wvSplitKQBlockScale);
+
+  rocm_ops.def(
+      "wvSplitKQBlockScaleConfig(int m, int n, int k, int launch_budget, "
+      "int lds_capacity) -> int[]",
+      &wvSplitKQBlockScaleConfig);
+
+  rocm_ops.def(
+      "wvSplitKQBlockScaleConfigured(Tensor weight, Tensor activation, "
+      "Tensor activation_scale, Tensor weight_scale, Tensor! out, "
+      "int CuCount, int waves, int y_tile, int k_waves, int grid_size, "
+      "int staging_code, bool pipeline) -> ()");
+  rocm_ops.impl("wvSplitKQBlockScaleConfigured", torch::kCUDA,
+                &wvSplitKQBlockScaleConfigured);
+#endif  // VLLM_ROCM_FP8_BLOCKSCALE
+
 #ifdef VLLM_ROCM_GFX1100
   // MXFP4 weights x int8 activations GEMV for RDNA3/RDNA3.5 (gfx11) decode,
   // 1 <= M <= 8. Weights [N, K/2] uint8 E2M1, scales [N, K/32] uint8 E8M0.

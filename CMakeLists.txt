@@ -1391,6 +1391,27 @@ if(VLLM_GPU_LANG STREQUAL "HIP")
     target_compile_definitions(_C_stable_libtorch PRIVATE VLLM_SKIP_SKINNY_GEMMS)
   endif()
 
+  # FP8 blockscale uses the ordinary ATen API, separately from stable skinny ops.
+  if(VLLM_SKINNY_ARCHES)
+    hipify_sources_target(VLLM_FP8_BLOCKSCALE_HIP_SRCS _rocm_C_fp8_blockscale
+      "csrc/rocm/skinny_gemms_fp8_blockscale.cu")
+    unset(_VLLM_LAST_HIPIFY_TARGET)
+    add_library(_rocm_C_fp8_blockscale OBJECT ${VLLM_FP8_BLOCKSCALE_HIP_SRCS})
+    add_dependencies(_rocm_C_fp8_blockscale hipify_all)
+    set_source_files_properties(${VLLM_FP8_BLOCKSCALE_HIP_SRCS}
+      PROPERTIES LANGUAGE ${VLLM_GPU_LANG})
+    set_target_properties(_rocm_C_fp8_blockscale PROPERTIES
+      ${VLLM_GPU_LANG}_ARCHITECTURES "${VLLM_SKINNY_ARCHES}"
+      POSITION_INDEPENDENT_CODE ON)
+    target_include_directories(_rocm_C_fp8_blockscale PRIVATE
+      ${CMAKE_CURRENT_BINARY_DIR}/csrc)
+    target_compile_options(_rocm_C_fp8_blockscale PRIVATE
+      $<$<COMPILE_LANGUAGE:${VLLM_GPU_LANG}>:${VLLM_ROCM_EXT_FLAGS}>)
+    target_compile_definitions(_rocm_C_fp8_blockscale PRIVATE
+      TORCH_EXTENSION_NAME=_rocm_C USE_ROCM)
+    target_link_libraries(_rocm_C_fp8_blockscale PRIVATE torch)
+  endif()
+
   set(VLLM_ROCM_HAS_GFX1100 OFF)
   if(VLLM_GPU_ARCHES MATCHES "gfx1100")
     set(VLLM_ROCM_HAS_GFX1100 ON)
@@ -1436,6 +1457,11 @@ if(VLLM_GPU_LANG STREQUAL "HIP")
     ARCHITECTURES ${VLLM_GPU_ARCHES}
     USE_SABI 3
     WITH_SOABI)
+
+  if(TARGET _rocm_C_fp8_blockscale)
+    target_link_libraries(_rocm_C PRIVATE _rocm_C_fp8_blockscale)
+    target_compile_definitions(_rocm_C PRIVATE VLLM_ROCM_FP8_BLOCKSCALE)
+  endif()
 
   # The paged attention units are identical whatever the arch list is; whether the
   # Navi (gfx11/gfx12) kernel set is needed is decided here, as a compile
