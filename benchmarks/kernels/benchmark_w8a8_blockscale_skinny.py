@@ -10,6 +10,9 @@ Extends the original graph-replay microbenchmark with:
 - rotating-weight mode
 - memory-contention mode
 - compute-contention mode
+
+AUTO reports native resource/compiled-family metadata. Manual configurations
+and NATIVE_DEFAULT retain the original M1–8 diagnostic contract.
 """
 
 import argparse
@@ -289,6 +292,9 @@ class DispatchSpec:
     k_waves: int | None
     staging: str | None
     call_factory: Callable[[Case], Callable[[], torch.Tensor]] | None
+    lds_bytes: int | None = None
+    compiled: int | None = None
+    chunk_k: int | None = None
 
 
 @dataclass(frozen=True)
@@ -492,6 +498,21 @@ def _make_direct_dispatch_spec(
             cu_count,
             configured_launch=None if candidate_id == "AUTO" else configured_launch,
         ),
+        lds_bytes=(
+            int(configured_launch["lds_bytes"])
+            if configured_launch is not None and "lds_bytes" in configured_launch
+            else None
+        ),
+        compiled=(
+            int(configured_launch["compiled"])
+            if configured_launch is not None and "compiled" in configured_launch
+            else None
+        ),
+        chunk_k=(
+            int(configured_launch["chunk_k"])
+            if configured_launch is not None and "chunk_k" in configured_launch
+            else None
+        ),
     )
 
 
@@ -690,6 +711,9 @@ def _build_row(
         "y_tile": candidate_dispatch.y_tile,
         "k_waves": candidate_dispatch.k_waves,
         "staging": candidate_dispatch.staging,
+        "lds_bytes": candidate_dispatch.lds_bytes,
+        "native_auto_compiled": candidate_dispatch.compiled,
+        "chunk_k": candidate_dispatch.chunk_k,
         "pipeline": args.pipeline,
         "grid_pct": args.grid_pct,
         "grid_rounds": args.grid_rounds,
@@ -1221,13 +1245,23 @@ def main():
                             candidate=None,
                             configured_launch=configured_launch,
                         )
-                        candidate_us, candidate_samples = _measure_candidate_dispatch(
-                            candidate_dispatch,
-                            context,
-                            base_case,
-                            aux_stream=aux_stream,
-                            args=args,
-                        )
+                        if configured_launch["compiled"]:
+                            candidate_us, candidate_samples = (
+                                _measure_candidate_dispatch(
+                                    candidate_dispatch,
+                                    context,
+                                    base_case,
+                                    aux_stream=aux_stream,
+                                    args=args,
+                                )
+                            )
+                            skip_reason = None
+                        else:
+                            candidate_us, candidate_samples = None, None
+                            skip_reason = (
+                                "native AUTO family is not compiled; "
+                                "the provider uses its original fallback"
+                            )
                         row = _build_row(
                             args=args,
                             base_case=base_case,
@@ -1237,7 +1271,7 @@ def main():
                             baseline_samples=baseline_samples,
                             candidate_us=candidate_us,
                             candidate_samples=candidate_samples,
-                            skip_reason=None,
+                            skip_reason=skip_reason,
                             captured_calls=context.captured_calls,
                             stressor_us=context.stressor_us,
                             stressor_repeat=context.stressor_repeat,

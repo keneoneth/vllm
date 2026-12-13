@@ -69,6 +69,9 @@ steps:
       source_file_dependencies:
       - csrc/
       - tests/kernels/core
+      - tests/kernels/quantization/test_rocm_skinny_gemms.py
+      - vllm/model_executor/kernels/linear/fp8/rocm_gfx1151.py
+      - CMakeLists.txt
       - vllm/kernels/triton/
       - tests/kernels/test_top_k_per_row.py
       - vllm/model_executor/layers/indexer_topk.py
@@ -93,6 +96,8 @@ steps:
         tests/kernels/test_top_k_per_row.py
         tests/kernels/test_rocm_fp32_router_gemm.py
         tests/kernels/test_hierarchical_lm_head.py
+        tests/kernels/quantization/test_rocm_skinny_gemms.py::test_wvsplitk_blockscale_host_metadata_resource_boundaries
+        tests/kernels/quantization/test_rocm_skinny_gemms.py::test_wvsplitk_blockscale_host_metadata_preserves_legacy_configs
 
 - label: ":nvidia: (H100) MiniMax Reduce RMS Kernels"
   key: kernels-minimax-reduce-rms-test-2-gpus

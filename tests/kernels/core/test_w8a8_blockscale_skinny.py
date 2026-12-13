@@ -18,6 +18,7 @@ from vllm.model_executor.kernels.linear.fp8.base import (
     Fp8LinearLayerConfig,
 )
 from vllm.model_executor.kernels.linear.fp8.rocm_gfx1151 import (
+    _MAX_M,
     _is_validated_shape_family,
     _select_native_launch_config,
     _supports_blockscale_shape,
@@ -329,6 +330,14 @@ def test_native_auto_launch_respects_resources_across_production_shapes():
                     launch_budget=props.multi_processor_count,
                     lds_capacity=props.shared_memory_per_block,
                 )
+                legacy = torch.ops._rocm_C.wvSplitKQBlockScaleConfig(
+                    m, n, k, props.multi_processor_count, props.shared_memory_per_block
+                )
+                launch_info = torch.ops._rocm_C.wvSplitKQBlockScaleLaunchInfo(
+                    m, n, k, props.multi_processor_count, props.shared_memory_per_block
+                )
+                assert len(legacy) == 6 and len(launch_info) == 9
+                assert launch_info[:6] == legacy
                 waves = int(config["waves"])
                 y_tile = int(config["y_tile"])
                 k_waves = int(config["k_waves"])
@@ -352,12 +361,180 @@ def test_native_auto_launch_respects_resources_across_production_shapes():
                 )
 
 
-@pytest.mark.parametrize("m", [0, 9, 16])
+@pytest.mark.parametrize("m", [0, _MAX_M + 1, _MAX_M + 16])
 def test_select_native_launch_config_rejects_m_outside_native_capability(m: int):
-    with pytest.raises(ValueError, match="1 <= M <= 8"):
+    with pytest.raises(ValueError, match=rf"1 <= M <= {_MAX_M}"):
         _select_native_launch_config(
             m=m, n=1536, k=4096, launch_budget=20, lds_capacity=65536
         )
+
+
+@pytest.mark.parametrize("m", [9, _MAX_M])
+def test_legacy_config_metadata_keeps_its_eight_row_contract(m: int):
+    with pytest.raises(RuntimeError, match=r"M must be in \[1,8\]"):
+        torch.ops._rocm_C.wvSplitKQBlockScaleConfig(m, 1536, 4096, 20, 65536)
+
+
+@pytest.mark.parametrize(
+    "m,k,capacity,stage,lds_bytes,chunk_k,compiled",
+    [
+        (9, 2048, 65536, "preconverted-bf16", 36864, 0, True),
+        (16, 2048, 65536, "preconverted-bf16", 65536, 0, True),
+        (16, 4096, 65536, "chunked-bf16", 65536, 2048, True),
+        (17, 2048, 65536, "chunked-bf16", 34816, 1024, True),
+        (18, 4096, 65536, "chunked-bf16", 36864, 1024, True),
+        (24, 1024, 65536, "preconverted-bf16", 49152, 0, True),
+        (24, 2048, 65536, "chunked-bf16", 49152, 1024, True),
+        (24, 4096, 65536, "chunked-bf16", 49152, 1024, True),
+        (24, 4096, 49151, "direct", 0, 0, False),
+        (16, 4096, 65535, "direct", 0, 0, False),
+        (12, 4096, 32768, "direct", 0, 0, False),
+        (9, 6144, 65536, "direct", 0, 0, False),
+        (18, 12288, 65536, "direct", 0, 0, False),
+    ],
+)
+def test_extended_launch_info_exposes_resource_and_compiled_boundaries(
+    m, k, capacity, stage, lds_bytes, chunk_k, compiled
+):
+    # Metadata must fail closed when the compiled chunk cannot fit. It must
+    # not silently invent a smaller chunk or claim an unlinked direct kernel.
+    config = _select_native_launch_config(
+        m=m, n=2176, k=k, launch_budget=20, lds_capacity=capacity
+    )
+    assert config["staging"] == stage
+    assert config["lds_bytes"] == lds_bytes
+    assert config["chunk_k"] == chunk_k
+    assert bool(config["compiled"]) is compiled
+
+
+@pytest.mark.parametrize("pad_cols", [0, 256])
+@pytest.mark.parametrize("m", range(9, _MAX_M + 1))
+@pytest.mark.parametrize("k", [1024, 2048, 4096])
+def test_extended_auto_matches_dequantized_reference(m, k, pad_cols):
+    # Non-power-of-two N, nonuniform block scales and padded rows expose
+    # indexing mistakes across the full newly compiled M region.
+    torch.manual_seed(12345 + m + k + pad_cols)
+    a, w, a_scale, w_scale = _make_case(m, 2176, k=k, pad_cols=pad_cols)
+    props = torch.cuda.get_device_properties(a.device)
+    config = _select_native_launch_config(
+        m=m,
+        n=2176,
+        k=k,
+        launch_budget=props.multi_processor_count,
+        lds_capacity=props.shared_memory_per_block,
+    )
+    assert config["compiled"]
+    lds_bytes = config["lds_bytes"]
+    assert isinstance(lds_bytes, int)
+    assert 0 < lds_bytes <= props.shared_memory_per_block
+    actual = ops.wvSplitKQBlockScale(
+        w, a, a_scale, w_scale, props.multi_processor_count
+    )
+    expected = _blockscale_reference(a, w, a_scale, w_scale)
+    torch.testing.assert_close(actual, expected, rtol=5e-2, atol=1e-1)
+    assert torch.isfinite(actual).all()
+
+
+@pytest.mark.parametrize(
+    "m,k", [(9, 1024), (16, 2048), (16, 4096), (_MAX_M, 1024), (_MAX_M, 4096)]
+)
+def test_extended_provider_graph_replays_changed_activations_and_both_scales(
+    default_vllm_config, m, k
+):
+    torch.manual_seed(23456 + m + k)
+    a, w, a_scale, w_scale = _make_case(m, 2176, k=k, pad_cols=256)
+    kernel = RocmGfx1151SkinnyFp8BlockScaledMMKernel(_make_block_config(n=2176, k=k))
+    layer = torch.nn.Module()
+    layer.register_parameter("weight", torch.nn.Parameter(w, requires_grad=False))
+    layer.register_parameter(
+        "weight_scale_inv", torch.nn.Parameter(w_scale, requires_grad=False)
+    )
+    kernel.process_weights_after_loading(layer)
+    w, w_scale = layer.weight, layer.weight_scale_inv
+    storage = (w.untyped_storage().data_ptr(), w_scale.untyped_storage().data_ptr())
+
+    def apply():
+        return kernel.apply_block_scaled_mm(a, w, a_scale, w_scale)
+
+    graph, out = _capture_graph_output(apply)
+    first = out.clone()
+    torch.testing.assert_close(
+        first, _blockscale_reference(a, w, a_scale, w_scale), rtol=5e-2, atol=1e-1
+    )
+    a2, _, as2, _ = _make_case(m, 2176, k=k, pad_cols=256)
+    a.copy_(a2)
+    a_scale.copy_(as2)
+    w_scale.mul_(1.125)
+    graph.replay()
+    torch.accelerator.synchronize()
+    assert not torch.equal(first, out)
+    torch.testing.assert_close(
+        out, _blockscale_reference(a, w, a_scale, w_scale), rtol=5e-2, atol=1e-1
+    )
+    assert storage == (
+        w.untyped_storage().data_ptr(),
+        w_scale.untyped_storage().data_ptr(),
+    )
+
+
+@pytest.mark.parametrize(
+    "fallback_type", [AiterFp8BlockLinearKernel, TritonFp8BlockLinearKernel]
+)
+@pytest.mark.parametrize("m,k", [(9, 12288), (_MAX_M, 6144), (_MAX_M + 1, 4096)])
+def test_extended_region_preserves_actual_original_fallback(
+    default_vllm_config, fallback_type, m, k
+):
+    torch.manual_seed(34567 + m + k)
+    a, w, a_scale, w_scale = _make_case(m, 1536, k=k, pad_cols=256)
+    config = _make_block_config(n=1536, k=k)
+    kernel = RocmGfx1151SkinnyFp8BlockScaledMMKernel(
+        config, fallback_type=fallback_type
+    )
+    original = fallback_type(config)
+    actual = kernel.apply_block_scaled_mm(a, w, a_scale, w_scale)
+    expected = original.apply_block_scaled_mm(a, w, a_scale, w_scale)
+    torch.testing.assert_close(actual, expected, rtol=0, atol=0)
+
+
+@pytest.mark.parametrize("m,k", [(9, 12288), (_MAX_M, 6144)])
+def test_extended_raw_auto_rejects_uncompiled_family(m, k):
+    a, w, a_scale, w_scale = _make_case(m, 512, k=k)
+    cu = torch.cuda.get_device_properties(a.device).multi_processor_count
+    with pytest.raises(RuntimeError, match="not compiled"):
+        ops.wvSplitKQBlockScale(w, a, a_scale, w_scale, cu)
+
+
+def test_configured_operator_keeps_eight_row_limit():
+    a, w, a_scale, w_scale = _make_case(9, 512, k=1024)
+    cu = torch.cuda.get_device_properties(a.device).multi_processor_count
+    with pytest.raises(RuntimeError, match=r"M must be in \[1,8\]"):
+        ops.wvSplitKQBlockScaleConfigured(
+            w,
+            a,
+            a_scale,
+            w_scale,
+            cu,
+            waves=16,
+            y_tile=2,
+            k_waves=1,
+            grid_size=1,
+            staging="preconverted-bf16",
+            pipeline=False,
+        )
+
+
+def test_extended_provider_uses_original_for_unaligned_activation(default_vllm_config):
+    torch.manual_seed(45678)
+    a, w, a_scale, w_scale = _make_case(12, 1536, k=4096, pad_cols=256)
+    storage = torch.empty(a.numel() + 1, dtype=a.dtype, device=a.device)
+    unaligned = storage[1:].view_as(a)
+    unaligned.copy_(a)
+    config = _make_block_config()
+    kernel = RocmGfx1151SkinnyFp8BlockScaledMMKernel(config)
+    original = AiterFp8BlockLinearKernel(config)
+    actual = kernel.apply_block_scaled_mm(unaligned, w, a_scale, w_scale)
+    expected = original.apply_block_scaled_mm(unaligned, w, a_scale, w_scale)
+    torch.testing.assert_close(actual, expected, rtol=0, atol=0)
 
 
 @pytest.mark.parametrize("n,k", [(0, 4096), (1536, 0), (515, 4096), (1536, 1000)])
@@ -509,13 +686,17 @@ def test_wvsplitk_blockscale_native_graph_replay_changes_inputs_on_production_sh
         (7, 8192, True, AiterFp8BlockLinearKernel),
         (8, 8192, False, AiterFp8BlockLinearKernel),
         (6, 12288, False, AiterFp8BlockLinearKernel),
-        (9, 4096, False, AiterFp8BlockLinearKernel),
+        (_MAX_M + 1, 4096, False, AiterFp8BlockLinearKernel),
         pytest.param(8, 8192, True, TritonFp8BlockLinearKernel, id="generic_direct_M8"),
         pytest.param(
             6, 12288, True, TritonFp8BlockLinearKernel, id="generic_direct_M6"
         ),
         pytest.param(
-            9, 4096, False, TritonFp8BlockLinearKernel, id="generic_fallback_M9"
+            _MAX_M + 1,
+            4096,
+            False,
+            TritonFp8BlockLinearKernel,
+            id="generic_fallback_above_cap",
         ),
     ],
 )
@@ -605,6 +786,8 @@ def test_gfx1151_skinny_provider_graph_replay_preserves_dispatch_and_math(
     [
         (4, 4096, AiterFp8BlockLinearKernel),
         (6, 4096, AiterFp8BlockLinearKernel),
+        (12, 4096, AiterFp8BlockLinearKernel),
+        (_MAX_M, 4096, TritonFp8BlockLinearKernel),
         pytest.param(8, 8192, TritonFp8BlockLinearKernel, id="generic_direct_compile"),
     ],
 )
@@ -638,7 +821,13 @@ def test_gfx1151_skinny_torch_compile_preserves_original_fallback(
 
 @pytest.mark.parametrize(
     "m,k",
-    [(4, 4096), (6, 4096), pytest.param(8, 8192, id="generic_direct_scale")],
+    [
+        (4, 4096),
+        (6, 4096),
+        (12, 4096),
+        (_MAX_M, 4096),
+        pytest.param(8, 8192, id="generic_direct_scale"),
+    ],
 )
 def test_gfx1151_skinny_preserves_triton_fallback_scale_format(
     default_vllm_config,  # noqa: ARG001
@@ -728,7 +917,9 @@ def test_supports_blockscale_shape_matches_alignment_contract(
         (6, 4096, 12288, True),
         (7, 1536, 4096, True),
         (8, 1536, 4096, True),
-        (9, 1536, 4096, False),
+        (9, 1536, 4096, True),
+        (18, 1536, 4096, True),
+        (_MAX_M + 1, 1536, 4096, False),
         (1, 384, 4096, False),
         (1, 16512, 4096, False),
         (1, 500, 4096, False),
@@ -1034,7 +1225,7 @@ def test_gfx1151_factory_preserves_original_preparation_and_fallback(
         (6, 4096, 12288, False),
         (5, 16384, 16384, True),
         (6, 16384, 16384, False),
-        (9, 1536, 4096, False),
+        (_MAX_M + 1, 1536, 4096, False),
     ],
 )
 def test_gfx1151_skinny_dispatches_added_m_with_aiter_fallback(
@@ -1086,7 +1277,7 @@ def test_gfx1151_skinny_dispatches_added_m_with_aiter_fallback(
     [
         (6, 4096, 12288),
         (8, 4096, 8192),
-        (9, 1536, 4096),
+        (_MAX_M + 1, 1536, 4096),
     ],
 )
 def test_gfx1151_skinny_provider_fallback_matches_aiter_on_runtime_fallback_shapes(
@@ -1115,6 +1306,11 @@ def test_gfx1151_skinny_provider_fallback_matches_aiter_on_runtime_fallback_shap
         (6, 4096),
         (7, 8192),
         (8, 6144),
+        (9, 2048),
+        (10, 4096),
+        (12, 4096),
+        (16, 2048),
+        (_MAX_M, 4096),
         pytest.param(8, 8192, id="generic_direct_first_M8"),
         pytest.param(6, 12288, id="generic_direct_first_M6"),
         pytest.param(7, 16384, id="generic_direct_first_M7"),

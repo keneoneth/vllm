@@ -1412,6 +1412,38 @@ if(VLLM_GPU_LANG STREQUAL "HIP")
     target_link_libraries(_rocm_C_fp8_blockscale PRIVATE torch)
   endif()
 
+  if("gfx1151" IN_LIST VLLM_GPU_ARCHES)
+    file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/csrc/rocm/skinny_gemms_fp8_blockscale_instances.inc"
+      VLLM_FP8_HIGHER_M_INSTANCES)
+    set(VLLM_FP8_HIGHER_M_SRC)
+    foreach(INSTANCE IN LISTS VLLM_FP8_HIGHER_M_INSTANCES)
+      if(INSTANCE MATCHES "VLLM_FP8_HIGHER_M\\(([0-9]+)\\)")
+        list(APPEND VLLM_FP8_HIGHER_M_SRC
+          "csrc/rocm/skinny_gemms_fp8_blockscale_m${CMAKE_MATCH_1}.cu")
+      endif()
+    endforeach()
+    hipify_sources_target(VLLM_FP8_HIGHER_M_HIP_SRCS _rocm_C_fp8_higher_m
+      "${VLLM_FP8_HIGHER_M_SRC}")
+    unset(_VLLM_LAST_HIPIFY_TARGET)
+    add_library(_rocm_C_fp8_higher_m OBJECT ${VLLM_FP8_HIGHER_M_HIP_SRCS})
+    add_dependencies(_rocm_C_fp8_higher_m hipify_all)
+    set_source_files_properties(${VLLM_FP8_HIGHER_M_HIP_SRCS}
+      PROPERTIES LANGUAGE ${VLLM_GPU_LANG})
+    set_target_properties(_rocm_C_fp8_higher_m PROPERTIES
+      ${VLLM_GPU_LANG}_ARCHITECTURES "gfx1151"
+      POSITION_INDEPENDENT_CODE ON)
+    target_include_directories(_rocm_C_fp8_higher_m PRIVATE
+      ${CMAKE_CURRENT_BINARY_DIR}/csrc)
+    target_compile_options(_rocm_C_fp8_higher_m PRIVATE
+      $<$<COMPILE_LANGUAGE:${VLLM_GPU_LANG}>:${VLLM_ROCM_EXT_FLAGS}>)
+    target_compile_definitions(_rocm_C_fp8_higher_m PRIVATE
+      TORCH_EXTENSION_NAME=_rocm_C USE_ROCM)
+    target_link_libraries(_rocm_C_fp8_higher_m PRIVATE torch)
+    set_source_files_properties(
+      "${CMAKE_CURRENT_BINARY_DIR}/csrc/rocm/skinny_gemms_fp8_blockscale.hip"
+      PROPERTIES COMPILE_DEFINITIONS VLLM_GFX1151_HIGHER_M)
+  endif()
+
   set(VLLM_ROCM_HAS_GFX1100 OFF)
   if(VLLM_GPU_ARCHES MATCHES "gfx1100")
     set(VLLM_ROCM_HAS_GFX1100 ON)
@@ -1461,6 +1493,9 @@ if(VLLM_GPU_LANG STREQUAL "HIP")
   if(TARGET _rocm_C_fp8_blockscale)
     target_link_libraries(_rocm_C PRIVATE _rocm_C_fp8_blockscale)
     target_compile_definitions(_rocm_C PRIVATE VLLM_ROCM_FP8_BLOCKSCALE)
+  endif()
+  if(TARGET _rocm_C_fp8_higher_m)
+    target_link_libraries(_rocm_C PRIVATE _rocm_C_fp8_higher_m)
   endif()
 
   # The paged attention units are identical whatever the arch list is; whether the

@@ -1,5 +1,8 @@
 #include "core/registration.h"
 #include "rocm/ops.h"
+#ifdef VLLM_ROCM_FP8_BLOCKSCALE
+  #include "rocm/skinny_gemms_fp8_blockscale_launch.h"
+#endif
 
 // Note on op signatures:
 // The X_meta signatures are for the meta functions corresponding to op X.
@@ -26,6 +29,11 @@ TORCH_LIBRARY_EXPAND(TORCH_EXTENSION_NAME, rocm_ops) {
       "wvSplitKQBlockScaleConfig(int m, int n, int k, int launch_budget, "
       "int lds_capacity) -> int[]",
       &wvSplitKQBlockScaleConfig);
+
+  rocm_ops.def(
+      "wvSplitKQBlockScaleLaunchInfo(int m, int n, int k, int launch_budget, "
+      "int lds_capacity) -> int[]",
+      &wvSplitKQBlockScaleLaunchInfo);
 
   rocm_ops.def(
       "wvSplitKQBlockScaleConfigured(Tensor weight, Tensor activation, "
