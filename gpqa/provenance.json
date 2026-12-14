@@ -1,0 +1,11 @@
+{
+  "historical_records_sha256": "3cbc63e3b856c02603ff36a42a7219182035519b14593136b717b6a36e2e87fd",
+  "candidate_records_sha256": "3a18e4bf4031fc7232ab6abe9fa939b1ed2129de6e75a9fa94d8d700c0c879ec",
+  "review_sha256": "97c83b84e7d1eb70afb864f355b6d381dc84e6496bcafc18bb5428a18ba8bf31",
+  "independent_comparison_sha256": "22c9141f6a90a6764901044c58a6137d41c0c825d34c8c0030ab7540f88e32e9",
+  "request_audit_sha256": "2573e6c2af8acb07dbf2c0a781b588471b588c4b95cfa95923071fbd2ff1f0fb",
+  "collection_sha256": "7e7ccad2dccd1ddae1d351f762e407d87ba78fbdc558baa020b7af15c7f33c2c",
+  "completion_sha256": "8ba25520118db15d83f1bdd2392e53f1b016e951b9b84c1d83cc6cfd326843e3",
+  "secured_archive_a_sha256": "d6d764a3536ae24645217e513f051edf8aa2138ebc972021bf325916fdb2c7b4",
+  "secured_archive_b_sha256": "00278b153a285d599992e95770d5437bda1fe90832c79203cf66532a0d704444"
+}

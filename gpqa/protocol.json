@@ -1,0 +1,57 @@
+{
+  "dataset": "GPQA Diamond",
+  "questions": 198,
+  "dataset_sha256": "41d1213cd7a4998605a26c2798500652572007161b3a92817ba46b35befcd305",
+  "n_repeats": 1,
+  "permutation_seed": 0,
+  "question_order": "CSV order; no example subsampling",
+  "reference_repository": "https://github.com/openai/simple-evals",
+  "reference_commit": "652c89d0ca9df547706735883097e9537d40dc47",
+  "official_dataset_commit": "56686c06f5e19865c153de0fdb11be3890014df7",
+  "reference_files_sha256": {
+    "simple_evals_common.py": "84616c52821a30ae3f55f153a763153fd833cb41b547b09f547b46e6337f8f35",
+    "simple_evals_gpqa.py": "f746e411bdbd3ec8cd0738e30fc0989ac0d6b5a1b988a454633553b419b724d3"
+  },
+  "temperature": 0,
+  "seed": 0,
+  "stream": false,
+  "max_tokens": 4096,
+  "answer_pattern": "(?i)Answer[ \\t]*:[ \\t]*\\$?([A-D])\\$?",
+  "grading": "Reference re.search first match; no case normalization; exact label comparison",
+  "summary_denominator": "All selected questions, including errors/invalid/truncated responses",
+  "reasoning_parser": "deepseek_v4",
+  "thinking_policy": "Tokenizer defaults enabled/high; deepseek_v4; final-content-only grading",
+  "candidate_effective_protocol_sha256": "832504c01ac700c85c0df1c9dec2f0d4c203b66fa4bbc3d0bac6a1969158925e",
+  "historical_serial_protocol_sha256": "d28991ffac47dc2e86f5ead197eacc2a9f56ab92980eacac12cd60e203312fd3",
+  "candidate_schedule": {
+    "group_size": 4,
+    "group_count": 50,
+    "full_groups": 49,
+    "last_group_size": 2,
+    "drain_before_next_group": true,
+    "adaptive_refill": false
+  },
+  "historical_schedule": {
+    "group_size": 1,
+    "matched_schedule_control": false
+  },
+  "candidate_engine": {
+    "tensor_parallel_size": 2,
+    "max_model_len": 100000,
+    "gpu_memory_utilization": 0.79,
+    "max_num_batched_tokens": 9216,
+    "max_num_seqs": 8,
+    "kv_cache_dtype": "fp8",
+    "enable_prefix_caching": false,
+    "speculative_config": {
+      "method": "dspark",
+      "num_speculative_tokens": 5,
+      "draft_sample_method": "greedy"
+    },
+    "cudagraph_mode": "FULL_AND_PIECEWISE",
+    "requested_capture_sizes": [
+      4,
+      8
+    ]
+  }
+}

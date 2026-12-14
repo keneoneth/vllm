@@ -1,0 +1,57 @@
+{
+  "status": "FULL1319_SAVED_DATA_COMPARISON_NOT_QUALITY_ACCEPTANCE",
+  "arms": {
+    "historical": {
+      "records": 1319,
+      "denominator": 1319,
+      "correct": 1237,
+      "accuracy": 0.9378316906747536,
+      "invalid": 0,
+      "valid_wrong": 82,
+      "capped": 2,
+      "journal_error_events": null,
+      "serialized_response_error_records": null,
+      "outcome_categories": {
+        "correct": 1237,
+        "valid_wrong": 82
+      },
+      "corrupted_true": 0,
+      "corruption_unknown": 1319,
+      "prompt_tokens": 838474,
+      "output_tokens": 116806
+    },
+    "candidate": {
+      "records": 1319,
+      "denominator": 1319,
+      "correct": 1251,
+      "accuracy": 0.9484457922668689,
+      "invalid": 0,
+      "valid_wrong": 68,
+      "capped": 2,
+      "journal_error_events": 0,
+      "serialized_response_error_records": 0,
+      "outcome_categories": {
+        "correct": 1251,
+        "valid_wrong": 68
+      },
+      "corrupted_true": 0,
+      "corruption_unknown": 1319,
+      "prompt_tokens": 838474,
+      "output_tokens": 117541
+    }
+  },
+  "paired_transitions": {
+    "correct_to_correct": 1229,
+    "valid_wrong_to_correct": 22,
+    "valid_wrong_to_valid_wrong": 60,
+    "correct_to_valid_wrong": 8
+  },
+  "identical_output_texts": 552,
+  "identical_output_token_sequences": 552,
+  "schedules_differ": true,
+  "matched_schedule_control": false,
+  "causal_or_noninferiority_claim": false,
+  "full_stability_or_quality_accepted": false,
+  "native_dispatches_full_run": "NOT_MEASURED",
+  "latency_scope": "Historical per-request latency versus candidate per-group wall duration; group duration is repeated in its request rows and is not per-request latency or an additive token-time measure."
+}

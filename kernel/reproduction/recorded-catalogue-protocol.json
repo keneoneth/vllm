@@ -1,0 +1,131 @@
+{
+  "status": "RECORDED_PRIMARY_PROTOCOL_METADATA_NOT_AN_EXECUTABLE_REWRITE",
+  "source_revision": "d6b2383af5391adbcc8df62b4fb2c5eb180708ad",
+  "native_sha256": "3b929e538570db6b6bb2b6e868e9d9a375060caee8784c413bf29dcdbab3ab02",
+  "provider_sha256": "8b7f5d2dec9db04683ffca4a50c13da88b42ebc0e7545c9e55db77d44ec491b1",
+  "package_manifest_sha256": "5f60fde1a4de72aeb18eae437f31aadc00126da8ba8e06e79602d4355b1cb78e",
+  "measured_driver_sha256": "8ef457e7c8cc130078b3fc06768faa43122bd2da54d9463d5c21d2256b675d98",
+  "measured_factory_benchmark_sha256": "072de7f90bdfa8b1c029d7c8808b1fdccf52c215d796e236b2c0bd66773b6b80",
+  "committed_benchmark_CLI_sha256": "52dc65c88fc1050782791c58b9a750fc67707b3d606424e8bdd968d023fad2d0",
+  "wall_adapter_sha256": "f87bfc0a0dedb3d0cba1b43369eb581c90288f150935e64f6d0575a5042397a0",
+  "wall_timer_function_sha256": "1433107657490f0d8a4dbeaaeb6df66b04d0685d0720360487bd9896358a06a5",
+  "unchanged_factory_payload_capture_function_ASTs": [
+    "make_case",
+    "make_weight_pool",
+    "capture_calls",
+    "_make_provider_dispatch_spec"
+  ],
+  "domain": {
+    "M": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+    ],
+    "N": [
+      512,
+      1024,
+      1536,
+      2048,
+      2176,
+      3072,
+      4096,
+      6144,
+      8192,
+      12288,
+      16384
+    ],
+    "K": [
+      1024,
+      2048,
+      4096,
+      6144,
+      8192,
+      12288,
+      16384
+    ],
+    "unique_dispositions": 1232,
+    "native_measured": 528,
+    "fallback_untimed": 704
+  },
+  "native_metadata_fields": [
+    "waves",
+    "y_tile",
+    "k_waves",
+    "grid",
+    "staging",
+    "pipeline",
+    "lds_bytes",
+    "compiled",
+    "chunkK"
+  ],
+  "original_route": "Independent factory selection with skinny disabled: tuned AITER or generic Triton; not forced AITER",
+  "layout": {
+    "A": "contiguous E4M3FN [M,K]",
+    "W": "same logical E4M3FN [N,K] view, physical row pitch K+256",
+    "As": "FP32 [M,K/128]",
+    "Bs": "FP32 [N/128,K/128]",
+    "output": "BF16 [M,N]",
+    "additional_weight_copy": false
+  },
+  "primary_seed": "torch.manual_seed(20261212 + metadata-row index), metadata order M then N then K; pool preparation follows the recorded driver RNG history",
+  "correctness": {
+    "rtol": 0.05,
+    "atol": 0.1,
+    "pairs": [
+      "original_vs_FP32",
+      "native_vs_FP32",
+      "native_vs_original"
+    ],
+    "before_timing": "All528 primary cases clear before any timing; each extra rotating-pool case checked before its timing",
+    "changed_input_graphs": 20,
+    "mutations": [
+      "A",
+      "As",
+      "Bs"
+    ],
+    "storage_unchanged": true,
+    "every_output_row_changes": true
+  },
+  "timing": {
+    "clock": "synchronized perf_counter_ns wall time, microseconds/captured call",
+    "device_event_timing_used": false,
+    "eager_warmup_batches": 3,
+    "graph_warmup_replays": 3,
+    "measured_replays": 8,
+    "rounds_per_route": 3,
+    "isolated_captured_calls": 16,
+    "rotating_weight_pool_mib": 64,
+    "rotating_pool_cases": "max(1,ceil(64MiB/(N*(K+256))))",
+    "rotating_captured_calls": "one per pool case",
+    "route_order": "A/C, C/A, A/C; reverse initial route on alternate native-case index and mode",
+    "all_rounds_retained": true,
+    "includes_host_graph_launch_and_final_sync": true
+  },
+  "fallthrough": "compiled0: factory-selection metadata only, no candidate call/time/speedup",
+  "data_references": {
+    "all_rows": "../catalogue.public.json",
+    "csv": "../all1232-rows.csv",
+    "losses": "../all-losses.csv"
+  },
+  "CLI_limitations": [
+    "PROVIDER_AUTO chooses actual factory but times legitimate fallback and does not attach LaunchInfo metadata.",
+    "AUTO attaches native metadata but uses a direct AITER baseline, not independent original AUTO.",
+    "CLI rounds time all baseline rounds before all candidate rounds.",
+    "CLI has no seed option; it does not recreate the primary RNG history.",
+    "CLI compares first rotating case only, has no independent FP32/error audit or20changing-input controls."
+  ],
+  "private_lifecycle_or_SSH_controllers_attached": false
+}

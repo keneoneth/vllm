@@ -1,0 +1,8 @@
+{
+  "source_revision": "d6b2383af5391adbcc8df62b4fb2c5eb180708ad",
+  "native_sha256": "3b929e538570db6b6bb2b6e868e9d9a375060caee8784c413bf29dcdbab3ab02",
+  "provider_sha256": "8b7f5d2dec9db04683ffca4a50c13da88b42ebc0e7545c9e55db77d44ec491b1",
+  "package_manifest_sha256": "5f60fde1a4de72aeb18eae437f31aadc00126da8ba8e06e79602d4355b1cb78e",
+  "configuration_sha256": "5a042dbb1821b812ef25b27a4c36bc9d20776e2241748f6e90171f36d2a81b72",
+  "accounting_sha256": "0a85c98bb828376271d6accad1b40318ddb6de4e95a2691aeb42c53bf7edb5b8"
+}

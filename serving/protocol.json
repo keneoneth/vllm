@@ -1,0 +1,30 @@
+{
+  "status": "frozen",
+  "backend": "openai",
+  "endpoint": "/v1/completions",
+  "dataset_name": "random",
+  "random_range_ratio": 0,
+  "random_prefix_len": 0,
+  "ignore_eos": true,
+  "temperature": 0,
+  "request_rate": "inf",
+  "num_warmups": 1,
+  "metric_percentiles": "50,90,95,99",
+  "percentile_metrics": "ttft,tpot,itl,e2el",
+  "seed": 12345,
+  "no_stream": true,
+  "no_stream_semantics": "In this pinned CLI, no_stream controls dataset loading. The OpenAI request backend still streams generated tokens.",
+  "num_prompts": "equal_to_workload_concurrency",
+  "max_concurrency": "equal_to_workload_concurrency",
+  "server_sequence_cap": 8,
+  "required_context": 100000,
+  "required_max_batched_tokens": 9216,
+  "required_graph_mode": "FULL_AND_PIECEWISE",
+  "initial_capture_sizes": [
+    4,
+    8
+  ],
+  "streaming": true,
+  "burstiness": 1.0,
+  "save_detailed": true
+}
