@@ -48,8 +48,10 @@ A layer that requests quantized activations can be given a kernel that runs
 
 ### gfx1151 FP8 blockscale
 
-On gfx1151, automatic selection can use a native skinny GEMM for up to eight
-rows when the shape, layout and device resources are supported. The native
+On gfx1151, automatic selection can use a native skinny GEMM for up to 24
+rows when the shape, layout and device resources are supported. Calls with
+9–24 rows require K ≤ 4096 and sufficient local data share (LDS) capacity.
+No additional model configuration is required. The native
 path accepts `torch.float8_e4m3fn` weights and activations, dynamic 1×128
 activation groups, 128×128 weight blocks, FP32 scales, and BF16 output.
 It reuses the original backend's prepared weights and scales; other shapes,

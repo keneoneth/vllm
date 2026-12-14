@@ -16,7 +16,7 @@ from .base import Fp8LinearLayerConfig
 from .block_base import Fp8BlockLinearKernel, FP8BlockParams
 from .triton import TritonFp8BlockLinearKernel
 
-_MAX_M = 8
+_MAX_M = 24
 _DIRECT_M_VALUES = frozenset(range(1, 6))
 _VALIDATED_N_VALUES = frozenset(
     {512, 1024, 1536, 2048, 2176, 3072, 4096, 6144, 8192, 12288, 16384}
@@ -36,18 +36,31 @@ def _select_native_launch_config(
         raise ValueError(
             f"gfx1151 skinny native launch supports only 1 <= M <= {_MAX_M}; got M={m}"
         )
-    waves, y_tile, k_waves, grid_size, staging, pipeline = (
-        torch.ops._rocm_C.wvSplitKQBlockScaleConfig(
-            m, n, k, launch_budget, lds_capacity
-        )
+    (
+        waves,
+        y_tile,
+        k_waves,
+        grid_size,
+        staging,
+        pipeline,
+        lds_bytes,
+        compiled,
+        chunk_k,
+    ) = torch.ops._rocm_C.wvSplitKQBlockScaleLaunchInfo(
+        m, n, k, launch_budget, lds_capacity
     )
     return {
         "waves": waves,
         "y_tile": y_tile,
         "k_waves": k_waves,
         "grid_size": grid_size,
-        "staging": ("direct", "packed-fp8", "preconverted-bf16")[staging],
+        "staging": ("direct", "packed-fp8", "preconverted-bf16", "chunked-bf16")[
+            staging
+        ],
         "pipeline": pipeline,
+        "lds_bytes": lds_bytes,
+        "compiled": compiled,
+        "chunk_k": chunk_k,
     }
 
 
@@ -154,7 +167,7 @@ class RocmGfx1151SkinnyFp8BlockScaledMMKernel(Fp8BlockLinearKernel):
                 )
                 self._native_m_values |= frozenset(
                     m
-                    for m in range(6, _MAX_M + 1)
+                    for m in range(6, 9)
                     if generic_fallback
                     or _select_native_launch_config(
                         m=m,
@@ -164,6 +177,17 @@ class RocmGfx1151SkinnyFp8BlockScaledMMKernel(Fp8BlockLinearKernel):
                         lds_capacity=props.shared_memory_per_block,
                     )["staging"]
                     != "direct"
+                )
+                self._native_m_values |= frozenset(
+                    m
+                    for m in range(9, _MAX_M + 1)
+                    if _select_native_launch_config(
+                        m=m,
+                        n=n,
+                        k=k,
+                        launch_budget=self._launch_budget,
+                        lds_capacity=props.shared_memory_per_block,
+                    )["compiled"]
                 )
 
     def _can_use_skinny_inputs(

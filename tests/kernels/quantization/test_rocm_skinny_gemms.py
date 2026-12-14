@@ -12,7 +12,7 @@ from vllm.model_executor.kernels.linear.fp8.rocm import (
     ROCmFp8LinearKernel,
 )
 from vllm.platforms import current_platform
-from vllm.platforms.rocm import on_gfx950, on_mi3xx, on_rdna4
+from vllm.platforms.rocm import on_gfx950, on_gfx1250, on_mi3xx, on_rdna4
 from vllm.utils.platform_utils import num_compute_units
 
 # Global per-test cleanup costs more than the tests themselves.
@@ -64,6 +64,7 @@ WVSPLITKRC_SLOTS = 8
 # The CU count is the grid size. Production passes num_compute_units(); a small
 # value manufactures better concurrency for these tests.
 WVSPLITKRC_TEST_CU = 16
+
 
 # Gate spin, ~125 ms on gfx950 -- must outlast the host enqueue loop it gates.
 _GATE_CYCLES = 300_000_000
@@ -536,3 +537,49 @@ def test_rocm_wvsplitk_fp8_kernel(
         torch.testing.assert_close(out, ref_out, atol=0.07, rtol=5e-2)
     else:
         torch.testing.assert_close(out, ref_out, atol=1e-2, rtol=1e-2)
+
+
+@pytest.mark.skipif(
+    not current_platform.is_rocm() or on_gfx1250(),
+    reason="gfx1250-only builds exclude the ROCm skinny operators",
+)
+@pytest.mark.parametrize(
+    "m,k,lds_capacity,stage,lds_bytes,chunk_k",
+    [
+        (9, 2048, 65536, 2, 36864, 0),
+        (16, 2048, 65536, 2, 65536, 0),
+        (16, 4096, 65536, 3, 65536, 2048),
+        (18, 4096, 65536, 3, 36864, 1024),
+        (16, 4096, 65535, 0, 0, 0),
+        (18, 6144, 65536, 0, 0, 0),
+    ],
+)
+def test_wvsplitk_blockscale_host_metadata_resource_boundaries(
+    m, k, lds_capacity, stage, lds_bytes, chunk_k
+):
+    # Scalar metadata needs no gfx1151 device. Exercise it on ROCm CI even
+    # when the binary does not contain the gfx1151-only higher-M kernels.
+    info = torch.ops._rocm_C.wvSplitKQBlockScaleLaunchInfo(m, 2176, k, 20, lds_capacity)
+    assert len(info) == 9
+    assert info[:6] == [16, 2, 1, 20, stage, 0]
+    assert info[6] == lds_bytes and info[8] == chunk_k
+    assert info[7] in (0, 1)
+    if stage == 0:
+        assert info[7] == 0
+    with pytest.raises(RuntimeError, match=r"M must be in \[1,8\]"):
+        torch.ops._rocm_C.wvSplitKQBlockScaleConfig(m, 2176, k, 20, lds_capacity)
+
+
+@pytest.mark.skipif(
+    not current_platform.is_rocm() or on_gfx1250(),
+    reason="gfx1250-only builds exclude the ROCm skinny operators",
+)
+def test_wvsplitk_blockscale_host_metadata_preserves_legacy_configs():
+    for m in (1, 5, 8):
+        for k in (1024, 4096, 12288):
+            legacy = torch.ops._rocm_C.wvSplitKQBlockScaleConfig(m, 4096, k, 20, 65536)
+            info = torch.ops._rocm_C.wvSplitKQBlockScaleLaunchInfo(
+                m, 4096, k, 20, 65536
+            )
+            assert len(legacy) == 6 and len(info) == 9
+            assert info[:6] == legacy and info[7] == 1
